@@ -69,7 +69,7 @@ const imageHelperPlugin = {
     });
   }
 };
-const appName = "Laravel";
+const appName = "SEEO Information System";
 window.bootstrap = bootstrap;
 createInertiaApp({
   title: (title) => `${title} - ${appName}`,
