@@ -8,16 +8,12 @@ import {
     ref,
     computed,
     watch,
-    onMounted,
-    onUnmounted,
-    nextTick,
     defineProps,
-    defineExpose,
 } from "vue";
 import { formatIDR, getMonthName, showImage, formatDateOnly } from "@/utils";
-import { getMonth } from "date-fns";
 
 const props = defineProps({
+    section: { type: String, default: "profile" },
     profile: Object,
     logbook_list: Array,
     program_list: Array,
@@ -31,7 +27,9 @@ const auth_user = computed(() => {
     return usePage().props.auth.user;
 });
 const title = computed(() => {
-    return props.profile.name + " Profile";
+    if (props.section === "logbook") return "Logbook Saya";
+    if (props.section === "iwp") return "Pembayaran IWP";
+    return "Profil " + props.profile.name;
 });
 const modalConfirmationRef = ref(null);
 const toastNotifRef = ref(null);
@@ -54,8 +52,6 @@ function openLogbookImage(src) {
 }
 
 const contributionReceiptRef = ref(null);
-const activeTab = ref(1);
-const targetTab = ref(0);
 const thisMonth = computed(() => {
     return new Date().getMonth() + 1;
 });
@@ -168,16 +164,6 @@ function showUpdatePasswordModal(is_true) {
     }
 }
 
-function setActiveTab() {
-    activeTab.value = targetTab.value;
-}
-
-function setTargetTab(number) {
-    targetTab.value = number;
-    activeTab.value = 0;
-    console.log(targetTab.value, activeTab.value);
-}
-
 const show_password = (input_id, icon_id) => {
     var password = document.getElementById(input_id);
     var password_icon = document.getElementById(icon_id);
@@ -200,24 +186,6 @@ function confirmation(route, message) {
     }
 }
 
-const isLargeScreen = ref(window.innerWidth >= 768);
-const handleResize = () => {
-    isLargeScreen.value = window.innerWidth >= 768;
-};
-
-onMounted(() => {
-    window.addEventListener("resize", handleResize);
-    if (window.location.hash === "#logbook-upload") {
-        activeTab.value = 2;
-        nextTick(() => document.getElementById("logbook-upload")?.scrollIntoView({ behavior: "smooth", block: "start" }));
-    } else if (window.location.hash === "#iwp-payment") {
-        activeTab.value = 3;
-        nextTick(() => document.getElementById("iwp-payment")?.scrollIntoView({ behavior: "smooth", block: "start" }));
-    }
-});
-onUnmounted(() => {
-    window.removeEventListener("resize", handleResize);
-});
 watch(
     () => props.notif,
     (newValue) => {
@@ -236,20 +204,18 @@ watch(
             {{ title }}
         </template>
 
-        <div class="container me-lg-0 mx-auto mb-5">
-            <div class="row gx-4 mt-4">
-                <transition name="fade-slide-ltr" @after-leave="setActiveTab()">
+        <div
+            class="container profile-page mb-5"
+            :class="{ 'profile-feature-page': section !== 'profile' }"
+        >
+            <div class="row gx-3 gy-3 mt-1 mt-md-3 profile-grid">
+                <transition name="fade-slide-ltr">
                     <!-- Profile Card -->
                     <div
-                        v-if="activeTab == 1 || isLargeScreen"
-                        :class="
-                            'col-12 ' +
-                            (auth_user.roles_id == 99 || auth_user.id == profile.id
-                                ? 'col-lg-5'
-                                : 'col-lg-9')
-                        "
+                        v-if="section === 'profile'"
+                        class="col-12 col-xl-9 mx-auto"
                     >
-                        <div class="card position-relative shadow">
+                        <div id="profile-summary" class="card position-relative profile-summary-card">
                             <div class="dropdown">
                                 <button
                                     v-if="auth_user.roles_id == 99 || auth_user.id == profile.id"
@@ -484,228 +450,150 @@ watch(
                                     class="modal fade"
                                     ref="modalUpdatePasswordRef"
                                     tabindex="-1"
+                                    aria-labelledby="modalUpdatePasswordTitle"
+                                    aria-hidden="true"
                                 >
-                                    <div
-                                        class="modal-dialog modal-dialog-centered px-3 px-lg-0"
-                                    >
-                                        <div class="modal-content shadow mt-5">
-                                            <div
-                                                class="modal-header py-1 ps-3 pe-2"
-                                            >
-                                                <span
-                                                    class="modal-title fs-5 text-primary-emphasis"
-                                                >
-                                                    <i
-                                                        class="bi bi-key border-secondary-subtle border-2 border-end pe-2"
-                                                    ></i>
-                                                    {{ "Update Password" }}
-                                                </span>
+                                    <div class="modal-dialog modal-dialog-centered px-3 px-lg-0">
+                                        <div class="modal-content border-0 shadow-lg rounded-3 overflow-hidden">
+                                            <div class="modal-header bg-light border-bottom py-2.5 px-3">
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <div class="rounded-circle bg-warning-subtle text-warning d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                                                        <i class="bi bi-key-fill"></i>
+                                                    </div>
+                                                    <div>
+                                                        <h6 class="modal-title fw-bold text-dark mb-0" id="modalUpdatePasswordTitle">
+                                                            Ganti Kata Sandi
+                                                        </h6>
+                                                        <small class="text-secondary" style="font-size: 0.75rem;">
+                                                            Perbarui kata sandi akun Anda
+                                                        </small>
+                                                    </div>
+                                                </div>
                                                 <button
                                                     type="button"
-                                                    class="btn btn-sm ms-auto"
-                                                    @click="
-                                                        showUpdateProfileModal(
-                                                            false
-                                                        )
-                                                    "
-                                                >
-                                                    <i class="bi bi-x-lg"></i>
-                                                </button>
+                                                    class="btn-close"
+                                                    aria-label="Close"
+                                                    @click="showUpdatePasswordModal(false)"
+                                                ></button>
                                             </div>
                                             <form
                                                 method="post"
-                                                @submit.prevent="
-                                                    handleSubmitUpdatePassword()
-                                                "
+                                                @submit.prevent="handleSubmitUpdatePassword()"
                                             >
-                                                <div
-                                                    class="modal-body bg-light"
-                                                >
-                                                    <div
-                                                        class="row justify-content-center"
-                                                    >
-                                                        <div class="col-10">
-                                                            <span
-                                                                class="text-secondary d-block"
-                                                                style="
-                                                                    text-align: justify;
-                                                                "
-                                                                >{{
-                                                                    "Be caution, you will update your password account. If you are forget, you can choose 'forget password' in the login or register page."
-                                                                }}</span
-                                                            >
-                                                        </div>
+                                                <div class="modal-body p-3 p-md-4">
+                                                    <div class="alert alert-info py-2 px-3 small d-flex align-items-start gap-2 mb-3 rounded-2">
+                                                        <i class="bi bi-info-circle-fill text-info mt-0.5"></i>
+                                                        <span>Pastikan kata sandi baru Anda minimal 8 karakter dan belum pernah digunakan sebelumnya.</span>
                                                     </div>
+
                                                     <!-- Old Password -->
-                                                    <div
-                                                        class="row justify-content-center mt-3"
-                                                    >
-                                                        <div
-                                                            class="col-5 col-lg-4"
-                                                        >
-                                                            <label
-                                                                for="old_password"
-                                                                class="form-label my-1"
-                                                                >Old
-                                                                Password</label
-                                                            >
-                                                        </div>
-                                                        <div
-                                                            class="col-7 col-lg-6"
-                                                        >
-                                                            <div
-                                                                class="input-group input-group-sm"
-                                                            >
-                                                                <input
-                                                                    type="password"
-                                                                    class="form-control form-control-sm"
-                                                                    id="old_password"
-                                                                    v-model="
-                                                                        formUpdatePassword.old_password
-                                                                    "
-                                                                    autocomplete="password"
-                                                                    required
-                                                                />
-                                                                <button
-                                                                    type="button"
-                                                                    class="btn bg-light text-secondary"
-                                                                    @click="
-                                                                        show_password(
-                                                                            'old_password',
-                                                                            'old_password_icon'
-                                                                        )
-                                                                    "
-                                                                >
-                                                                    <i
-                                                                        class="bi bi-eye-slash-fill"
-                                                                        id="old_password_icon"
-                                                                    ></i>
-                                                                </button>
-                                                            </div>
-                                                            <InputError
-                                                                :message="
-                                                                    formUpdatePassword
-                                                                        .errors
-                                                                        .old_password
-                                                                "
+                                                    <div class="mb-3">
+                                                        <label for="old_password" class="form-label small fw-semibold text-secondary mb-1">
+                                                            Kata Sandi Saat Ini <span class="text-danger">*</span>
+                                                        </label>
+                                                        <div class="input-group">
+                                                            <span class="input-group-text bg-light text-secondary border-end-0">
+                                                                <i class="bi bi-lock"></i>
+                                                            </span>
+                                                            <input
+                                                                type="password"
+                                                                class="form-control border-start-0 border-end-0"
+                                                                id="old_password"
+                                                                v-model="formUpdatePassword.old_password"
+                                                                placeholder="Masukkan kata sandi saat ini"
+                                                                autocomplete="current-password"
+                                                                required
                                                             />
+                                                            <button
+                                                                type="button"
+                                                                class="btn btn-outline-secondary border-start-0"
+                                                                @click="show_password('old_password', 'old_password_icon')"
+                                                            >
+                                                                <i class="bi bi-eye-slash-fill" id="old_password_icon"></i>
+                                                            </button>
                                                         </div>
+                                                        <InputError :message="formUpdatePassword.errors.old_password" class="mt-1" />
                                                     </div>
+
                                                     <!-- New Password -->
-                                                    <div
-                                                        class="row justify-content-center mt-3"
-                                                    >
-                                                        <div
-                                                            class="col-5 col-lg-4"
-                                                        >
-                                                            <label
-                                                                for="password"
-                                                                class="form-label my-1"
-                                                                >New
-                                                                Password</label
-                                                            >
-                                                        </div>
-                                                        <div
-                                                            class="col-7 col-lg-6"
-                                                        >
-                                                            <div
-                                                                class="input-group input-group-sm"
-                                                            >
-                                                                <input
-                                                                    type="password"
-                                                                    class="form-control form-control-sm"
-                                                                    id="password"
-                                                                    v-model="
-                                                                        formUpdatePassword.password
-                                                                    "
-                                                                    required
-                                                                />
-                                                                <button
-                                                                    type="button"
-                                                                    class="btn bg-light text-secondary"
-                                                                    @click="
-                                                                        show_password(
-                                                                            'password',
-                                                                            'password_icon'
-                                                                        )
-                                                                    "
-                                                                >
-                                                                    <i
-                                                                        class="bi bi-eye-slash-fill"
-                                                                        id="password_icon"
-                                                                    ></i>
-                                                                </button>
-                                                            </div>
-                                                            <InputError
-                                                                :message="
-                                                                    formUpdatePassword
-                                                                        .errors
-                                                                        .password
-                                                                "
+                                                    <div class="mb-3">
+                                                        <label for="password" class="form-label small fw-semibold text-secondary mb-1">
+                                                            Kata Sandi Baru <span class="text-danger">*</span>
+                                                        </label>
+                                                        <div class="input-group">
+                                                            <span class="input-group-text bg-light text-secondary border-end-0">
+                                                                <i class="bi bi-shield-lock"></i>
+                                                            </span>
+                                                            <input
+                                                                type="password"
+                                                                class="form-control border-start-0 border-end-0"
+                                                                id="password"
+                                                                v-model="formUpdatePassword.password"
+                                                                placeholder="Minimal 8 karakter"
+                                                                autocomplete="new-password"
+                                                                required
                                                             />
+                                                            <button
+                                                                type="button"
+                                                                class="btn btn-outline-secondary border-start-0"
+                                                                @click="show_password('password', 'password_icon')"
+                                                            >
+                                                                <i class="bi bi-eye-slash-fill" id="password_icon"></i>
+                                                            </button>
                                                         </div>
+                                                        <InputError :message="formUpdatePassword.errors.password" class="mt-1" />
                                                     </div>
+
                                                     <!-- Confirm Password -->
-                                                    <div
-                                                        class="row justify-content-center mt-3"
-                                                    >
-                                                        <div
-                                                            class="col-5 col-lg-4"
-                                                        >
-                                                            <label
-                                                                for="password_confirmation"
-                                                                class="form-label my-1"
-                                                                >Confirm
-                                                                Password</label
-                                                            >
-                                                        </div>
-                                                        <div
-                                                            class="col-7 col-lg-6"
-                                                        >
-                                                            <div
-                                                                class="input-group input-group-sm"
-                                                            >
-                                                                <input
-                                                                    type="password"
-                                                                    class="form-control form-control-sm"
-                                                                    id="password_confirmation"
-                                                                    v-model="
-                                                                        formUpdatePassword.password_confirmation
-                                                                    "
-                                                                    required
-                                                                />
-                                                                <button
-                                                                    type="button"
-                                                                    class="btn bg-light text-secondary"
-                                                                    @click="
-                                                                        show_password(
-                                                                            'password_confirmation',
-                                                                            'password_confirmation_icon'
-                                                                        )
-                                                                    "
-                                                                >
-                                                                    <i
-                                                                        class="bi bi-eye-slash-fill"
-                                                                        id="password_confirmation_icon"
-                                                                    ></i>
-                                                                </button>
-                                                            </div>
-                                                            <InputError
-                                                                :message="
-                                                                    formUpdatePassword
-                                                                        .errors
-                                                                        .password_confirmation
-                                                                "
+                                                    <div class="mb-2">
+                                                        <label for="password_confirmation" class="form-label small fw-semibold text-secondary mb-1">
+                                                            Konfirmasi Kata Sandi Baru <span class="text-danger">*</span>
+                                                        </label>
+                                                        <div class="input-group">
+                                                            <span class="input-group-text bg-light text-secondary border-end-0">
+                                                                <i class="bi bi-check2-circle"></i>
+                                                            </span>
+                                                            <input
+                                                                type="password"
+                                                                class="form-control border-start-0 border-end-0"
+                                                                id="password_confirmation"
+                                                                v-model="formUpdatePassword.password_confirmation"
+                                                                placeholder="Ketik ulang kata sandi baru"
+                                                                autocomplete="new-password"
+                                                                required
                                                             />
+                                                            <button
+                                                                type="button"
+                                                                class="btn btn-outline-secondary border-start-0"
+                                                                @click="show_password('password_confirmation', 'password_confirmation_icon')"
+                                                            >
+                                                                <i class="bi bi-eye-slash-fill" id="password_confirmation_icon"></i>
+                                                            </button>
                                                         </div>
+                                                        <InputError :message="formUpdatePassword.errors.password_confirmation" class="mt-1" />
                                                     </div>
                                                 </div>
-                                                <div class="modal-footer p-1">
+                                                <div class="modal-footer bg-light py-2 px-3 border-top d-flex justify-content-end gap-2">
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-sm btn-outline-secondary px-3"
+                                                        @click="showUpdatePasswordModal(false)"
+                                                    >
+                                                        Batal
+                                                    </button>
                                                     <button
                                                         type="submit"
-                                                        class="btn btn-sm btn-primary"
+                                                        class="btn btn-sm btn-primary px-3 d-inline-flex align-items-center gap-1.5"
+                                                        :disabled="formUpdatePassword.processing"
                                                     >
-                                                        {{ "Update" }}
+                                                        <span
+                                                            v-if="formUpdatePassword.processing"
+                                                            class="spinner-border spinner-border-sm"
+                                                            role="status"
+                                                            aria-hidden="true"
+                                                        ></span>
+                                                        <i v-else class="bi bi-check-lg"></i>
+                                                        <span>Simpan Kata Sandi</span>
                                                     </button>
                                                 </div>
                                             </form>
@@ -714,9 +602,9 @@ watch(
                                 </div>
                             </div>
                             <div class="row gx-3 justify-content-center">
-                                <div class="col-5 col-lg-5 d-flex">
+                                <div class="col-12 col-sm-5 col-lg-5 d-flex">
                                     <div
-                                        class="card position-relative my-3 ms-3 w-100"
+                                        class="profile-photo-card position-relative mx-3 mt-3 mb-2 mx-sm-0 ms-sm-3 mb-sm-3 w-100"
                                     >
                                         <img
                                             :src="
@@ -770,7 +658,7 @@ watch(
                                         />
                                     </div>
                                 </div>
-                                <div class="col-10 col-lg-7">
+                                <div class="col-12 col-sm-7 col-lg-7 px-4 px-sm-3 pb-3 pb-sm-0">
                                     <div class="d-flex">
                                         <i
                                             class="bi bi-person text-secondary d-lg-none fs-5 me-3 mt-1"
@@ -848,67 +736,77 @@ watch(
                                             <p class="text-muted small" v-else>Belum diatur</p>
                                         </div>
                                     </div>
+                                    <div v-if="auth_user.roles_id == 99 || auth_user.id == profile.id" class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top">
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1.5 px-3 py-1.5 rounded-2"
+                                            @click="showUpdateProfileModal(true)"
+                                        >
+                                            <i class="bi bi-pencil-square"></i>
+                                            <span>Edit Profil</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1.5 px-3 py-1.5 rounded-2"
+                                            @click="showUpdatePasswordModal(true)"
+                                        >
+                                            <i class="bi bi-key-fill text-warning"></i>
+                                            <span>Ganti Password</span>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="card p-3 mt-4 d-lg-none">
-                            <div
-                                class="d-flex border-bottom border-secondary pb-1"
-                            >
-                                <span class="text-secondary">{{
-                                    "Duties and Obligations"
-                                }}</span>
+
+                        <!-- Card Keamanan Akun / Ganti Password -->
+                        <div
+                            v-if="auth_user.roles_id == 99 || auth_user.id == profile.id"
+                            class="card mt-3 border-0 shadow-sm rounded-3 p-3 p-md-4 bg-white"
+                        >
+                            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                                <h6 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                                    <i class="bi bi-shield-lock-fill text-primary"></i>
+                                    Keamanan Akun & Kata Sandi
+                                </h6>
+                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2.5 py-1 small">
+                                    Keamanan
+                                </span>
                             </div>
-                            <div class="d-flex mt-2">
-                                <!-- Logbook trigger -->
-                                <button
-                                    class="btn btn-sm"
-                                    @click="setTargetTab(2)"
-                                >
-                                    <div class="d-flex">
-                                        <i
-                                            class="bi bi-journal-bookmark rounded-4 fs-1 text-primary border-primary-subtle border shadow-sm py-1 px-2 d-block mx-auto"
-                                        ></i>
-                                    </div>
-                                    <span
-                                        class="fw-light d-block mt-1"
-                                        style="font-size: 0.8rem"
-                                        >{{ "Logbook" }}</span
+                            <div class="row align-items-center g-3">
+                                <div class="col-12 col-md-8">
+                                    <p class="small text-secondary mb-0">
+                                        Ganti kata sandi secara berkala untuk menjaga akun Anda tetap aman. Kata sandi minimal 8 karakter dengan kombinasi huruf besar, huruf kecil, dan angka.
+                                    </p>
+                                </div>
+                                <div class="col-12 col-md-4 text-md-end">
+                                    <button
+                                        type="button"
+                                        class="btn btn-primary btn-sm d-inline-flex align-items-center gap-2 px-3 py-2 rounded-2 fw-semibold shadow-2xs"
+                                        @click="showUpdatePasswordModal(true)"
                                     >
-                                </button>
-                                <!-- Contribution trigger -->
-                                <button
-                                    class="ms-4 btn btn-sm"
-                                    @click="setTargetTab(3)"
-                                >
-                                    <div class="d-flex">
-                                        <i
-                                            class="bi bi-journal-text rounded-4 fs-1 text-primary border-primary-subtle border shadow-sm py-1 px-2 mx-auto"
-                                        ></i>
-                                    </div>
-                                    <span
-                                        class="fw-light d-block mt-1"
-                                        style="font-size: 0.8rem"
-                                        >{{ "Contribution" }}</span
-                                    >
-                                </button>
+                                        <i class="bi bi-key-fill"></i>
+                                        <span>Ganti Password</span>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </transition>
                 <!-- Staff Obligations -->
-                <div class="col-lg-7 col-12" v-if="auth_user.roles_id == 99 || auth_user.id == profile.id">
-                    <div class="row gx-4">
-                        <div class="col-lg-6 col-12">
+                <div
+                    class="col-12 profile-obligations"
+                    v-if="section !== 'profile' && (auth_user.roles_id == 99 || auth_user.id == profile.id)"
+                >
+                    <div class="row gx-3 gy-3">
+                        <div class="col-12">
                             <transition
                                 name="fade-slide-rtl"
-                                @after-leave="setActiveTab()"
                             >
                                 <!-- Logbook -->
                                 <div
                                     id="logbook-upload"
-                                    class="card p-3"
-                                    v-if="activeTab == 2 || isLargeScreen"
+                                    class="card p-3 obligation-card"
+                                    v-if="section === 'logbook'"
                                 >
                                     <div
                                         class="d-flex "
@@ -921,13 +819,6 @@ watch(
                                             ></i
                                             >{{ "Logbook" }}
                                         </span>
-                                        <button
-                                            class="btn btn-sm text-primary fw-light ms-auto p-0 d-lg-none d-flex"
-                                            @click="setTargetTab(1)"
-                                        >
-                                            <i class="bi bi-chevron-left"></i>
-                                            {{ "Back" }}
-                                        </button>
                                     </div>
                                     <!-- Add Logbook -->
                                     <form
@@ -1244,16 +1135,15 @@ watch(
                                 </div>
                             </transition>
                         </div>
-                        <div class="col-lg-6 col-12">
+                        <div class="col-12">
                             <transition
                                 name="fade-slide-rtl"
-                                @after-leave="setActiveTab()"
                             >
                                 <!-- Contribution -->
                                 <div
                                     id="iwp-payment"
-                                    class="card p-3"
-                                    v-if="activeTab == 3 || isLargeScreen"
+                                    class="card p-3 obligation-card"
+                                    v-if="section === 'iwp'"
                                 >
                                     <div
                                         class="d-flex "
@@ -1266,15 +1156,6 @@ watch(
                                             ></i
                                             >{{ "Contribution" }}
                                         </span>
-                                        <button
-                                            class="btn btn-sm text-primary fw-light ms-auto p-0 d-lg-none d-flex"
-                                            @click="setTargetTab(1)"
-                                        >
-                                            <i
-                                                class="bi bi-chevron-left mb-0"
-                                            ></i>
-                                            {{ "Back" }}
-                                        </button>
                                     </div>
                                     <div class="mt-2">
                                         <span
@@ -1529,6 +1410,92 @@ watch(
     <!-- Notif Toast -->
     <Notif ref="toastNotifRef" />
 </template>
+
+<style scoped>
+.profile-page,
+.profile-grid,
+.profile-grid > * {
+    min-width: 0;
+}
+
+.profile-summary-card,
+.obligation-card {
+    box-shadow: 0 2px 8px rgba(30, 41, 59, 0.05) !important;
+}
+
+.profile-feature-page {
+    max-width: 760px !important;
+}
+
+.profile-feature-page .obligation-card {
+    width: 100%;
+}
+
+.profile-photo-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.65rem;
+    background: #f8fafc;
+}
+
+.profile-photo-card > img {
+    display: block;
+    aspect-ratio: 4 / 5;
+    min-height: 0 !important;
+    object-fit: cover;
+}
+
+.obligation-card {
+    scroll-margin-top: 0.75rem;
+}
+
+@media (max-width: 991.98px) {
+    .profile-obligations,
+    .profile-obligations > .row,
+    .profile-obligations > .row > div {
+        min-width: 0;
+    }
+
+    .obligation-card {
+        width: 100%;
+        margin: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .profile-page {
+        margin-bottom: 0 !important;
+    }
+
+    .profile-page .form-floating > label {
+        max-width: calc(100% - 1rem);
+    }
+
+    .profile-photo-card {
+        max-width: 15rem;
+        margin-inline: auto !important;
+    }
+
+    .profile-photo-card > img {
+        max-height: 15rem;
+        aspect-ratio: 1 / 1;
+    }
+
+    .profile-mobile-actions .btn {
+        flex: 1;
+        margin-left: 0 !important;
+    }
+
+    .profile-mobile-actions .d-flex.mt-2 {
+        gap: 0.5rem;
+    }
+
+    .obligation-card {
+        padding: 0.9rem !important;
+    }
+}
+</style>
 
 
 
