@@ -15,17 +15,17 @@ const errorBg = computed(() => ({
         style="min-height: 100vh; width: 100%; margin: 0;"
         :style="errorBg"
     >
-        <div class="d-flex w-100 h-100">
+        <div class="flex w-full h-full">
             <div class="container" style="height: 100vh">
-                <div class="row align-item-center h-100">
+                <div class="row align-item-center h-full">
                     <!-- Content Error -->
                     <div class="col-12 col-lg-7 order-2 order-lg-1">
-                        <div class="d-flex h-100">
+                        <div class="flex h-full">
                             <div
-                                class="card rounded-2 bg-light my-lg-auto mb-auto mt-0 shadow mx-3 p-3 w-100 border-secondary-subtle border"
+                                class="card rounded-2 bg-light my-lg-auto mb-auto mt-0 shadow mx-3 p-3 w-full border-secondary-subtle border"
                             >
                                 <div
-                                    class="d-flex border-bottom border-primary pb-3"
+                                    class="flex border-b border-primary pb-3"
                                 >
                                     <span class="h1 text-primary my-auto">
                                         {{ "Oops!" }}
@@ -40,17 +40,17 @@ const errorBg = computed(() => ({
                                 </div>
                                 <slot name="caption" />
 
-                                <div class="d-flex mt-3">
+                                <div class="flex mt-3">
                                     <a
                                         :href="route('login')"
-                                        class="btn btn-sm btn-primary border-0 w-75"
+                                        class="btn btn-sm btn-primary border-0 w-3/4"
                                     >
                                         {{ "Back to Home" }}
                                     </a>
                                     <a
                                         target="_blank"
                                         href="https://docs.google.com/forms/d/e/1FAIpQLScC1aottJgG3y1JCFt1UQwvaW2dSLO3DxHq3Ds3k5DL1VaSZA/viewform?usp=sharing"
-                                        class="btn btn-sm btn-secondary border-0 w-25 ms-3"
+                                        class="btn btn-sm btn-secondary border-0 w-1/4 ms-3"
                                     >
                                         {{ "Report" }}
                                     </a>
@@ -60,7 +60,7 @@ const errorBg = computed(() => ({
                         </div>
                     </div>
                     <div class="col-12 col-lg-5 order-1 order-lg-2">
-                        <div class="d-flex h-100">
+                        <div class="flex h-full">
                             <slot name="image" />
                         </div>
                     </div>

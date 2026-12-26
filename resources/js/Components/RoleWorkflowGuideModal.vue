@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue';
-import { usePage } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import { getRoleWorkflow, ROLE_WORKFLOWS } from '@/utils/roleWorkflows';
 
 const page = usePage();
@@ -69,24 +69,24 @@ defineExpose({ open, close });
             >
                 <div class="guide-modal-container" role="dialog" aria-modal="true">
                     <!-- Modal Header -->
-                    <div class="guide-modal-header text-white" :style="{ background: currentWorkflow.theme?.gradient || 'linear-gradient(135deg, #1e1b4b, #3730a3)' }">
-                        <div class="d-flex justify-content-between align-items-start w-100">
-                            <div class="d-flex align-items-center gap-3">
+                    <div class="guide-modal-header text-white" :style="{ background: currentWorkflow.theme?.gradient || 'linear-gradient(135deg, #071e3d, #004182)' }">
+                        <div class="flex justify-between items-start w-full">
+                            <div class="flex items-center gap-3">
                                 <div class="guide-role-icon shadow-sm">
                                     <i :class="['bi', currentWorkflow.icon || 'bi-stars']"></i>
                                 </div>
                                 <div>
-                                    <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
-                                        <span class="badge rounded-pill bg-white bg-opacity-25 text-white fw-normal px-2 py-1">
+                                    <div class="flex items-center gap-2 flex-wrap mb-1">
+                                        <span class="badge rounded-full bg-white/20 text-white font-medium px-2.5 py-1">
                                             {{ currentWorkflow.category }}
                                         </span>
-                                        <span v-if="selectedRoleId === userRoleId" class="badge rounded-pill bg-warning text-dark fw-bold px-2 py-1">
+                                        <span v-if="selectedRoleId === userRoleId" class="badge rounded-full bg-[#FFD700] text-[#071e3d] font-bold px-2.5 py-1">
                                             <i class="bi bi-person-check-fill me-1"></i> Peran Anda
                                         </span>
                                     </div>
-                                    <h4 class="guide-modal-title mb-0 fw-bold">
+                                    <h4 class="guide-modal-title mb-0 font-bold">
                                         {{ currentWorkflow.title }}
-                                        <small class="fs-6 opacity-75 fw-normal d-block d-md-inline ms-md-2">
+                                        <small class="fs-6 opacity-75 font-normal block d-md-inline ms-md-2">
                                             ({{ currentWorkflow.alias }})
                                         </small>
                                     </h4>
@@ -109,7 +109,7 @@ defineExpose({ open, close });
                         </div>
 
                         <!-- Tab Navigators -->
-                        <div class="guide-tabs mt-3 d-flex gap-2 border-top border-white border-opacity-20 pt-2 flex-wrap">
+                        <div class="guide-tabs mt-3 flex gap-2 border-t border-white/20 pt-2 flex-wrap">
                             <button
                                 class="guide-tab-btn"
                                 :class="{ active: activeTab === 'steps' }"
@@ -148,15 +148,15 @@ defineExpose({ open, close });
                     <div class="guide-modal-body p-3 p-md-4">
                         <!-- TAB 1: STEPS (ALUR KERJA HARIAN) -->
                         <div v-if="activeTab === 'steps'" class="steps-container">
-                            <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                            <div class="flex items-center justify-between mb-3 pb-2 border-b">
                                 <div>
-                                    <h6 class="fw-bold mb-1 text-dark">
+                                    <h6 class="font-bold mb-1 text-dark">
                                         <i class="bi bi-signpost-split-fill text-primary me-2"></i>
                                         Langkah Kerja Harian Mandiri
                                     </h6>
                                     <small class="text-muted">Ikuti alur kerja berikut secara berurutan agar aktivitas peran Anda tercatat rapi.</small>
                                 </div>
-                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1">
+                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-full px-3 py-1">
                                     {{ currentWorkflow.steps?.length || 0 }} Langkah Utama
                                 </span>
                             </div>
@@ -165,12 +165,12 @@ defineExpose({ open, close });
                                 <div
                                     v-for="(st, idx) in currentWorkflow.steps"
                                     :key="idx"
-                                    class="stepper-item d-flex gap-3 mb-4"
+                                    class="stepper-item flex gap-3 mb-4"
                                 >
                                     <!-- Stepper Number & Connector -->
-                                    <div class="stepper-track d-flex flex-column align-items-center">
+                                    <div class="stepper-track flex flex-col items-center">
                                         <div
-                                            class="stepper-circle fw-bold text-white shadow-sm"
+                                            class="stepper-circle font-bold text-white shadow-sm"
                                             :style="{ backgroundColor: currentWorkflow.theme?.accentColor || '#4f46e5' }"
                                         >
                                             {{ st.step }}
@@ -179,13 +179,13 @@ defineExpose({ open, close });
                                     </div>
 
                                     <!-- Stepper Content Card -->
-                                    <div class="stepper-card card border-0 shadow-sm p-3 w-100 rounded-3" :style="{ backgroundColor: currentWorkflow.theme?.lightBg || '#f8fafc' }">
-                                        <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-2">
-                                            <div class="d-flex align-items-center gap-2">
+                                    <div class="stepper-card card border-0 shadow-sm p-3 w-full rounded-lg" :style="{ backgroundColor: currentWorkflow.theme?.lightBg || '#f8fafc' }">
+                                        <div class="flex justify-between items-start gap-2 flex-wrap mb-2">
+                                            <div class="flex items-center gap-2">
                                                 <div class="step-icon-badge text-white rounded p-1 px-2" :style="{ backgroundColor: currentWorkflow.theme?.accentColor || '#4f46e5' }">
                                                     <i :class="['bi', st.icon || 'bi-arrow-right-circle']"></i>
                                                 </div>
-                                                <h6 class="mb-0 fw-bold text-dark">{{ st.title }}</h6>
+                                                <h6 class="mb-0 font-bold text-dark">{{ st.title }}</h6>
                                             </div>
                                             <span class="badge bg-white text-secondary border small">
                                                 Langkah ke-{{ st.step }}
@@ -194,16 +194,16 @@ defineExpose({ open, close });
                                         <p class="small text-secondary mb-3 lh-sm">
                                             {{ st.desc }}
                                         </p>
-                                        <div class="d-flex justify-content-end">
-                                            <a
+                                        <div class="flex justify-end">
+                                            <Link
                                                 :href="route(st.route) + (st.hash || '')"
-                                                class="btn btn-sm text-white fw-medium shadow-sm d-inline-flex align-items-center gap-2 rounded-pill px-3"
-                                                :style="{ backgroundColor: currentWorkflow.theme?.accentColor || '#4f46e5' }"
+                                                class="btn btn-sm text-white font-medium shadow-sm inline-flex items-center gap-2 rounded-full px-3"
+                                                :style="{ backgroundColor: currentWorkflow.theme?.accentColor || '#004182' }"
                                                 @click="close"
                                             >
                                                 <span>{{ st.btnText }}</span>
                                                 <i class="bi bi-arrow-right"></i>
-                                            </a>
+                                            </Link>
                                         </div>
                                     </div>
                                 </div>
@@ -212,8 +212,8 @@ defineExpose({ open, close });
 
                         <!-- TAB 2: GLOSSARY (KAMUS ISTILAH) -->
                         <div v-else-if="activeTab === 'glossary'" class="glossary-container">
-                            <div class="mb-3 pb-2 border-bottom">
-                                <h6 class="fw-bold mb-1 text-dark">
+                            <div class="mb-3 pb-2 border-b">
+                                <h6 class="font-bold mb-1 text-dark">
                                     <i class="bi bi-book-half text-primary me-2"></i>
                                     Kamus Istilah & Simbol Operasional
                                 </h6>
@@ -226,10 +226,10 @@ defineExpose({ open, close });
                                     :key="idx"
                                     class="col-12 col-md-6"
                                 >
-                                    <div class="card h-100 border-0 shadow-sm p-3 rounded-3 bg-light">
-                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                    <div class="card h-full border-0 shadow-sm p-3 rounded-lg bg-light">
+                                        <div class="flex items-center gap-2 mb-2">
                                             <span class="badge bg-primary text-white">Istilah</span>
-                                            <h6 class="fw-bold mb-0 text-dark">{{ item.term }}</h6>
+                                            <h6 class="font-bold mb-0 text-dark">{{ item.term }}</h6>
                                         </div>
                                         <p class="small text-secondary mb-0 lh-sm">
                                             {{ item.desc }}
@@ -241,25 +241,25 @@ defineExpose({ open, close });
 
                         <!-- TAB 3: FAQS (TANYA JAWAB) -->
                         <div v-else-if="activeTab === 'faqs'" class="faqs-container">
-                            <div class="mb-3 pb-2 border-bottom">
-                                <h6 class="fw-bold mb-1 text-dark">
+                            <div class="mb-3 pb-2 border-b">
+                                <h6 class="font-bold mb-1 text-dark">
                                     <i class="bi bi-patch-question-fill text-primary me-2"></i>
                                     Pertanyaan Sering Ditanyakan (FAQ)
                                 </h6>
                                 <small class="text-muted">Solusi cepat untuk kendala yang kerap dihadapi saat mengoperasikan sistem.</small>
                             </div>
 
-                            <div class="d-flex flex-column gap-3">
+                            <div class="flex flex-col gap-3">
                                 <div
                                     v-for="(faq, idx) in currentWorkflow.faqs"
                                     :key="idx"
-                                    class="card border-0 shadow-sm p-3 rounded-3"
+                                    class="card border-0 shadow-sm p-3 rounded-lg"
                                 >
-                                    <h6 class="fw-bold text-dark d-flex align-items-start gap-2 mb-2">
-                                        <span class="badge bg-danger rounded-circle p-1 px-2">Q</span>
+                                    <h6 class="font-bold text-dark flex items-start gap-2 mb-2">
+                                        <span class="badge bg-danger rounded-full p-1 px-2">Q</span>
                                         <span>{{ faq.q }}</span>
                                     </h6>
-                                    <div class="p-2 px-3 rounded bg-light border-start border-3 border-success small text-secondary">
+                                    <div class="p-2 px-3 rounded bg-light border-l border-3 border-success small text-secondary">
                                         <strong class="text-success me-1">Jawaban:</strong>
                                         <span>{{ faq.a }}</span>
                                     </div>
@@ -269,8 +269,8 @@ defineExpose({ open, close });
 
                         <!-- TAB 4: ALL ROLES SWITCHER (ELEVATED ONLY) -->
                         <div v-else-if="activeTab === 'all-roles'" class="all-roles-container">
-                            <div class="mb-3 pb-2 border-bottom">
-                                <h6 class="fw-bold mb-1 text-dark">
+                            <div class="mb-3 pb-2 border-b">
+                                <h6 class="font-bold mb-1 text-dark">
                                     <i class="bi bi-people-fill text-primary me-2"></i>
                                     Lihat SOP & Panduan Seluruh Role
                                 </h6>
@@ -285,16 +285,16 @@ defineExpose({ open, close });
                                 >
                                     <button
                                         type="button"
-                                        class="btn w-100 text-start p-2 rounded-3 border d-flex align-items-center gap-2"
+                                        class="btn w-full text-left p-2 rounded-lg border flex items-center gap-2"
                                         :class="selectedRoleId === Number(rId) ? 'border-primary bg-primary-subtle' : 'bg-white hover-light'"
                                         @click="selectRole(rId)"
                                     >
-                                        <div class="rounded-circle p-2 text-white d-flex align-items-center justify-content-center" :style="{ backgroundColor: wf.theme?.accentColor || '#4f46e5', width: '36px', height: '36px' }">
+                                        <div class="rounded-full p-2 text-white flex items-center justify-center" :style="{ backgroundColor: wf.theme?.accentColor || '#4f46e5', width: '36px', height: '36px' }">
                                             <i :class="['bi', wf.icon || 'bi-person']"></i>
                                         </div>
-                                        <div class="text-truncate">
-                                            <div class="fw-bold small text-dark text-truncate">{{ wf.title }}</div>
-                                            <small class="text-muted d-block text-truncate">{{ wf.alias }}</small>
+                                        <div class="truncate">
+                                            <div class="font-bold small text-dark truncate">{{ wf.title }}</div>
+                                            <small class="text-muted block truncate">{{ wf.alias }}</small>
                                         </div>
                                     </button>
                                 </div>
@@ -303,14 +303,14 @@ defineExpose({ open, close });
                     </div>
 
                     <!-- Modal Footer -->
-                    <div class="guide-modal-footer bg-light p-3 px-4 border-top d-flex justify-content-between align-items-center">
-                        <div class="d-flex align-items-center gap-2 small text-muted">
+                    <div class="guide-modal-footer bg-light p-3 px-4 border-t flex justify-between items-center">
+                        <div class="flex items-center gap-2 small text-muted">
                             <i class="bi bi-lightbulb-fill text-warning"></i>
                             <span>Panduan terpadu SEEOIS v{{ $page.props.app?.version || '6.0' }} — semua alur penting dalam satu tempat.</span>
                         </div>
                         <button
                             type="button"
-                            class="btn btn-primary rounded-pill px-4 fw-medium"
+                            class="btn btn-primary rounded-full px-4 font-medium"
                             @click="close"
                         >
                             <i class="bi bi-check2-circle me-1"></i> Paham & Tutup

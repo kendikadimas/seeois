@@ -1,4 +1,5 @@
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import Notif from "@/Components/Notif.vue";
 import GuestLayout from "@/Layouts/GuestLayout.vue";
 import ModalConfirmation from "@/Components/ModalConfirmation.vue";
@@ -76,7 +77,7 @@ function handleSubmitUpdatePassword() {
     });
 }
 function showUpdateProfileModal(is_true) {
-    modalUpdateProfile.value = bootstrap.Modal.getOrCreateInstance(
+    modalUpdateProfile.value = Modal.getOrCreateInstance(
         modalUpdateProfileRef.value
     );
     if (is_true) {
@@ -87,7 +88,7 @@ function showUpdateProfileModal(is_true) {
 }
 
 function showUpdatePasswordModal(is_true) {
-    modalUpdatePassword.value = bootstrap.Modal.getOrCreateInstance(
+    modalUpdatePassword.value = Modal.getOrCreateInstance(
         modalUpdatePasswordRef.value
     );
     if (is_true) {
@@ -136,9 +137,9 @@ watch(
             style="min-height: 100vh; min-width: 100vw"
         >
             <div class="bg-warning shadow-lg mx-auto px-3 py-3">
-                <div class="d-flex text-primary-emphasis">
+                <div class="flex text-primary-emphasis">
                     <div class="card bg-white shadow p-3 mx-auto">
-                        <div class="d-flex">
+                        <div class="flex">
                             <button
                                 class="btn btn-sm btn-light text-primary"
                                 @click="router.visit(route('shop'))"
@@ -147,7 +148,7 @@ watch(
                                 <span class="ms-2">{{ "Back" }}</span>
                             </button>
                             <div
-                                class="border-start border-primary border-2 mx-3 my-1"
+                                class="border-l border-primary border-2 mx-3 my-1"
                             ></div>
                             <span class="h4 text-warning my-auto">
                                 <i class="bi bi-person-fill"></i>
@@ -161,12 +162,12 @@ watch(
                 <div class="row g-4">
                     <div class="col-12 col-xl-7">
                         <div class="card bg-white shadow-sm p-3">
-                            <div class="d-block position-relative">
+                            <div class="block relative">
                                 <div class="dropdown">
                                     <button
                                         data-bs-toggle="dropdown"
                                         aria-expanded="false"
-                                        class="btn btn-sm btn-outline-secondary end-0 top-0 position-absolute mt-1 me-1 border-0"
+                                        class="btn btn-sm btn-outline-secondary end-0 top-0 absolute mt-1 me-1 border-0"
                                     >
                                         <i class="bi bi-gear-fill"></i>
                                     </button>
@@ -175,7 +176,7 @@ watch(
                                     >
                                         <ul class="list-group list-group-flush">
                                             <li
-                                                class="list-group-item list-group-item-action p-2 d-flex rounded-top"
+                                                class="list-group-item list-group-item-action p-2 flex rounded-top"
                                                 @click="
                                                     showUpdateProfileModal(true)
                                                 "
@@ -186,7 +187,7 @@ watch(
                                                 >{{ "Profile" }}
                                             </li>
                                             <li
-                                                class="list-group-item list-group-item-action p-2 d-flex rounded-bottom"
+                                                class="list-group-item list-group-item-action p-2 flex rounded-bottom"
                                                 @click="
                                                     showUpdatePasswordModal(
                                                         true
@@ -202,7 +203,7 @@ watch(
                                     </div>
                                 </div>
                                 <div
-                                    class="rounded d-xl-inline-block d-block mx-auto mx-xl-0 float-xl-start position-relative"
+                                    class="rounded d-xl-inline-block block mx-auto mx-xl-0 float-xl-start relative"
                                     :style="{ width: '40%' }"
                                 >
                                     <img
@@ -212,7 +213,7 @@ watch(
                                                 'example.png')
                                         "
                                         alt="image"
-                                        class="w-100 rounded"
+                                        class="w-full rounded"
                                         style="
                                             aspect-ratio: 1;
                                             object-fit: cover;
@@ -221,7 +222,7 @@ watch(
                                     />
                                     <button
                                         @click="triggerFileUploadProfileImage()"
-                                        class="btn btn-sm btn-primary border-0 shadow rounded-5 position-absolute end-0 bottom-0 me-2 mb-2"
+                                        class="btn btn-sm btn-primary border-0 shadow rounded-2xl absolute end-0 bottom-0 me-2 mb-2"
                                     >
                                         <i class="bi bi-camera"></i>
                                     </button>
@@ -229,15 +230,15 @@ watch(
                                     <input
                                         ref="inputProfileImageRef"
                                         type="file"
-                                        class="d-none"
+                                        class="hidden"
                                         @change="handleFileUploadProfileImage"
                                     />
                                 </div>
                                 <div
-                                    class="d-xl-inline-block d-lg-block ps-3 float-xl-end"
+                                    class="d-xl-inline-block lg:block ps-3 float-xl-end"
                                     style="width: 60%"
                                 >
-                                    <div class="d-flex mt-3 mt-xl-0">
+                                    <div class="flex mt-3 mt-xl-0">
                                         <i
                                             class="bi bi-person text-secondary fs-5 me-3 my-auto"
                                         ></i>
@@ -255,7 +256,7 @@ watch(
                                             </p>
                                         </div>
                                     </div>
-                                    <div class="d-flex mt-3">
+                                    <div class="flex mt-3">
                                         <i
                                             class="bi bi-envelope-at text-secondary fs-5 me-3 my-auto"
                                         ></i>
@@ -273,7 +274,7 @@ watch(
                                             </p>
                                         </div>
                                     </div>
-                                    <div class="d-flex mt-3">
+                                    <div class="flex mt-3">
                                         <i
                                             class="bi bi-whatsapp text-secondary fs-5 me-3 my-auto"
                                         ></i>
@@ -291,7 +292,7 @@ watch(
                                             </p>
                                         </div>
                                     </div>
-                                    <div class="d-flex mt-3">
+                                    <div class="flex mt-3">
                                         <i
                                             class="bi bi-cake2 text-secondary fs-5 me-3 my-auto"
                                         ></i>
@@ -309,7 +310,7 @@ watch(
                                             </p>
                                         </div>
                                     </div>
-                                    <div class="d-flex mt-3">
+                                    <div class="flex mt-3">
                                         <i
                                             class="bi bi-geo-alt text-secondary fs-5 me-3 my-auto"
                                         ></i>
@@ -347,7 +348,7 @@ watch(
                 <div class="modal-header py-1 ps-3 pe-2">
                     <span class="modal-title fs-5 text-primary-emphasis">
                         <i
-                            class="bi bi-person-vcard border-secondary-subtle border-2 border-end pe-2"
+                            class="bi bi-person-vcard border-secondary-subtle border-2 border-r pe-2"
                         ></i>
                         {{ "Update Profile" }}
                     </span>
@@ -364,10 +365,10 @@ watch(
                     @submit.prevent="handleSubmitUpdateProfile()"
                 >
                     <div class="modal-body bg-light">
-                        <div class="row justify-content-center">
-                            <div class="col-4 col-lg-3 d-flex">
+                        <div class="row justify-center">
+                            <div class="col-4 col-lg-3 flex">
                                 <label
-                                    class="form-label d-inline-block my-auto"
+                                    class="form-label inline-block my-auto"
                                     >{{ "Email" }}</label
                                 >
                             </div>
@@ -375,11 +376,11 @@ watch(
                                 <span>{{ auth_user.email }}</span>
                             </div>
                         </div>
-                        <div class="row justify-content-center mt-2">
-                            <div class="col-4 col-lg-3 d-flex">
+                        <div class="row justify-center mt-2">
+                            <div class="col-4 col-lg-3 flex">
                                 <label
                                     for="profile_name"
-                                    class="form-label d-inline-block my-auto"
+                                    class="form-label inline-block my-auto"
                                     >{{ "Name" }}</label
                                 >
                             </div>
@@ -387,7 +388,7 @@ watch(
                                 <input
                                     id="profile_name"
                                     type="text"
-                                    class="form-control form-control-sm d-inline-block"
+                                    class="form-control form-control-sm inline-block"
                                     v-model="formUpdateProfile.name"
                                     required
                                 />
@@ -396,11 +397,11 @@ watch(
                                 />
                             </div>
                         </div>
-                        <div class="row justify-content-center mt-2">
-                            <div class="col-4 col-lg-3 d-flex">
+                        <div class="row justify-center mt-2">
+                            <div class="col-4 col-lg-3 flex">
                                 <label
                                     for="profile_phone"
-                                    class="form-label d-inline-block my-auto"
+                                    class="form-label inline-block my-auto"
                                     >{{ "Whatsapp/Phone" }}</label
                                 >
                             </div>
@@ -408,7 +409,7 @@ watch(
                                 <input
                                     id="profile_phone"
                                     type="tel"
-                                    class="form-control form-control-sm d-inline-block"
+                                    class="form-control form-control-sm inline-block"
                                     v-model="formUpdateProfile.phone"
                                     required
                                 />
@@ -417,11 +418,11 @@ watch(
                                 />
                             </div>
                         </div>
-                        <div class="row justify-content-center mt-2">
-                            <div class="col-4 col-lg-3 d-flex">
+                        <div class="row justify-center mt-2">
+                            <div class="col-4 col-lg-3 flex">
                                 <label
                                     for="profile_location"
-                                    class="form-label d-inline-block my-auto"
+                                    class="form-label inline-block my-auto"
                                     >{{ "Location" }}</label
                                 >
                             </div>
@@ -429,7 +430,7 @@ watch(
                                 <input
                                     id="profile_location"
                                     type="text"
-                                    class="form-control form-control-sm d-inline-block"
+                                    class="form-control form-control-sm inline-block"
                                     v-model="formUpdateProfile.location"
                                 />
                                 <InputError
@@ -454,7 +455,7 @@ watch(
                 <div class="modal-header py-1 ps-3 pe-2">
                     <span class="modal-title fs-5 text-primary-emphasis">
                         <i
-                            class="bi bi-key border-secondary-subtle border-2 border-end pe-2"
+                            class="bi bi-key border-secondary-subtle border-2 border-r pe-2"
                         ></i>
                         {{ "Update Password" }}
                     </span>
@@ -471,10 +472,10 @@ watch(
                     @submit.prevent="handleSubmitUpdatePassword()"
                 >
                     <div class="modal-body bg-light">
-                        <div class="row justify-content-center">
+                        <div class="row justify-center">
                             <div class="col-10">
                                 <span
-                                    class="text-secondary d-block"
+                                    class="text-secondary block"
                                     style="text-align: justify"
                                     >{{
                                         "Be caution, you will update your password account. If you are forget, you can choose 'forget password' in the login or register page."
@@ -483,7 +484,7 @@ watch(
                             </div>
                         </div>
                         <!-- Old Password -->
-                        <div class="row justify-content-center mt-3">
+                        <div class="row justify-center mt-3">
                             <div class="col-5 col-lg-4">
                                 <label
                                     for="old_password"
@@ -527,7 +528,7 @@ watch(
                             </div>
                         </div>
                         <!-- New Password -->
-                        <div class="row justify-content-center mt-3">
+                        <div class="row justify-center mt-3">
                             <div class="col-5 col-lg-4">
                                 <label for="password" class="form-label my-1"
                                     >New Password</label
@@ -566,7 +567,7 @@ watch(
                             </div>
                         </div>
                         <!-- Confirm Password -->
-                        <div class="row justify-content-center mt-3">
+                        <div class="row justify-center mt-3">
                             <div class="col-5 col-lg-4">
                                 <label
                                     for="password_confirmation"

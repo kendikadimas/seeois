@@ -39,29 +39,29 @@ function confirmation(route, message) {
     <ModalConfirmation ref="modalConfirmationRef" />
 
     <div class="container-fluid g-0 auth-shell">
-        <div class="row g-0 vh-100">
-            <div class="col-lg-6 d-none d-lg-flex flex-column justify-content-center align-items-center bg-primary bg-gradient text-white p-5">
+        <div class="row g-0 h-screen">
+            <div class="col-lg-6 hidden lg:flex flex-col justify-center items-center bg-primary bg-gradient text-white p-5">
                 <div class="text-center" style="max-width: 450px;">
-                    <div class="mb-4 d-flex ">
-                        <div class="mx-auto d-flex align-items-center justify-content-center bg-white bg-opacity-25 rounded-circle shadow-lg" style="width: 130px; height: 130px;">
-                            <img :src="logoSrc" alt="SEEO Logo" class="rounded-circle" style="width: 90px; height: 90px;">
+                    <div class="mb-4 flex">
+                        <div class="mx-auto flex items-center justify-center bg-white bg-opacity-25 rounded-full shadow-lg" style="width: 130px; height: 130px;">
+                            <img :src="logoSrc" alt="SEEO Logo" class="rounded-full" style="width: 90px; height: 90px;">
                         </div>
                     </div>
-                    <h1 class="display-4 fw-bolder mb-3">SIS v{{ $page.props.app?.version || '6.0' }}</h1>
-                    <h2 class="h3 fw-light mb-4">SEEO INFORMATION SYSTEM</h2>
+                    <h1 class="display-4 font-extrabold mb-3">SIS v{{ $page.props.app?.version || '6.0' }}</h1>
+                    <h2 class="h3 font-light mb-4">SEEO INFORMATION SYSTEM</h2>
                 </div>
             </div>
 
-            <div class="col-lg-6 d-flex flex-column justify-content-center align-items-center bg-light p-4 p-lg-5">
+            <div class="col-lg-6 flex flex-col justify-center items-center bg-light p-4 p-lg-5">
                 
-                <div class="card shadow-lg border-0 rounded-4" style="width: 100%; max-width: 450px;">
+                <div class="card shadow-lg border-0 rounded-xl" style="width: 100%; max-width: 450px;">
                     <div class="card-body p-4 p-lg-5">
                         
                         <div class="text-center mb-4">
-                            <div class="d-lg-none mb-4">
+                            <div class="lg:hidden mb-4">
                                 <img :src="logoSrc" alt="SEEO Logo" style="width: 70px; height: 70px;">
                             </div>
-                            <h2 class="h3 fw-bold mb-2">Verifikasi Email Anda</h2>
+                            <h2 class="h3 font-bold mb-2">Verifikasi Email Anda</h2>
                             <p class="text-muted">Satu langkah terakhir!</p>
                         </div>
                         
@@ -79,7 +79,7 @@ function confirmation(route, message) {
                             Link verifikasi baru telah dikirimkan ke alamat email yang Anda berikan saat pendaftaran.
                         </div>
 
-                        <div class="mt-4 d-flex justify-content-between align-items-center">
+                        <div class="mt-4 flex justify-between items-center">
                             <button
                                 @click="submit"
                                 class="btn btn-primary"

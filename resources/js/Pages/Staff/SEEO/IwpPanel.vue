@@ -26,11 +26,11 @@
             </div>
 
             <div class="card shadow-sm border-0">
-                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0 fw-bold">Pending Staff Payment Receipts</h5>
-                    <div class="d-flex align-items-center gap-3">
+                <div class="card-header bg-white py-3 flex justify-between items-center">
+                    <h5 class="mb-0 font-bold">Pending Staff Payment Receipts</h5>
+                    <div class="flex items-center gap-3">
                         <span v-if="filters.search" class="small text-muted">Results for "{{ filters.search }}"</span>
-                        <span class="badge bg-primary px-3 rounded-pill">{{ pendingReceipts.length }}</span>
+                        <span class="badge bg-primary px-3 rounded-full">{{ pendingReceipts.length }}</span>
                     </div>
                 </div>
                 <div class="table-responsive">
@@ -40,17 +40,17 @@
                                 <th>Employee</th>
                                 <th class="text-center">Months</th>
                                 <th>Receipt File</th>
-                                <th class="text-end px-4">Action</th>
+                                <th class="text-right px-4">Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr v-for="receipt in pendingReceipts" :key="receipt.id">
-                                <td class="fw-medium">{{ receipt.contribution?.employee?.name || '-' }}</td>
+                                <td class="font-medium">{{ receipt.contribution?.employee?.name || '-' }}</td>
                                 <td class="text-center">
                                     <span class="badge bg-info-subtle text-info border border-info-subtle px-3">{{ receipt.months }}</span>
                                 </td>
                                 <td class="text-muted small">{{ receipt.receipt }}</td>
-                                <td class="text-end px-4">
+                                <td class="text-right px-4">
                                     <button class="btn btn-sm btn-primary px-3" @click="showPreview(receipt)">
                                         <i class="bi bi-eye me-1"></i> Preview & Validate
                                     </button>
@@ -58,7 +58,7 @@
                             </tr>
                             <tr v-if="pendingReceipts.length === 0">
                                 <td colspan="4" class="text-center text-muted py-5 italic">
-                                    <i class="bi bi-check2-circle d-block mb-2 fs-2 text-success"></i>
+                                    <i class="bi bi-check2-circle block mb-2 fs-2 text-success"></i>
                                     No pending receipts. All staff payments are validated.
                                 </td>
                             </tr>
@@ -73,29 +73,29 @@
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content border-0">
                     <div class="modal-header bg-dark text-white border-0">
-                        <h5 class="modal-title fw-bold">Receipt Preview</h5>
+                        <h5 class="modal-title font-bold">Receipt Preview</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
-                    <div class="modal-body p-0 bg-light d-flex align-items-center justify-content-center min-vh-50" style="overflow: hidden;">
+                    <div class="modal-body p-0 bg-light flex items-center justify-center min-vh-50" style="overflow: hidden;">
                         <img v-if="selectedReceipt?.image_url" :src="selectedReceipt.image_url" class="img-fluid shadow-sm" style="max-height: 70vh; object-fit: contain;">
                         <div v-else class="p-5 text-center text-muted">
                             <i class="bi bi-image fs-1 mb-3"></i>
                             <p>Image not available</p>
                         </div>
                     </div>
-                    <div v-if="selectedReceipt" class="p-3 bg-white border-top">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div v-if="selectedReceipt" class="p-3 bg-white border-t">
+                        <div class="flex justify-between items-center mb-3">
                             <div>
-                                <div class="small text-muted uppercase fw-bold tracking-wider">Employee</div>
-                                <div class="fw-bold fs-5">{{ selectedReceipt.contribution?.employee?.name }}</div>
+                                <div class="small text-muted uppercase font-bold tracking-wider">Employee</div>
+                                <div class="font-bold fs-5">{{ selectedReceipt.contribution?.employee?.name }}</div>
                             </div>
-                            <div class="text-end">
-                                <div class="small text-muted uppercase fw-bold tracking-wider">Payment Period</div>
+                            <div class="text-right">
+                                <div class="small text-muted uppercase font-bold tracking-wider">Payment Period</div>
                                 <div class="badge bg-primary fs-6">{{ selectedReceipt.months }} Months</div>
                             </div>
                         </div>
-                        <div class="d-grid">
-                            <button class="btn btn-success py-2 fw-bold shadow-sm" @click="confirmValidation">
+                        <div class="grid">
+                            <button class="btn btn-success py-2 font-bold shadow-sm" @click="confirmValidation">
                                 <i class="bi bi-check-lg me-2"></i> Confirm Validation
                             </button>
                         </div>
@@ -107,6 +107,7 @@
 </template>
 
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
 import { Head, router } from '@inertiajs/vue3';
 import { ref, onMounted, watch } from 'vue';
@@ -123,8 +124,8 @@ let bootstrapModal = null;
 let searchTimeout = null;
 
 onMounted(() => {
-    if (typeof window.bootstrap !== 'undefined') {
-        bootstrapModal = new window.bootstrap.Modal(modalRef.value);
+    if (typeof document !== 'undefined') {
+        bootstrapModal = new Modal(modalRef.value);
     }
 });
 

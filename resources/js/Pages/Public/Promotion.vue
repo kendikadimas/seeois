@@ -1,4 +1,5 @@
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import Notif from "@/Components/Notif.vue";
 import InputError from "@/Components/InputError.vue";
 import GuestLayout from "@/Layouts/GuestLayout.vue";
@@ -79,7 +80,7 @@ const form_add_voucher = useForm({
 function showAddVoucherModal(is_show) {
     if (modalAddVoucher.value == null) {
         const modal = document.getElementById("addVoucherModal");
-        modalAddVoucher.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalAddVoucher.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalAddVoucher.value.show();
@@ -161,22 +162,22 @@ watch(
         <Notif ref="toastNotifRef" />
         <!-- Header -->
         <div
-            class="card rounded-0 bg-warning bg-opacity-50 position-fixed start-50 translate-middle-x z-3"
+            class="card rounded-none bg-warning bg-opacity-50 fixed start-50 translate-middle-x z-3"
             :style="headerStyle"
         >
             <div class="card shadow-lg mx-auto px-3 py-3">
-                <div class="d-flex text-primary-emphasis">
+                <div class="flex text-primary-emphasis">
                     <button
                         class="btn btn-sm btn-light text-primary"
                         @click="router.visit(route('shop'))"
                     >
                         <i class="bi bi-chevron-left"></i>
-                        <span class="d-none d-lg-inline ms-2">{{
+                        <span class="hidden d-lg-inline ms-2">{{
                             "Back"
                         }}</span>
                     </button>
                     <div
-                        class="border-start border-primary border-2 mx-2 mx-lg-4"
+                        class="border-l border-primary border-2 mx-2 mx-lg-4"
                     ></div>
                     <img
                         :src="
@@ -192,7 +193,7 @@ watch(
                         <h6 class="mb-0">
                             {{ auth_user?.name ?? "Guest" }}
                         </h6>
-                        <span class="fw-light">{{
+                        <span class="font-light">{{
                             auth_user
                                 ? auth_user.roles?.name ?? "Customer"
                                 : "Please Login"
@@ -206,11 +207,11 @@ watch(
             <div class="row">
                 <div class="col-12 col-xl-5">
                     <div class="card bg-white shadow p-3">
-                        <div class="d-flex">
-                            <div class="w-50">
-                                <div class="d-flex">
+                        <div class="flex">
+                            <div class="w-1/2">
+                                <div class="flex">
                                     <span
-                                        class="d-block text-primary-emphasis h6 mb-0 me-3 my-auto"
+                                        class="block text-primary-emphasis h6 mb-0 me-3 my-auto"
                                         >{{ "My Point" }}
                                     </span>
                                     <i
@@ -222,15 +223,15 @@ watch(
                                         class="bi bi-question-circle my-auto"
                                     ></i>
                                 </div>
-                                <span class="d-block text-warning fs-5 fw-bold">
+                                <span class="block text-warning fs-5 font-bold">
                                     <i class="fa-solid fa-coins me-1"></i>
                                     {{ auth_user?.point ?? 0 }}
                                 </span>
                             </div>
-                            <div class="w-50">
-                                <div class="d-flex">
+                            <div class="w-1/2">
+                                <div class="flex">
                                     <span
-                                        class="d-block text-primary-emphasis h6 mb-0 me-3 my-auto"
+                                        class="block text-primary-emphasis h6 mb-0 me-3 my-auto"
                                         >{{ "My Voucher" }}
                                     </span>
                                     <i
@@ -242,7 +243,7 @@ watch(
                                         class="bi bi-question-circle my-auto"
                                     ></i>
                                 </div>
-                                <span class="d-block text-warning fs-5 fw-bold">
+                                <span class="block text-warning fs-5 font-bold">
                                     <i class="fa-solid fa-ticket me-1"></i>
                                     {{ customer_voucher?.length ?? 0 }}
                                 </span>
@@ -250,7 +251,7 @@ watch(
                         </div>
                     </div>
                     <div
-                        class="d-flex d-xl-none mt-4 bg-white shadow-sm p-2 rounded"
+                        class="flex xl:hidden mt-4 bg-white shadow-sm p-2 rounded"
                     >
                         <button
                             :class="
@@ -294,7 +295,7 @@ watch(
                                     {{ "Available Voucher" }}</span
                                 >
                             </div>
-                            <div class="d-flex">
+                            <div class="flex">
                                 <div
                                     class="scroll-container-4 scroll-container-lg-3 scroll-thumb-warning pe-3 ps-3 pb-2 pt-3"
                                 >
@@ -302,16 +303,16 @@ watch(
                                         class="my-3"
                                         v-if="!(customer_voucher?.length > 0)"
                                     >
-                                        <div class="d-flex">
+                                        <div class="flex">
                                             <span
                                                 class="text-secondary mx-auto"
                                             >
                                                 {{ "No voucher available" }}
                                             </span>
                                         </div>
-                                        <div class="d-flex">
+                                        <div class="flex">
                                             <span
-                                                class="text-secondary mx-auto fst-italic"
+                                                class="text-secondary mx-auto italic"
                                                 style="font-size: 0.8rem"
                                             >
                                                 {{
@@ -323,7 +324,7 @@ watch(
                                     <div
                                         v-for="voucher in customer_voucher"
                                         :key="voucher.id"
-                                        class="position-relative bg-warning bg-opacity-25 d-flex rounded-4 mb-3"
+                                        class="relative bg-warning bg-opacity-25 flex rounded-xl mb-3"
                                     >
                                         <div
                                             v-for="dot in [
@@ -332,7 +333,7 @@ watch(
                                                 { top: '30%', left: '100%' },
                                                 { top: '70%', left: '100%' },
                                             ]"
-                                            class="position-absolute rounded-circle p-3 bg-white"
+                                            class="absolute rounded-full p-3 bg-white"
                                             :style="{
                                                 top: dot.top,
                                                 left: dot.left,
@@ -341,7 +342,7 @@ watch(
                                             }"
                                         ></div>
                                         <div
-                                            class="d-xl-flex d-block border-secondary-subtle rounded-3 border-0 bg-primary bg-opacity-25 my-2 mx-4 w-100 py-2 px-3"
+                                            class="xl:flex block border-secondary-subtle rounded-lg border-0 bg-primary bg-opacity-25 my-2 mx-4 w-full py-2 px-3"
                                         >
                                             <img
                                                 :src="
@@ -349,7 +350,7 @@ watch(
                                                     (voucher?.image ??
                                                         'default.png')
                                                 "
-                                                class="rounded-3 my-auto"
+                                                class="rounded-lg my-auto"
                                                 alt="Ticket Image"
                                                 :style="{
                                                     aspectRatio: '1/1',
@@ -369,7 +370,7 @@ watch(
                                                 }"
                                             >
                                                 <div
-                                                    class="d-flex bg-primary bg-opacity-10 rounded-top"
+                                                    class="flex bg-primary bg-opacity-10 rounded-top"
                                                 >
                                                     <span
                                                         class="text-primary h6 mb-0 mx-auto py-1"
@@ -387,7 +388,7 @@ watch(
                                                         }}</span
                                                     >
                                                 </div>
-                                                <div class="d-flex">
+                                                <div class="flex">
                                                     <span
                                                         class="text-primary-emphasis"
                                                         style="
@@ -410,7 +411,7 @@ watch(
                                                         </span>
                                                     </span>
                                                 </div>
-                                                <div class="d-flex mb-2">
+                                                <div class="flex mb-2">
                                                     <span
                                                         class="text-secondary"
                                                         style="
@@ -527,7 +528,7 @@ watch(
                                                                     }"
                                                                 >
                                                                     <div
-                                                                        class="d-inline"
+                                                                        class="inline"
                                                                     >
                                                                         <p
                                                                             class="mb-0"
@@ -537,7 +538,7 @@ watch(
                                                                             }}
                                                                         </p>
                                                                         <p
-                                                                            class="mb-0 fst-italic text-secondary"
+                                                                            class="mb-0 italic text-secondary"
                                                                         >
                                                                             {{
                                                                                 item.sub
@@ -566,7 +567,7 @@ watch(
                             class="card bg-white shadow-sm p-0 mt-4 mt-xl-0"
                             v-if="active_tab_voucher == 2 || isLargeScreen"
                         >
-                            <div class="d-flex shadow-sm p-3">
+                            <div class="flex shadow-sm p-3">
                                 <span
                                     class="text-primary-emphasis h6 mb-0 me-3"
                                 >
@@ -588,14 +589,14 @@ watch(
                                     {{ "Add Voucher" }}
                                 </button>
                             </div>
-                            <div class="d-flex">
+                            <div class="flex">
                                 <div
                                     class="scroll-container-4 scroll-container-lg-4 pe-3 ps-3 pt-3"
                                 >
                                     <div
                                         v-for="voucher in voucher_list"
                                         :key="voucher.id"
-                                        class="position-relative bg-warning bg-opacity-25 d-flex rounded-4 mb-3"
+                                        class="relative bg-warning bg-opacity-25 flex rounded-xl mb-3"
                                     >
                                         <div
                                             v-for="dot in [
@@ -604,7 +605,7 @@ watch(
                                                 { top: '30%', left: '100%' },
                                                 { top: '70%', left: '100%' },
                                             ]"
-                                            class="position-absolute rounded-circle p-3 bg-white"
+                                            class="absolute rounded-full p-3 bg-white"
                                             :style="{
                                                 top: dot.top,
                                                 left: dot.left,
@@ -613,7 +614,7 @@ watch(
                                             }"
                                         ></div>
                                         <div
-                                            class="d-xl-flex d-block border-secondary-subtle rounded-3 border-0 bg-primary bg-opacity-25 my-2 mx-4 w-100 py-2 px-3"
+                                            class="xl:flex block border-secondary-subtle rounded-lg border-0 bg-primary bg-opacity-25 my-2 mx-4 w-full py-2 px-3"
                                         >
                                             <img
                                                 :src="
@@ -621,7 +622,7 @@ watch(
                                                     (voucher?.image ??
                                                         'default.png')
                                                 "
-                                                class="rounded-3 my-auto"
+                                                class="rounded-lg my-auto"
                                                 alt="Ticket Image"
                                                 :style="{
                                                     aspectRatio: '1/1',
@@ -641,7 +642,7 @@ watch(
                                                 }"
                                             >
                                                 <div
-                                                    class="d-flex bg-success bg-opacity-10 rounded-top"
+                                                    class="flex bg-success bg-opacity-10 rounded-top"
                                                 >
                                                     <span
                                                         class="text-primary h6 mb-0 mx-auto py-1"
@@ -659,7 +660,7 @@ watch(
                                                         }}</span
                                                     >
                                                 </div>
-                                                <div class="d-flex">
+                                                <div class="flex">
                                                     <span
                                                         class="text-primary-emphasis"
                                                         style="
@@ -682,7 +683,7 @@ watch(
                                                         </span>
                                                     </span>
                                                 </div>
-                                                <div class="d-flex mb-2">
+                                                <div class="flex mb-2">
                                                     <span
                                                         class="text-secondary"
                                                         style="
@@ -835,7 +836,7 @@ watch(
                                                                     }"
                                                                 >
                                                                     <div
-                                                                        class="d-inline"
+                                                                        class="inline"
                                                                     >
                                                                         <p
                                                                             class="mb-0"
@@ -845,7 +846,7 @@ watch(
                                                                             }}
                                                                         </p>
                                                                         <p
-                                                                            class="mb-0 fst-italic text-secondary"
+                                                                            class="mb-0 italic text-secondary"
                                                                         >
                                                                             {{
                                                                                 item.sub
@@ -857,9 +858,9 @@ watch(
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="d-flex">
+                                                <div class="flex">
                                                     <button
-                                                        class="btn btn-sm btn-primary w-100"
+                                                        class="btn btn-sm btn-primary w-full"
                                                         :disabled="
                                                             voucher.customer
                                                                 .length >
@@ -942,17 +943,17 @@ watch(
                             "
                         >
                             <div v-if="active_tab == 1">
-                                <div class="d-flex">
+                                <div class="flex">
                                     <span
                                         class="text-primary-emphasis mx-auto mb-2"
                                         >{{ "General Condition " }}</span
                                     >
                                 </div>
-                                <div class="row mt-0 justify-content-center">
+                                <div class="row mt-0 justify-center">
                                     <div class="col-4 col-lg-3">
                                         <label
                                             for="voucher_name"
-                                            class="form-label d-inline-block"
+                                            class="form-label inline-block"
                                             >{{ "Name" }}</label
                                         >
                                     </div>
@@ -972,11 +973,11 @@ watch(
                                         />
                                     </div>
                                 </div>
-                                <div class="row mt-2 justify-content-center">
+                                <div class="row mt-2 justify-center">
                                     <div class="col-4 col-lg-3">
                                         <label
                                             for="voucher_code"
-                                            class="form-label d-inline-block"
+                                            class="form-label inline-block"
                                             >{{ "Code" }}</label
                                         >
                                     </div>
@@ -997,11 +998,11 @@ watch(
                                         />
                                     </div>
                                 </div>
-                                <div class="row mt-2 justify-content-center">
+                                <div class="row mt-2 justify-center">
                                     <div class="col-4 col-lg-3">
                                         <label
                                             for="voucher_point"
-                                            class="form-label d-inline-block"
+                                            class="form-label inline-block"
                                             >{{ "Point" }}</label
                                         >
                                     </div>
@@ -1021,11 +1022,11 @@ watch(
                                         />
                                     </div>
                                 </div>
-                                <div class="row mt-2 justify-content-center">
+                                <div class="row mt-2 justify-center">
                                     <div class="col-4 col-lg-3">
                                         <label
                                             for="voucher_start"
-                                            class="form-label d-inline-block"
+                                            class="form-label inline-block"
                                             >{{ "Start Date" }}</label
                                         >
                                     </div>
@@ -1048,11 +1049,11 @@ watch(
                                         />
                                     </div>
                                 </div>
-                                <div class="row mt-2 justify-content-center">
+                                <div class="row mt-2 justify-center">
                                     <div class="col-4 col-lg-3">
                                         <label
                                             for="voucher_end"
-                                            class="form-label d-inline-block"
+                                            class="form-label inline-block"
                                             >{{ "End Date" }}</label
                                         >
                                     </div>
@@ -1072,11 +1073,11 @@ watch(
                                         />
                                     </div>
                                 </div>
-                                <div class="row mt-2 justify-content-center">
+                                <div class="row mt-2 justify-center">
                                     <div class="col-4 col-lg-3">
                                         <label
                                             for="voucher_image"
-                                            class="form-label d-inline-block"
+                                            class="form-label inline-block"
                                             >{{ "Image" }}</label
                                         >
                                     </div>
@@ -1091,7 +1092,7 @@ watch(
                                             required
                                         />
                                         <span
-                                            class="d-block text-secondary"
+                                            class="block text-secondary"
                                             style="font-size: 0.8rem"
                                             >{{ "Ratio = 1:1 " }}</span
                                         >
@@ -1114,7 +1115,7 @@ watch(
                             "
                         >
                             <div v-if="active_tab == 2">
-                                <div class="d-flex">
+                                <div class="flex">
                                     <span
                                         class="text-primary-emphasis mx-auto mb-2"
                                         >{{ "Specific Condition" }}</span
@@ -1172,7 +1173,7 @@ watch(
                                                     />
                                                 </label>
                                             </div>
-                                            <div class="d-flex w-100">
+                                            <div class="flex w-full">
                                                 <button
                                                     @click="
                                                         () => {
@@ -1337,7 +1338,7 @@ watch(
                             {{ "Next" }}
                             <i class="bi bi-chevron-right ms-2"></i>
                         </button>
-                        <div class="d-flex w-100" v-if="active_tab == 2">
+                        <div class="flex w-full" v-if="active_tab == 2">
                             <button
                                 type="button"
                                 class="btn btn-sm btn-primary me-auto"

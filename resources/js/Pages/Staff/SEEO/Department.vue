@@ -1,4 +1,5 @@
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from "@/Layouts/StaffLayout.vue";
 import InputError from "@/Components/InputError.vue";
 import Notif from "@/Components/Notif.vue";
@@ -78,7 +79,7 @@ function handleNewProgram() {
 function showAddStaffModal(is_show) {
     if (modalAddStaffRef.value == null) {
         const modal = document.getElementById("addStaffModal");
-        modalAddStaffRef.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalAddStaffRef.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalAddStaffRef.value.show();
@@ -90,7 +91,7 @@ function showAddStaffModal(is_show) {
 function showNewProgramModal(is_show) {
     if (modalNewProgram.value == null) {
         const modal = document.getElementById("newProgramModal");
-        modalNewProgram.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalNewProgram.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalNewProgram.value.show();
@@ -128,9 +129,9 @@ watch(
         <template #header>
             <a
                 href="/seeo/staff/structural"
-                class="bg-opacity-0 text-decoration-none text-primary-emphasis"
+                class="bg-opacity-0 no-underline text-primary-emphasis"
             >
-                <span class="fw-light">{{ "Structural" }}</span>
+                <span class="font-light">{{ "Structural" }}</span>
             </a>
             <span class="ms-2">{{ "/" }}</span>
             {{ title }}
@@ -140,37 +141,37 @@ watch(
             <div class="row mt-4">
                 <div class="col-12">
                     <div class="card p-3">
-                        <div class="d-flex  pb-1">
+                        <div class="flex pb-1">
                             <span class="h5 text-primary-emphasis">
                                 <i class="bi bi-building me-2"></i>
                                 {{ "Department " + department.name }}
                             </span>
                         </div>
-                        <div class="d-flex mt-2 d-lg-none">
+                        <div class="flex mt-2 lg:hidden">
                             <span class="text-secondary">{{ "Detail" }}</span>
                         </div>
                         <div class="row g-2 mt-0 mt-lg-2">
-                            <div class="col-lg-1 d-none d-lg-block">
-                                <div class="d-flex w-100 h-100">
+                            <div class="col-lg-1 hidden lg:block">
+                                <div class="flex w-full h-full">
                                     <span class="text-secondary my-auto">{{
                                         "Detail"
                                     }}</span>
                                 </div>
                             </div>
                             <div class="col-6 col-lg-3">
-                                <div class="d-flex">
+                                <div class="flex">
                                     <i
                                         class="bi bi-person text-primary fs-5 my-auto me-2"
                                     ></i>
                                     <div>
                                         <span
-                                            class="text-secondary d-block"
+                                            class="text-secondary block"
                                             style="font-size: 0.8rem"
                                             >{{ "Manager" }}</span
                                         >
                                         <div class="scroll-x-hidden">
                                             <span
-                                                class="text-dark text-nowrap"
+                                                class="text-dark whitespace-nowrap"
                                                 >{{
                                                     department.manager.name
                                                 }}</span
@@ -180,19 +181,19 @@ watch(
                                 </div>
                             </div>
                             <div class="col-6 col-lg-3">
-                                <div class="d-flex">
+                                <div class="flex">
                                     <i
                                         class="bi bi-people text-primary fs-5 my-auto me-2"
                                     ></i>
                                     <div>
                                         <span
-                                            class="text-secondary d-block"
+                                            class="text-secondary block"
                                             style="font-size: 0.8rem"
                                             >{{ "Staff" }}</span
                                         >
                                         <div class="scroll-x-hidden">
                                             <span
-                                                class="text-dark text-nowrap"
+                                                class="text-dark whitespace-nowrap"
                                                 >{{
                                                     department.staff.length +
                                                     (department.staff.length > 1
@@ -205,19 +206,19 @@ watch(
                                 </div>
                             </div>
                             <div class="col-6 col-lg-3">
-                                <div class="d-flex">
+                                <div class="flex">
                                     <i
                                         class="bi bi-grid text-primary fs-5 my-auto me-2"
                                     ></i>
                                     <div>
                                         <span
-                                            class="text-secondary d-block"
+                                            class="text-secondary block"
                                             style="font-size: 0.8rem"
                                             >{{ "Program" }}</span
                                         >
                                         <div class="scroll-x-hidden">
                                             <span
-                                                class="text-dark text-nowrap"
+                                                class="text-dark whitespace-nowrap"
                                                 >{{
                                                     department.program.length +
                                                     (department.program.length >
@@ -231,31 +232,31 @@ watch(
                                 </div>
                             </div>
                         </div>
-                        <div class="d-flex mt-2 d-lg-none">
+                        <div class="flex mt-2 lg:hidden">
                             <span class="text-secondary">{{ "Cashflow" }}</span>
                         </div>
                         <div class="row g-2 mt-lg-2 mt-0">
-                            <div class="col-lg-1 d-none d-lg-block">
-                                <div class="d-flex w-100 h-100">
+                            <div class="col-lg-1 hidden lg:block">
+                                <div class="flex w-full h-full">
                                     <span class="text-secondary my-auto">{{
                                         "Cashflow"
                                     }}</span>
                                 </div>
                             </div>
                             <div class="col-6 col-lg-3">
-                                <div class="d-flex">
+                                <div class="flex">
                                     <i
                                         class="bi bi-list-columns-reverse text-primary fs-5 my-auto me-2"
                                     ></i>
                                     <div>
                                         <span
-                                            class="text-secondary d-block"
+                                            class="text-secondary block"
                                             style="font-size: 0.8rem"
                                             >{{ "Budget" }}</span
                                         >
                                         <div class="scroll-x-hidden">
                                             <span
-                                                class="text-dark text-nowrap"
+                                                class="text-dark whitespace-nowrap"
                                                 >{{
                                                     formatIDR(department.budget)
                                                 }}</span
@@ -265,19 +266,19 @@ watch(
                                 </div>
                             </div>
                             <div class="col-6 col-lg-3">
-                                <div class="d-flex">
+                                <div class="flex">
                                     <i
                                         class="bi bi-box-arrow-in-down text-primary fs-5 my-auto me-2"
                                     ></i>
                                     <div>
                                         <span
-                                            class="text-secondary d-block"
+                                            class="text-secondary block"
                                             style="font-size: 0.8rem"
                                             >{{ "Disbursement" }}</span
                                         >
                                         <div class="scroll-x-hidden">
                                             <span
-                                                class="text-dark text-nowrap"
+                                                class="text-dark whitespace-nowrap"
                                                 >{{
                                                     formatIDR(
                                                         department.disbursement
@@ -289,19 +290,19 @@ watch(
                                 </div>
                             </div>
                             <div class="col-6 col-lg-3">
-                                <div class="d-flex">
+                                <div class="flex">
                                     <i
                                         class="bi bi-box-arrow-up text-primary fs-5 my-auto me-2"
                                     ></i>
                                     <div>
                                         <span
-                                            class="text-secondary d-block"
+                                            class="text-secondary block"
                                             style="font-size: 0.8rem"
                                             >{{ "Expense" }}</span
                                         >
                                         <div class="scroll-x-hidden">
                                             <span
-                                                class="text-dark text-nowrap"
+                                                class="text-dark whitespace-nowrap"
                                                 >{{
                                                     formatIDR(
                                                         department.expense
@@ -323,7 +324,7 @@ watch(
                         <div class="row">
                             <div class="col-12">
                                 <div
-                                    class="d-flex  pb-2"
+                                    class="flex pb-2"
                                 >
                                     <span
                                         class="text-primary-emphasis me-auto my-auto h6"
@@ -334,7 +335,7 @@ watch(
                                     <button
                                         v-if="canManageDepartment"
                                         @click="showAddStaffModal(true)"
-                                        class="btn btn-sm btn-primary rounded-pill ms-auto px-3"
+                                        class="btn btn-sm btn-primary rounded-full ms-auto px-3"
                                     >
                                         <i class="bi bi-person-plus me-1"></i>
                                         <span>Tambah Staf</span>
@@ -349,9 +350,9 @@ watch(
                                     class="list-group-item list-group-item-action"
                                     v-if="department.staff.length == 0"
                                 >
-                                    <div class="text-center py-3 w-100">
+                                    <div class="text-center py-3 w-full">
                                         <i class="bi bi-people text-muted fs-4"></i>
-                                        <span class="d-block text-secondary mt-1">Belum ada staf di departemen ini.</span>
+                                        <span class="block text-secondary mt-1">Belum ada staf di departemen ini.</span>
                                         <button v-if="canManageDepartment" type="button" class="btn btn-sm btn-link" @click="showAddStaffModal(true)">Tambah staf pertama</button>
                                     </div>
                                 </ul>
@@ -369,12 +370,12 @@ watch(
                                         :id="'staff_' + (staff.id * 7 - 3)"
                                         :href="`/seeo/staff/profile/${staff.id}`"
                                     ></a>
-                                    <div class="d-flex">
+                                    <div class="flex">
                                         <span
-                                            class="text-secondary border-end border-2 pe-2 me-2"
+                                            class="text-secondary border-r border-2 pe-2 me-2"
                                             >{{ index + 1 }}</span
                                         >
-                                        <span class="text-dark d-flex"
+                                        <span class="text-dark flex"
                                             >{{ staff.name }}
                                             <i
                                                 class="bi bi-box-arrow-up-right ms-2 my-auto"
@@ -409,7 +410,7 @@ watch(
                         <div class="row">
                             <div class="col-12">
                                 <div
-                                    class="d-flex  pb-2"
+                                    class="flex pb-2"
                                 >
                                     <span
                                         class="text-primary-emphasis me-auto my-auto h6"
@@ -420,7 +421,7 @@ watch(
                                     <button
                                         v-if="canManageDepartment"
                                         @click="showNewProgramModal(true)"
-                                        class="btn btn-sm btn-primary rounded-pill ms-auto px-3"
+                                        class="btn btn-sm btn-primary rounded-full ms-auto px-3"
                                     >
                                         <i class="bi bi-plus-circle me-1"></i>
                                         <span>Tambah Program</span>
@@ -435,9 +436,9 @@ watch(
                                     class="list-group-item list-group-item-action"
                                     v-if="department.program.length == 0"
                                 >
-                                    <div class="text-center py-3 w-100">
+                                    <div class="text-center py-3 w-full">
                                         <i class="bi bi-grid text-muted fs-4"></i>
-                                        <span class="d-block text-secondary mt-1">Belum ada program kerja.</span>
+                                        <span class="block text-secondary mt-1">Belum ada program kerja.</span>
                                         <button v-if="canManageDepartment" type="button" class="btn btn-sm btn-link" @click="showNewProgramModal(true)">Buat program pertama</button>
                                     </div>
                                 </ul>
@@ -449,12 +450,12 @@ watch(
                                         program, index
                                     ) in department.program"
                                 >
-                                    <div class="d-flex">
+                                    <div class="flex">
                                         <span
-                                            class="text-secondary border-end border-2 pe-2 me-2"
+                                            class="text-secondary border-r border-2 pe-2 me-2"
                                             >{{ index + 1 }}</span
                                         >
-                                        <span class="text-dark d-flex"
+                                        <span class="text-dark flex"
                                             >{{ program.name }}
                                             <i
                                                 class="bi bi-box-arrow-up-right ms-2 my-auto"
@@ -502,7 +503,7 @@ watch(
                         class="modal-title fs-5 text-primary-emphasis"
                         id="exampleModalLabel"
                         ><i
-                            class="bi bi-person-plus border-secondary border-end me-2 pe-2"
+                            class="bi bi-person-plus border-secondary border-r me-2 pe-2"
                         ></i>
                         {{ "New Staff" }}
                     </span>
@@ -517,18 +518,18 @@ watch(
                 </div>
                 <form @submit.prevent="handleAddStaff()">
                     <div class="modal-body bg-light">
-                        <div class="row mt-2 justify-content-center">
+                        <div class="row mt-2 justify-center">
                             <div class="col-4 col-lg-3">
                                 <label
                                     for="add_staff"
-                                    class="form-label d-inline-block"
+                                    class="form-label inline-block"
                                     >{{ "Staff" }}</label
                                 >
                             </div>
                             <div class="col-8 col-lg-7">
                                 <v-select
                                     v-if="staff_list.length > 0"
-                                    class="bg-white text-nowrap"
+                                    class="bg-white whitespace-nowrap"
                                     :options="staff_list"
                                     label="name"
                                     :reduce="(staff) => staff.id"
@@ -537,7 +538,7 @@ watch(
                                 />
                                 <span
                                     v-if="staff_list.length == 0"
-                                    class="fst-italic fw-light"
+                                    class="italic font-light"
                                     >{{
                                         "All staf already belongs to department."
                                     }}</span
@@ -583,11 +584,11 @@ watch(
                 </div>
                 <form @submit.prevent="handleNewProgram()">
                     <div class="modal-body bg-light">
-                        <div class="row justify-content-center">
+                        <div class="row justify-center">
                             <div class="col-4 col-lg-3">
                                 <label
                                     for="department_name"
-                                    class="form-label d-inline-block"
+                                    class="form-label inline-block"
                                     >{{ "Name" }}</label
                                 >
                             </div>
@@ -614,17 +615,17 @@ watch(
                                 />
                             </div>
                         </div>
-                        <div class="row justify-content-center mt-2">
+                        <div class="row justify-center mt-2">
                             <div class="col-4 col-lg-3">
                                 <label
                                     for="stand_pic"
-                                    class="form-label d-inline-block"
+                                    class="form-label inline-block"
                                     >{{ "PIC" }}</label
                                 >
                             </div>
                             <div class="col-8 col-lg-7">
                                 <v-select
-                                    class="bg-white text-nowrap"
+                                    class="bg-white whitespace-nowrap"
                                     :options="staff_list_2"
                                     label="name"
                                     :reduce="(staff) => staff.id"

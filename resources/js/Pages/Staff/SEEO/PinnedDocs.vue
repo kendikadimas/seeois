@@ -5,7 +5,7 @@
 
         <div class="container-fluid p-4">
             <div class="card shadow-sm">
-                <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="card-header flex justify-between items-center">
                     <h5 class="mb-0">Daftar Dokumen Penting</h5>
                     <button type="button" class="btn btn-primary" @click="showAdd = !showAdd">Tambah Dokumen</button>
                 </div>
@@ -36,7 +36,7 @@
                                     <input v-model="form.link" type="url" class="form-control" placeholder="https://..." />
                                     <InputError :message="form.errors.link" class="mt-1" />
                                 </div>
-                                <div class="col-12 mt-2 text-end">
+                                <div class="col-12 mt-2 text-right">
                                     <button type="button" class="btn btn-secondary me-2" @click="showAdd = false">Batal</button>
                                     <button type="submit" class="btn btn-success" :disabled="processing">{{ processing ? 'Menyimpan...' : 'Simpan' }}</button>
                                 </div>
@@ -108,7 +108,7 @@
                             <div class="mb-3">
                                 <label class="form-label">File Dokumen (PDF/DOC)</label>
                                 <input type="file" @change="onEditFile" accept=".pdf,.doc,.docx" class="form-control" />
-                                <small class="text-muted d-block mt-1">Kosongkan jika tidak ingin mengubah file</small>
+                                <small class="text-muted block mt-1">Kosongkan jika tidak ingin mengubah file</small>
                                 <InputError :message="editForm.errors.document" class="mt-1" />
                             </div>
                             <div class="mb-3">
@@ -129,6 +129,7 @@
 </template>
 
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
 import InputError from '@/Components/InputError.vue';
 import { computed, ref } from 'vue';
@@ -189,7 +190,7 @@ function startEdit(doc) {
     editForm.link = doc.link || '';
     editForm.pinned_year = doc.pinned_year;
     const modalEl = document.getElementById('editModal');
-    if (modalEl && window.bootstrap) window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    if (modalEl) Modal.getOrCreateInstance(modalEl)?.show();
 }
 
 function submitEdit() {
@@ -199,7 +200,7 @@ function submitEdit() {
         preserveScroll: true,
         onSuccess: () => {
             const modalEl = document.getElementById('editModal');
-            if (modalEl && window.bootstrap) window.bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+            if (modalEl) Modal.getOrCreateInstance(modalEl)?.hide();
         },
         onFinish: () => processing.value = false,
     });

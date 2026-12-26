@@ -1,4 +1,5 @@
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
 import Notif from '@/Components/Notif.vue';
 import ModalConfirmation from "@/Components/ModalConfirmation.vue";
@@ -28,7 +29,7 @@ function submitAdd() {
     formAdd.post('/seeo/staff/seminar/registrations/events', {
         onSuccess: () => {
             formAdd.reset();
-            const modal = bootstrap.Modal.getInstance(modalAddEventRef.value);
+            const modal = Modal.getInstance(modalAddEventRef.value);
             modal.hide();
         }
     });
@@ -51,7 +52,7 @@ function confirmation(routeUrl, message) {
             <Notif v-if="notif" :notif="notif" />
             <ModalConfirmation ref="modalConfirmationRef" />
 
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div class="flex flex-col flex-md-row justify-between align-items-md-center gap-3 mb-4">
                 <div>
                     <h4 class="mb-1">Daftar Event Seminar</h4>
                     <p class="text-muted small mb-0">Kelola berbagai event seminar dan pantau pendaftar di setiap event.</p>
@@ -65,9 +66,9 @@ function confirmation(routeUrl, message) {
 
             <div class="row g-4">
                 <div v-for="event in events" :key="event.id" class="col-12 col-md-6 col-xl-4">
-                    <div class="card border-0 shadow-sm h-100">
+                    <div class="card border-0 shadow-sm h-full">
                         <div class="card-body">
-                            <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="flex justify-between items-start mb-3">
                                 <span :class="`badge ${event.is_active ? 'bg-success' : 'bg-secondary'}`">
                                     {{ event.is_active ? 'Aktif' : 'Nonaktif' }}
                                 </span>
@@ -92,23 +93,23 @@ function confirmation(routeUrl, message) {
                                 </div>
                             </div>
                             
-                            <h5 class="fw-bold mb-1">{{ event.name }}</h5>
+                            <h5 class="font-bold mb-1">{{ event.name }}</h5>
                             <p class="text-muted small mb-3">Slug: {{ event.slug }}</p>
                             
-                            <div class="d-flex align-items-center gap-3 mb-4">
-                                <div class="p-3 bg-light rounded-3 text-center flex-grow-1">
-                                    <h4 class="fw-bold mb-0">{{ event.registrations_count }}</h4>
-                                    <span class="text-muted extra-small uppercase fw-bold">Pendaftar</span>
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="p-3 bg-light rounded-lg text-center grow">
+                                    <h4 class="font-bold mb-0">{{ event.registrations_count }}</h4>
+                                    <span class="text-muted extra-small uppercase font-bold">Pendaftar</span>
                                 </div>
-                                <div class="flex-grow-1 text-center">
-                                    <a v-if="event.is_active" :href="`/seminar/nasional/register/${event.slug}`" target="_blank" class="text-decoration-none small text-primary fw-bold">
+                                <div class="grow text-center">
+                                    <a v-if="event.is_active" :href="`/seminar/nasional/register/${event.slug}`" target="_blank" class="no-underline small text-primary font-bold">
                                         <i class="bi bi-link-45deg"></i> Lihat Form
                                     </a>
                                     <span v-else class="text-muted small italic">Form Tutup</span>
                                 </div>
                             </div>
 
-                            <div class="d-grid">
+                            <div class="grid">
                                 <Link :href="`/seeo/staff/seminar/registrations/event/${event.id}`" class="btn btn-outline-primary">
                                     Lihat Data & Kelola <i class="bi bi-arrow-right ms-1"></i>
                                 </Link>
@@ -120,7 +121,7 @@ function confirmation(routeUrl, message) {
                 <div v-if="events.length === 0" class="col-12">
                     <div class="card border-0 shadow-sm py-5 text-center">
                         <div class="card-body text-muted">
-                            <i class="bi bi-calendar-x fs-1 d-block mb-3"></i>
+                            <i class="bi bi-calendar-x fs-1 block mb-3"></i>
                             <h5>Belum ada event seminar</h5>
                             <p>Klik tombol "Tambah Event Baru" untuk memulai.</p>
                         </div>
@@ -134,16 +135,16 @@ function confirmation(routeUrl, message) {
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content border-0 shadow">
                     <div class="modal-header border-0">
-                        <h5 class="modal-title fw-bold">Tambah Event Seminar Baru</h5>
+                        <h5 class="modal-title font-bold">Tambah Event Seminar Baru</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label class="form-label fw-medium">Nama Event</label>
+                            <label class="form-label font-medium">Nama Event</label>
                             <input v-model="formAdd.name" type="text" class="form-control" placeholder="Contoh: Seminar Nasional SEEO 2025" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-medium">Link Grup WhatsApp (Opsional)</label>
+                            <label class="form-label font-medium">Link Grup WhatsApp (Opsional)</label>
                             <input v-model="formAdd.wa_link" type="text" class="form-control" placeholder="https://chat.whatsapp.com/...">
                             <div class="form-text">Peserta akan diarahkan ke link ini setelah mendaftar.</div>
                         </div>

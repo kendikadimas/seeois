@@ -1,4 +1,5 @@
 <script setup>
+import { Link } from '@inertiajs/vue3';
 import { onMounted, ref } from 'vue';
 
 defineProps({
@@ -31,7 +32,7 @@ function closeBanner() {
         </div>
 
         <div class="daily-reminder__actions">
-            <a
+            <Link
                 v-for="(step, index) in steps"
                 :key="index"
                 :href="step.action"
@@ -40,7 +41,7 @@ function closeBanner() {
                 <i :class="['bi', step.icon]" aria-hidden="true"></i>
                 <span>{{ step.text }}</span>
                 <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
-            </a>
+            </Link>
         </div>
 
         <button type="button" class="daily-reminder__close" @click="closeBanner" aria-label="Tutup pengingat">
@@ -57,7 +58,7 @@ function closeBanner() {
     margin: 0.75rem 1rem 0;
     padding: 0.7rem 0.75rem 0.7rem 0.9rem;
     border: 1px solid #dce3ed;
-    border-left: 3px solid #4f46e5;
+    border-left: 3px solid #004182;
     border-radius: 0.65rem;
     background: #ffffff;
     color: #1e293b;
@@ -71,7 +72,7 @@ function closeBanner() {
 }
 
 .daily-reminder__intro > i {
-    color: #4f46e5;
+    color: #004182;
     font-size: 1.1rem;
 }
 
@@ -113,9 +114,9 @@ function closeBanner() {
 }
 
 .daily-reminder__link:hover {
-    border-color: #a5b4fc;
-    background: #f8f9ff;
-    color: #4338ca;
+    border-color: #93c5fd;
+    background: #f0f6fc;
+    color: #004182;
 }
 
 .daily-reminder__close {

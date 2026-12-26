@@ -214,27 +214,23 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, watch } from 'vue'
 import StaffLayout from '@/Layouts/StaffLayout.vue'
-import { useForm, Head, usePage } from '@inertiajs/vue3'
+import { useForm, Head, router } from '@inertiajs/vue3'
 
 const props = defineProps({
   interns: Array,
   certs: Array
 })
 
-const page = usePage()
 const certs = ref(props.certs || [])
 const interns = ref(props.interns || [])
 
-// Debug: log props
-onMounted(() => {
-  console.log('Interns received:', props.interns)
-  console.log('Interns count:', props.interns?.length)
-  console.log('Certs received:', props.certs)
-  if (!props.interns || props.interns.length === 0) {
-    console.warn('⚠️ No interns data received from server!')
-  }
+watch(() => props.certs, (val) => {
+  certs.value = val || []
+})
+watch(() => props.interns, (val) => {
+  interns.value = val || []
 })
 
 const isSubmitting = ref(false)
@@ -262,22 +258,7 @@ const submitForm = async () => {
     onSuccess: () => {
       form.reset()
       isSubmitting.value = false
-      
-      // Fetch updated certificates dari server
-      fetch('/seeo/staff/internship/certificates/manage')
-        .then(res => res.text())
-        .then(html => {
-          // Parse HTML dan extract cert data dari props
-          const tempDiv = document.createElement('div')
-          tempDiv.innerHTML = html
-          const scriptTag = tempDiv.querySelector('script[type="application/json"]')
-          if (scriptTag) {
-            const data = JSON.parse(scriptTag.textContent)
-            if (data.props && data.props.certs) {
-              certs.value = data.props.certs
-            }
-          }
-        })
+      router.reload({ only: ['certs'] })
     },
     onError: (err) => {
       errors.value = err

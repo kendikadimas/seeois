@@ -3,17 +3,17 @@
     <!-- Hero Section -->
     <section class="hero-section text-white py-5">
         <div class="container">
-            <div class="row align-items-center min-vh-60">
+            <div class="row items-center min-vh-60">
                 <div class="col-lg-6">
                     <div class="hero-content">
-                        <h1 class="display-4 fw-bold mb-4">
+                        <h1 class="display-4 font-bold mb-4">
                             Internship <span>SEEO 2025</span>
                         </h1>
                         <!-- <p class="lead mb-4 opacity-90">
                             Bergabunglah dengan program internship terbaik dan dapatkan pengalaman kerja yang berharga 
                             untuk membangun karir masa depan Anda.
                         </p> -->
-                        <a href="#registration-form" class="btn btn-accent btn-lg px-5 py-3 fw-semibold shadow-lg">
+                        <a href="#registration-form" class="btn btn-accent btn-lg px-5 py-3 font-semibold shadow-lg">
                             <i class="bi bi-arrow-down me-2"></i>
                             Daftar Sekarang
                         </a>
@@ -312,7 +312,7 @@
                                                 <i class="bi bi-file-earmark-check-fill text-success" v-else></i>
                                                 <div class="file-upload-text">
                                                     <span v-if="!selectedFileName">Klik untuk upload file</span>
-                                                    <span v-else class="text-success fw-semibold">{{ selectedFileName }}</span>
+                                                    <span v-else class="text-success font-semibold">{{ selectedFileName }}</span>
                                                 </div>
                                                 <div class="file-upload-hint">
                                                     JPG, PNG, JPEG, PDF (Max 2MB)

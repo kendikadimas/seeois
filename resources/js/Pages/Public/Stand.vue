@@ -173,26 +173,26 @@ watch(
         <Notif ref="toastNotifRef" />
         <!-- Header -->
         <div
-            class="card rounded-0 bg-warning bg-opacity-50 position-fixed start-50 translate-middle-x z-3"
+            class="card rounded-none bg-warning bg-opacity-50 fixed start-50 translate-middle-x z-3"
             :style="headerStyle"
         >
             <div class="card shadow-lg mx-auto px-3 py-3">
-                <div class="d-flex text-primary-emphasis">
+                <div class="flex text-primary-emphasis">
                     <button
                         class="btn btn-sm btn-light text-primary"
                         @click="router.visit(route('shop'))"
                     >
                         <i class="bi bi-chevron-left"></i>
-                        <span class="d-none d-lg-inline ms-2">{{
+                        <span class="hidden d-lg-inline ms-2">{{
                             "Back"
                         }}</span>
                     </button>
                     <div
-                        class="border-start border-primary border-2 mx-2 mx-lg-4"
+                        class="border-l border-primary border-2 mx-2 mx-lg-4"
                     ></div>
 
                     <span class="h5 my-auto">
-                        <i class="bi bi-shop me-0 d-inline d-lg-inline"></i>
+                        <i class="bi bi-shop me-0 inline d-lg-inline"></i>
                         {{ "Stand " + stand.name }}</span
                     >
                 </div>
@@ -201,8 +201,8 @@ watch(
         <!-- Content -->
         <div class="container pb-5" style="min-height: 100vh; margin-top: 8rem">
             <div class="row g-4">
-                <div class="col-12 d-block d-xl-none">
-                    <div class="d-flex bg-white shadow-sm p-2 mb-2">
+                <div class="col-12 block xl:hidden">
+                    <div class="flex bg-white shadow-sm p-2 mb-2">
                         <button
                             :class="
                                 'btn btn-sm btn-outline-primary border-0 w-50 me-2 ' +
@@ -221,7 +221,7 @@ watch(
                             @click="active_tab = 0"
                         >
                             <i class="bi bi-cart4 me-1"></i>
-                            <span class="position-relative">
+                            <span class="relative">
                                 {{ "Cart" }}
                             </span>
                             <span
@@ -243,7 +243,7 @@ watch(
                         v-if="active_tab == 1 || isLargeScreen"
                     >
                         <div class="card bg-white shadow-sm p-0">
-                            <div class="d-flex shadow-sm">
+                            <div class="flex shadow-sm">
                                 <span class="text-secondary m-3">
                                     <i class="fa-solid fa-utensils me-2"></i>
                                     {{ "Menu List" }}
@@ -253,7 +253,7 @@ watch(
                                     style="font-size: 0.8rem"
                                     >{{ "order type :" }}
 
-                                    <span class="ms-1 fw-bold">
+                                    <span class="ms-1 font-bold">
                                         {{ order_type }}
                                     </span>
                                 </span>
@@ -262,11 +262,11 @@ watch(
                                 class="scroll-container-lg-5 scroll-container-4 scroll-thumb-warning pe-1"
                             >
                                 <div
-                                    class="d-flex w-100 p-2"
+                                    class="flex w-full p-2"
                                     v-if="order_list.length == 0"
                                 >
                                     <span
-                                        class="text-secondary fst-italic mx-auto"
+                                        class="text-secondary italic mx-auto"
                                         >{{
                                             auth_user
                                                 ? "Click on the menu to add to cart"
@@ -341,9 +341,9 @@ watch(
                                             }
                                         "
                                     >
-                                        <div class="text-nowrap p-1">
+                                        <div class="whitespace-nowrap p-1">
                                             <div
-                                                class="rounded-3 d-inline-block float-start"
+                                                class="rounded-lg inline-block float-left"
                                                 :style="{
                                                     width: isLargeScreen
                                                         ? '20%'
@@ -364,20 +364,20 @@ watch(
                                                 />
                                             </div>
                                             <div
-                                                class="ps-2 d-inline-block"
+                                                class="ps-2 inline-block"
                                                 :style="{
                                                     width: isLargeScreen
                                                         ? '80%'
                                                         : '70%',
                                                 }"
                                             >
-                                                <div class="d-flex">
+                                                <div class="flex">
                                                     <div
                                                         class="scroll-x-hidden me-2 my-auto"
                                                     >
-                                                        <div class="d-flex">
+                                                        <div class="flex">
                                                             <span
-                                                                class="text-primary-emphasis text-nowrap me-1"
+                                                                class="text-primary-emphasis whitespace-nowrap me-1"
                                                                 >{{
                                                                     item.name
                                                                 }}</span
@@ -387,7 +387,7 @@ watch(
                                                 </div>
                                                 <div>
                                                     <span
-                                                        class="text-secondary d-inline-block my-auto"
+                                                        class="text-secondary inline-block my-auto"
                                                         style="
                                                             width: 60px;
                                                             font-size: 0.8rem;
@@ -402,7 +402,7 @@ watch(
                                                 </div>
                                                 <div class="">
                                                     <span
-                                                        class="text-secondary d-inline-block my-auto"
+                                                        class="text-secondary inline-block my-auto"
                                                         style="
                                                             width: 60px;
                                                             font-size: 0.8rem;
@@ -410,7 +410,7 @@ watch(
                                                         >{{ "Detail" }}</span
                                                     >
                                                     <span
-                                                        class="text-secondary d-inline-block text-nowrap"
+                                                        class="text-secondary inline-block whitespace-nowrap"
                                                     >
                                                         {{ ":" }}
                                                         {{
@@ -438,9 +438,9 @@ watch(
                                                     >
                                                 </div>
 
-                                                <div class="d-block">
+                                                <div class="block">
                                                     <span
-                                                        class="text-secondary d-inline-block my-auto"
+                                                        class="text-secondary inline-block my-auto"
                                                         style="
                                                             width: 60px;
                                                             font-size: 0.8rem;
@@ -450,11 +450,11 @@ watch(
                                                     <span>{{ ":" }}</span>
 
                                                     <div
-                                                        class="d-inline-flex me-5"
+                                                        class="inline-flex me-5"
                                                         style="flex-wrap: wrap"
                                                     >
                                                         <span
-                                                            class="py-0 px-2 ms-2 mb-2 rounded-1 bg-secondary bg-opacity-10 text-secondary d-inline-block border-0"
+                                                            class="py-0 px-2 ms-2 mb-2 rounded-1 bg-secondary bg-opacity-10 text-secondary inline-block border-0"
                                                             v-for="tag in item.tags"
                                                             :style="{
                                                                 borderWidth:
@@ -488,7 +488,7 @@ watch(
                                                 </div>
                                                 <div class="">
                                                     <span
-                                                        class="text-secondary d-inline-block"
+                                                        class="text-secondary inline-block"
                                                         style="
                                                             width: 60px;
                                                             font-size: 0.8rem;
@@ -496,7 +496,7 @@ watch(
                                                         >{{ "Sold " }}</span
                                                     >
                                                     <span
-                                                        class="text-dark my-auto text-nowrap"
+                                                        class="text-dark my-auto whitespace-nowrap"
                                                     >
                                                         {{ ": " + item.sale }}
                                                     </span>
@@ -544,7 +544,7 @@ watch(
                     >
                         <div class="card bg-white shadow-sm p-3">
                             <div
-                                class="d-flex border-bottom border-2 border-primary mb-3 pb-1"
+                                class="flex border-b border-2 border-primary mb-3 pb-1"
                             >
                                 <span class="h6 text-primary-emphasis mx-auto">
                                     <i class="bi bi-cart4 me-0"></i>
@@ -552,11 +552,11 @@ watch(
                                 </span>
                             </div>
                             <div
-                                class="d-flex w-100 p-2"
+                                class="flex w-full p-2"
                                 v-if="order_list.length == 0"
                             >
                                 <span
-                                    class="text-secondary fst-italic mx-auto"
+                                    class="text-secondary italic mx-auto"
                                     >{{
                                         auth_user
                                             ? "Click on the menu to add to cart"
@@ -572,7 +572,7 @@ watch(
                                         class="list-group-item list-group-item-action px-0 py-1 mb-0"
                                         v-for="(item, index) in order_list"
                                     >
-                                        <div class="w-25 float-start">
+                                        <div class="w-1/4 float-left">
                                             <img
                                                 :src="
                                                     '/storage/images/shop/foods/menu/' +
@@ -588,14 +588,14 @@ watch(
                                                 @load="showImage"
                                             />
                                         </div>
-                                        <div class="w-75 float-end ps-3">
+                                        <div class="w-3/4 float-right ps-3">
                                             <span
-                                                class="d-block text-primary-emphasis"
+                                                class="block text-primary-emphasis"
                                                 >{{ item.name }}</span
                                             >
                                             <div class="">
                                                 <span
-                                                    class="d-inline-block text-secondary my-auto"
+                                                    class="inline-block text-secondary my-auto"
                                                     style="
                                                         width: 60px;
                                                         font-size: 0.8rem;
@@ -608,7 +608,7 @@ watch(
                                             </div>
                                             <div class="">
                                                 <span
-                                                    class="d-inline-block text-secondary my-auto"
+                                                    class="inline-block text-secondary my-auto"
                                                     style="
                                                         width: 60px;
                                                         font-size: 0.8rem;
@@ -622,7 +622,7 @@ watch(
                                                     )
                                                 }}</span>
                                             </div>
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <button
                                                     class="btn btn-sm btn-outline-primary border-0 py-0 ms-auto"
                                                     @click="
@@ -646,7 +646,7 @@ watch(
                                                     ></i>
                                                 </button>
                                                 <span
-                                                    class="d-inline block bg-warning bg-opacity-10 px-2 text-warning-emphasis h6 mb-0"
+                                                    class="inline block bg-warning bg-opacity-10 px-2 text-warning-emphasis h6 mb-0"
                                                 >
                                                     {{ item.qty }}
                                                 </span>
@@ -665,7 +665,7 @@ watch(
                             </div>
                         </div>
                         <div class="card bg-white shadow-sm p-3 mt-4">
-                            <div class="d-flex">
+                            <div class="flex">
                                 <span class="text-secondary">
                                     {{
                                         "Subtotal ( " +
@@ -678,7 +678,7 @@ watch(
                                     {{ formatIDR(total_price ?? 0) }}
                                 </span>
                             </div>
-                            <div class="d-flex mt-2">
+                            <div class="flex mt-2">
                                 <span class="text-secondary my-auto">
                                     {{ "Voucher" }}
                                 </span>
@@ -705,7 +705,7 @@ watch(
                                     </button>
                                 </div>
                             </div>
-                            <div class="d-flex mt-2">
+                            <div class="flex mt-2">
                                 <span class="text-secondary">
                                     {{ "Discount" }}
                                 </span>
@@ -714,13 +714,13 @@ watch(
                                 >
                             </div>
                             <div
-                                class="d-flex mt-2 rounded bg-warning bg-opacity-25 p-1"
+                                class="flex mt-2 rounded bg-warning bg-opacity-25 p-1"
                             >
                                 <button
                                     :disabled="
                                         !auth_user || order_list.length == 0
                                     "
-                                    class="btn btn-sm btn-warning w-50"
+                                    class="btn btn-sm btn-warning w-1/2"
                                     @click="
                                         auth_user && order_list.length > 0
                                             ? handlePayment()
@@ -771,14 +771,14 @@ watch(
                     </button>
                 </div>
                 <div class="modal-body bg-light rounded-bottom p-0">
-                    <div class="d-flex">
+                    <div class="flex">
                         <div
                             class="scroll-container-4 scroll-container-lg-4 px-3 pt-3"
                         >
                             <div
                                 v-for="voucher in customer_voucher"
                                 :key="voucher.id"
-                                class="position-relative bg-warning bg-opacity-25 d-flex rounded-4 mb-3"
+                                class="relative bg-warning bg-opacity-25 flex rounded-xl mb-3"
                             >
                                 <div
                                     v-for="dot in [
@@ -787,7 +787,7 @@ watch(
                                         { top: '30%', left: '100%' },
                                         { top: '70%', left: '100%' },
                                     ]"
-                                    class="position-absolute rounded-circle p-3 bg-white"
+                                    class="absolute rounded-full p-3 bg-white"
                                     :style="{
                                         top: dot.top,
                                         left: dot.left,
@@ -795,14 +795,14 @@ watch(
                                     }"
                                 ></div>
                                 <div
-                                    class="d-block border-secondary-subtle rounded-3 border-0 bg-primary bg-opacity-25 my-2 mx-4 w-100 py-2 px-3"
+                                    class="block border-secondary-subtle rounded-lg border-0 bg-primary bg-opacity-25 my-2 mx-4 w-full py-2 px-3"
                                 >
                                     <img
                                         :src="
                                             '/storage/images/shop/voucher/' +
                                             (voucher?.image ?? 'default.png')
                                         "
-                                        class="rounded-3 my-auto"
+                                        class="rounded-lg my-auto"
                                         alt="Ticket Image"
                                         :style="{
                                             aspectRatio: '1/1',
@@ -818,7 +818,7 @@ watch(
                                         }"
                                     >
                                         <div
-                                            class="d-flex bg-success bg-opacity-10 rounded-top"
+                                            class="flex bg-success bg-opacity-10 rounded-top"
                                         >
                                             <span
                                                 class="text-primary h6 mb-0 mx-auto py-1"
@@ -836,7 +836,7 @@ watch(
                                                 }}</span
                                             >
                                         </div>
-                                        <div class="d-flex">
+                                        <div class="flex">
                                             <span
                                                 class="text-primary-emphasis"
                                                 style="font-size: 0.8rem"
@@ -855,7 +855,7 @@ watch(
                                                 </span>
                                             </span>
                                         </div>
-                                        <div class="d-flex mb-2">
+                                        <div class="flex mb-2">
                                             <span
                                                 class="text-secondary"
                                                 style="font-size: 0.8rem"
@@ -954,7 +954,7 @@ watch(
                                                             }"
                                                         >
                                                             <div
-                                                                class="d-inline"
+                                                                class="inline"
                                                             >
                                                                 <p class="mb-0">
                                                                     {{
@@ -967,11 +967,11 @@ watch(
                                                                             total_price <
                                                                                 voucher?.min_transaction
                                                                         "
-                                                                        class="bi bi-exclamation-circle-fill text-danger rounded-circle p-0"
+                                                                        class="bi bi-exclamation-circle-fill text-danger rounded-full p-0"
                                                                     ></i>
                                                                 </p>
                                                                 <p
-                                                                    class="mb-0 fst-italic text-secondary"
+                                                                    class="mb-0 italic text-secondary"
                                                                 >
                                                                     {{
                                                                         item.sub
@@ -983,7 +983,7 @@ watch(
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="d-flex">
+                                        <div class="flex">
                                             <button
                                                 data-bs-dismiss="modal"
                                                 :class="
@@ -1030,7 +1030,7 @@ watch(
                                                         );
                                                     }
                                                 "
-                                                class="btn btn-sm btn-outline-secondary w-25 ms-2"
+                                                class="btn btn-sm btn-outline-secondary w-1/4 ms-2"
                                             >
                                                 {{ "Cancel" }}
                                             </button>
@@ -1042,14 +1042,14 @@ watch(
                                 class="mb-5 mt-3"
                                 v-if="!(customer_voucher?.length > 0)"
                             >
-                                <div class="d-flex">
+                                <div class="flex">
                                     <span class="text-secondary mx-auto">
                                         {{ "No voucher available" }}
                                     </span>
                                 </div>
-                                <div class="d-flex">
+                                <div class="flex">
                                     <span
-                                        class="text-secondary mx-auto fst-italic"
+                                        class="text-secondary mx-auto italic"
                                         style="font-size: 0.8rem"
                                     >
                                         {{ "Redeem voucher using points" }}

@@ -1,4 +1,5 @@
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from "@/Layouts/StaffLayout.vue";
 import InputError from "@/Components/InputError.vue";
 import Notif from "@/Components/Notif.vue";
@@ -130,7 +131,7 @@ function showContributionSettingsModal(is_show) {
     if (modalContributionSettingRef.value == null) {
         const modal = document.getElementById("modalSettingContribution");
         modalContributionSettingRef.value =
-            bootstrap.Modal.getOrCreateInstance(modal);
+            Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalContributionSettingRef.value.show();
@@ -143,7 +144,7 @@ function showPayrollSettingsModal(is_show) {
     if (modalPayrollSettingRef.value == null) {
         const modal = document.getElementById("modalSettingPayroll");
         modalPayrollSettingRef.value =
-            bootstrap.Modal.getOrCreateInstance(modal);
+            Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalPayrollSettingRef.value.show();
@@ -253,10 +254,10 @@ watch(
         </template>
 
         <div class="container me-lg-0 mx-auto mb-5">
-            <div class="row gx-2 mt-4 d-lg-none">
+            <div class="row gx-2 mt-4 lg:hidden">
                 <div class="col-12">
                     <div class="card p-2 bg-light">
-                        <div class="d-flex">
+                        <div class="flex">
                             <button
                                 :class="
                                     'btn btn-sm btn-outline-primary border-0 w-50 ' +
@@ -292,11 +293,11 @@ watch(
                 <div class="col-12">
                     <div class="card p-3 shadow-sm bg-white">
                         <!-- Hedaer -->
-                        <div class="d-flex text-primary-emphasis h5">
-                            <span class="d-none d-lg-inline">
+                        <div class="flex text-primary-emphasis h5">
+                            <span class="hidden d-lg-inline">
                                 {{ "Contribution & Payroll" }}
                             </span>
-                            <div class="d-lg-none">
+                            <div class="lg:hidden">
                                 <transition
                                     name="fade-slide-ltr"
                                     @after-leave="
@@ -359,9 +360,9 @@ watch(
                                         <!-- Contribution -->
                                         <div class="row gx-2">
                                             <div
-                                                class="col-2 d-none d-lg-block"
+                                                class="col-2 hidden lg:block"
                                             >
-                                                <div class="d-flex h-100">
+                                                <div class="flex h-full">
                                                     <span
                                                         class="text-primary my-auto"
                                                         >{{
@@ -374,7 +375,7 @@ watch(
                                                 <div class="row g-2">
                                                     <div class="col-6 col-lg-3">
                                                         <span
-                                                            class="text-secondary d-block"
+                                                            class="text-secondary block"
                                                             :style="'font-size: 0.8rem;'"
                                                             >{{
                                                                 "Charge"
@@ -390,7 +391,7 @@ watch(
                                                     </div>
                                                     <div class="col-6 col-lg-3">
                                                         <span
-                                                            class="text-secondary d-block"
+                                                            class="text-secondary block"
                                                             :style="'font-size: 0.8rem;'"
                                                             >{{
                                                                 "Period"
@@ -406,7 +407,7 @@ watch(
                                                     </div>
                                                     <div class="col-6 col-lg-3">
                                                         <span
-                                                            class="text-secondary d-block"
+                                                            class="text-secondary block"
                                                             :style="'font-size: 0.8rem;'"
                                                             >{{ "Total" }}</span
                                                         >
@@ -421,7 +422,7 @@ watch(
                                                     </div>
                                                     <div class="col-6 col-lg-3">
                                                         <span
-                                                            class="text-secondary d-block"
+                                                            class="text-secondary block"
                                                             :style="'font-size: 0.8rem;'"
                                                             >{{
                                                                 "Set by"
@@ -431,7 +432,7 @@ watch(
                                                             :href="
                                                                 `/seeo/staff/profile/${contribution_config.financial_id}`
                                                             "
-                                                            class="text-dark text-decoration-none d-flex"
+                                                            class="text-dark no-underline flex"
                                                             >{{
                                                                 contribution_config
                                                                     .financial
@@ -450,7 +451,7 @@ watch(
                                         <div class="row">
                                             <div class="col">
                                                 <div
-                                                    class="d-flex mt-2 pt-1"
+                                                    class="flex mt-2 pt-1"
                                                     :style="'font-size: 0.8rem;'"
                                                 >
                                                     <span
@@ -473,7 +474,7 @@ watch(
                                                             auth_user.roles_id ==
                                                                 99
                                                         "
-                                                        class="btn btn-sm btn-outline-secondary ms-auto ms-lg-0 py-0 d-flex border-0"
+                                                        class="btn btn-sm btn-outline-secondary ms-auto ms-lg-0 py-0 flex border-0"
                                                         @click="
                                                             showContributionSettingsModal(
                                                                 true
@@ -497,9 +498,9 @@ watch(
                                         <!-- Payroll -->
                                         <div class="row gx-2">
                                             <div
-                                                class="col-2 d-none d-lg-block"
+                                                class="col-2 hidden lg:block"
                                             >
-                                                <div class="d-flex h-100">
+                                                <div class="flex h-full">
                                                     <span
                                                         class="text-primary mt-2"
                                                         >{{ "Payroll" }}</span
@@ -516,7 +517,7 @@ watch(
                                                                 class="col-6 col-lg-12"
                                                             >
                                                                 <span
-                                                                    class="text-secondary d-block"
+                                                                    class="text-secondary block"
                                                                     :style="'font-size: 0.8rem;'"
                                                                     >{{
                                                                         "Budget"
@@ -536,7 +537,7 @@ watch(
                                                                 class="col-6 col-lg-12"
                                                             >
                                                                 <span
-                                                                    class="text-secondary d-block"
+                                                                    class="text-secondary block"
                                                                     :style="'font-size: 0.8rem;'"
                                                                     >{{
                                                                         "Set by"
@@ -550,7 +551,7 @@ watch(
                                                                     :href="
                                                                         `/seeo/staff/profile/${payroll_balance?.financial_id}`
                                                                     "
-                                                                    class="text-dark text-decoration-none d-flex"
+                                                                    class="text-dark no-underline flex"
                                                                     >{{
                                                                         payroll_balance
                                                                             ?.financial
@@ -572,11 +573,11 @@ watch(
                                                         class="col-12 col-lg-9"
                                                     >
                                                         <div
-                                                            class="d-block mb-2"
+                                                            class="block mb-2"
                                                             v-for="item in payroll_detail"
                                                         >
                                                             <span
-                                                                class="text-secondary d-block"
+                                                                class="text-secondary block"
                                                                 :style="'font-size: 0.8rem;'"
                                                                 >{{
                                                                     "Level " +
@@ -609,7 +610,7 @@ watch(
                                                                     class="col-4 scroll-x-hidden"
                                                                 >
                                                                     <span
-                                                                        class="text-nowrap"
+                                                                        class="whitespace-nowrap"
                                                                         >{{
                                                                             formatIDR(
                                                                                 item.salary_idr
@@ -628,7 +629,7 @@ watch(
                                         <div class="row">
                                             <div class="col">
                                                 <div
-                                                    class="d-flex mt-2 pt-1"
+                                                    class="flex mt-2 pt-1"
                                                     :style="'font-size: 0.8rem;'"
                                                 >
                                                     <span
@@ -651,7 +652,7 @@ watch(
                                                             auth_user.roles_id ==
                                                                 99
                                                         "
-                                                        class="ms-auto ms-lg-0 btn btn-sm btn-outline-secondary py-0 d-flex border-0"
+                                                        class="ms-auto ms-lg-0 btn btn-sm btn-outline-secondary py-0 flex border-0"
                                                         @click="
                                                             showPayrollSettingsModal(
                                                                 true
@@ -672,12 +673,12 @@ watch(
                         </transition>
                         <!-- Staff Detail -->
                         <div
-                            class="card  rounded-top-0"
+                            class="card rounded-top-0"
                         >
                             <div class="row g-2 mt-2">
                                 <div class="col-12 col-lg-3">
                                     <span
-                                        class="text-secondary d-block"
+                                        class="text-secondary block"
                                         :style="'font-size: 0.8rem;'"
                                         >{{ "Staff" }}</span
                                     >
@@ -687,9 +688,9 @@ watch(
                                                 ? `/seeo/staff/profile/${selected_contribution?.id}`
                                                 : ''
                                         "
-                                        class="text-dark text-decoration-none d-flex scroll-x-hidden"
+                                        class="text-dark no-underline flex scroll-x-hidden"
                                     >
-                                        <span class="text-nowrap">{{
+                                        <span class="whitespace-nowrap">{{
                                             selected_contribution?.id > 0
                                                 ? selected_contribution.name
                                                 : " - "
@@ -714,10 +715,10 @@ watch(
                                             >
                                                 <div class="row g-2">
                                                     <div
-                                                        class="col-12 d-lg-block d-none"
+                                                        class="col-12 lg:block hidden"
                                                     >
                                                         <div
-                                                            class="d-flex bg-light p-3"
+                                                            class="flex bg-light p-3"
                                                         >
                                                             <span
                                                                 class="text-primary-emphasis h6 mb-0 text-center"
@@ -730,7 +731,7 @@ watch(
                                                     <div class="col-12">
                                                         <span
                                                             :style="'font-size:0.8rem;'"
-                                                            class="text-secondary d-block"
+                                                            class="text-secondary block"
                                                             >{{
                                                                 "Progress "
                                                             }}</span
@@ -784,7 +785,7 @@ watch(
                                                     <div class="col-12">
                                                         <span
                                                             :style="'font-size:0.8rem;'"
-                                                            class="text-secondary d-block mt-2"
+                                                            class="text-secondary block mt-2"
                                                             >{{
                                                                 "Status "
                                                             }}</span
@@ -795,7 +796,7 @@ watch(
                                                                 selected_contribution_id >
                                                                 0
                                                             "
-                                                            class="text-dark d-block"
+                                                            class="text-dark block"
                                                             >{{
                                                                 contribution_config.start +
                                                                     (selected_contribution?.contribution
@@ -829,7 +830,7 @@ watch(
                                                             }}</span
                                                         >
                                                         <span
-                                                            class="d-block text-dark fst-italic"
+                                                            class="block text-dark italic"
                                                             v-if="
                                                                 selected_contribution_id <=
                                                                 0
@@ -847,7 +848,7 @@ watch(
                                                     <div class="col-12">
                                                         <span
                                                             :style="'font-size:0.8rem;'"
-                                                            class="text-secondary d-block mt-2"
+                                                            class="text-secondary block mt-2"
                                                             >{{
                                                                 "Receipt "
                                                             }}</span
@@ -897,7 +898,7 @@ watch(
                                                                             receipt.financial_id ==
                                                                             null
                                                                         "
-                                                                        class="bi bi-circle-fill position-absolute top-0 start-100 translate-middle text-danger"
+                                                                        class="bi bi-circle-fill absolute top-0 start-100 translate-middle text-danger"
                                                                         :style="'font-size: 0.5rem;'"
                                                                     ></i>
                                                                 </button>
@@ -925,7 +926,7 @@ watch(
                                                                     class="row mt-2"
                                                                 >
                                                                     <div
-                                                                        class="col-12 d-flex"
+                                                                        class="col-12 flex"
                                                                     >
                                                                         <a
                                                                             :href="
@@ -974,13 +975,13 @@ watch(
                                                                                         '/storage/local/images/receipt/contribution/' +
                                                                                         selected_receipt.receipt
                                                                                     "
-                                                                                    class="w-100 rounded"
+                                                                                    class="w-full rounded"
                                                                                     alt="image"
                                                                                 />
                                                                             </transition>
                                                                         </div>
                                                                         <div
-                                                                            class="d-flex mb-1"
+                                                                            class="flex mb-1"
                                                                             v-if="
                                                                                 auth_user.roles_id ==
                                                                                 2
@@ -1030,7 +1031,7 @@ watch(
                                                                             </transition>
                                                                         </div>
                                                                         <div
-                                                                            class="d-flex text-center w-100 px-2 mb-1"
+                                                                            class="flex text-center w-full px-2 mb-1"
                                                                             v-if="
                                                                                 auth_user.roles_id !==
                                                                                 2
@@ -1041,7 +1042,7 @@ watch(
                                                                                 mode="out-in"
                                                                             >
                                                                                 <span
-                                                                                    class="fw-light text-secondary"
+                                                                                    class="font-light text-secondary"
                                                                                     :style="'font-size: 0.8rem;'"
                                                                                 >
                                                                                     {{
@@ -1067,7 +1068,7 @@ watch(
                                                                                         class="scroll-x-hidden"
                                                                                     >
                                                                                         <span
-                                                                                            class="text-nowrap"
+                                                                                            class="whitespace-nowrap"
                                                                                         >
                                                                                             {{
                                                                                                 selected_receipt
@@ -1083,7 +1084,7 @@ watch(
                                                                                 mode="out-in"
                                                                             >
                                                                                 <span
-                                                                                    class="fw-light text-secondary ms-auto"
+                                                                                    class="font-light text-secondary ms-auto"
                                                                                     :style="'font-size: 0.8rem;'"
                                                                                 >
                                                                                     {{
@@ -1115,10 +1116,10 @@ watch(
                                             >
                                                 <div class="row g-2">
                                                     <div
-                                                        class="col-12 d-lg-block d-none"
+                                                        class="col-12 lg:block hidden"
                                                     >
                                                         <div
-                                                            class="d-flex bg-light p-3"
+                                                            class="flex bg-light p-3"
                                                         >
                                                             <span
                                                                 class="text-primary-emphasis h6 mb-0 text-center"
@@ -1130,7 +1131,7 @@ watch(
                                                     </div>
                                                     <div class="col-12">
                                                         <span
-                                                            class="text-secondary d-block"
+                                                            class="text-secondary block"
                                                             style="
                                                                 font-size: 0.8rem;
                                                             "
@@ -1199,7 +1200,7 @@ watch(
                                                     </div>
                                                     <div class="col-12">
                                                         <span
-                                                            class="text-secondary d-block"
+                                                            class="text-secondary block"
                                                             style="
                                                                 font-size: 0.8rem;
                                                             "
@@ -1237,7 +1238,7 @@ watch(
                                                                 "
                                                                 data-bs-toggle="collapse"
                                                                 data-bs-target="#batchLevelAssignmentDiv"
-                                                                class="btn btn-sm text-primary border-0 w-100 py-2 d-flex"
+                                                                class="btn btn-sm text-primary border-0 w-full py-2 flex"
                                                             >
                                                                 {{
                                                                     "Batch Level Assignment"
@@ -1251,7 +1252,7 @@ watch(
                                                                 id="batchLevelAssignmentDiv"
                                                             >
                                                                 <span
-                                                                    class="text-secondary d-block"
+                                                                    class="text-secondary block"
                                                                     style="
                                                                         font-size: 0.8rem;
                                                                     "
@@ -1260,7 +1261,7 @@ watch(
                                                                     }}</span
                                                                 >
                                                                 <span
-                                                                    class="mb-3 d-block"
+                                                                    class="mb-3 block"
                                                                 >
                                                                     {{
                                                                         form_update_payroll_batch
@@ -1282,7 +1283,7 @@ watch(
                                                                     "
                                                                 />
                                                                 <span
-                                                                    class="text-secondary d-block"
+                                                                    class="text-secondary block"
                                                                     style="
                                                                         font-size: 0.8rem;
                                                                     "
@@ -1338,7 +1339,7 @@ watch(
                                                                     @click="
                                                                         handleUpdatePayrollBatch
                                                                     "
-                                                                    class="btn btn-sm btn-primary border-0 py-1 mt-3 w-100"
+                                                                    class="btn btn-sm btn-primary border-0 py-1 mt-3 w-full"
                                                                 >
                                                                     {{
                                                                         "Update Level"
@@ -1368,7 +1369,7 @@ watch(
                             <div class="row">
                                 <div class="col-12">
                                     <div
-                                        class="d-flex  pb-2"
+                                        class="flex pb-2"
                                     >
                                         <span
                                             class="text-primary-emphasis me-auto my-auto h6"
@@ -1380,9 +1381,9 @@ watch(
                                 </div>
                             </div>
                             <!-- Staff Filter -->
-                            <div class="d-flex mt-2">
+                            <div class="flex mt-2">
                                 <button
-                                    class="btn btn-sm btn-outline-primary border me-2 text-nowrap"
+                                    class="btn btn-sm btn-outline-primary border me-2 whitespace-nowrap"
                                     v-if="
                                         form_update_payroll_batch.staff_id_list
                                             .length > 0
@@ -1428,7 +1429,7 @@ watch(
                                         v-if="contribution_users.length == 0"
                                     >
                                         <span
-                                            class="fst-italic text-secondary"
+                                            class="italic text-secondary"
                                             >{{ "No employee found." }}</span
                                         >
                                     </ul>
@@ -1454,7 +1455,7 @@ watch(
                                             }
                                         "
                                     >
-                                        <div class="mx-2 d-flex">
+                                        <div class="mx-2 flex">
                                             <input
                                                 type="checkbox"
                                                 v-if="is_batch"
@@ -1477,7 +1478,7 @@ watch(
                                             >
 
                                             <div
-                                                class="d-flex"
+                                                class="flex"
                                                 v-if="!is_batch"
                                             >
                                                 <span
@@ -1491,7 +1492,7 @@ watch(
                                                                 1 ||
                                                         !contribution.contribution
                                                     "
-                                                    class="text-danger ms-auto border-danger-subtle border px-2 rounded-2 text-nowrap d-flex"
+                                                    class="text-danger ms-auto border-danger-subtle border px-2 rounded-2 whitespace-nowrap flex"
                                                     style="font-size: 0.8rem"
                                                 >
                                                     <span class="my-auto">
@@ -1537,7 +1538,7 @@ watch(
                 <div class="modal-header py-1 ps-3 pe-2">
                     <span class="modal-title fs-5 text-primary-emphasis">
                         <i
-                            class="bi bi-gear border-secondary border-end me-2 pe-2"
+                            class="bi bi-gear border-secondary border-r me-2 pe-2"
                         ></i>
                         {{ "Contribution Settings" }}
                     </span>
@@ -1554,19 +1555,19 @@ watch(
                     <div class="modal-body bg-light pt-1">
                         <div class="row pt-0">
                             <div class="col-12">
-                                <div class="d-flex">
+                                <div class="flex">
                                     <i
                                         class="bi bi-exclamation-triangle text-danger me-2 ms-auto my-auto pb-2 fs-4"
                                     ></i>
                                     <span
                                         :style="'font-size:0.8rem;'"
-                                        class="me-auto text-danger w-50 mb-1"
+                                        class="me-auto text-danger w-1/2 mb-1"
                                     >
                                         {{
                                             "Changing charge price may result in all receipts having to be "
                                         }}
                                         <span
-                                            class="text-decoration-underline"
+                                            class="underline"
                                             >{{ "revalidated" }}</span
                                         >
                                         {{ "." }}
@@ -1574,11 +1575,11 @@ watch(
                                 </div>
                             </div>
                         </div>
-                        <div class="row justify-content-center mb-2">
+                        <div class="row justify-center mb-2">
                             <div class="col-4 col-lg-3">
                                 <label
                                     for="contribution_setting_price"
-                                    class="form-label d-inline-block"
+                                    class="form-label inline-block"
                                     >{{ "Charge" }}</label
                                 >
                             </div>
@@ -1598,11 +1599,11 @@ watch(
                                 />
                             </div>
                         </div>
-                        <div class="row justify-content-center mb-2">
+                        <div class="row justify-center mb-2">
                             <div class="col-4 col-lg-3">
                                 <label
                                     for="contribution_setting_start"
-                                    class="form-label d-inline-block"
+                                    class="form-label inline-block"
                                     >{{ "Start Month" }}</label
                                 >
                             </div>
@@ -1624,11 +1625,11 @@ watch(
                                 />
                             </div>
                         </div>
-                        <div class="row justify-content-center">
+                        <div class="row justify-center">
                             <div class="col-4 col-lg-3">
                                 <label
                                     for="contribution_setting_end"
-                                    class="form-label d-inline-block"
+                                    class="form-label inline-block"
                                     >{{ "End Month" }}</label
                                 >
                             </div>
@@ -1673,7 +1674,7 @@ watch(
                 <div class="modal-header py-1 ps-3 pe-2">
                     <span class="modal-title fs-5 text-primary-emphasis">
                         <i
-                            class="bi bi-gear border-secondary border-end me-2 pe-2"
+                            class="bi bi-gear border-secondary border-r me-2 pe-2"
                         ></i>
                         {{ "Payroll Settings" }}
                     </span>
@@ -1687,11 +1688,11 @@ watch(
                 </div>
                 <form @submit.prevent="handleSetPayroll()">
                     <div class="modal-body bg-light pt-3">
-                        <div class="row justify-content-center mb-3">
+                        <div class="row justify-center mb-3">
                             <div class="col-12 col-lg-2">
                                 <label
                                     for="payroll_setting_balance"
-                                    class="form-label d-inline-block ms-0"
+                                    class="form-label inline-block ms-0"
                                     >{{ "Budget" }}</label
                                 >
                             </div>
@@ -1701,7 +1702,7 @@ watch(
                                 >
                                     <label
                                         for="payroll_setting_balance"
-                                        class="form-label d-inline-block me-2 my-auto text-white"
+                                        class="form-label inline-block me-2 my-auto text-white"
                                         >{{ "Rp" }}</label
                                     >
                                     <input
@@ -1720,9 +1721,9 @@ watch(
                                 />
                             </div>
                         </div>
-                        <div class="row justify-content-center mb-3">
+                        <div class="row justify-center mb-3">
                             <div class="col-12 col-lg-2">
-                                <label class="form-label d-inline-block ms-0">{{
+                                <label class="form-label inline-block ms-0">{{
                                     "Level"
                                 }}</label>
                             </div>
@@ -1733,7 +1734,7 @@ watch(
                                     ) in form_payroll_setting.level_list"
                                 >
                                     <div
-                                        class="d-flex mb-2"
+                                        class="flex mb-2"
                                         v-if="item.deleted_at == null"
                                     >
                                         <div class="me-2">
@@ -1781,8 +1782,8 @@ watch(
                                                     >{{ "%" }}</span
                                                 >
                                             </div>
-                                            <div class="d-flex">
-                                                <div class="w-100">
+                                            <div class="flex">
+                                                <div class="w-full">
                                                     <InputError
                                                         :messages="
                                                             form_payroll_setting
@@ -1798,7 +1799,7 @@ watch(
                                                         class="mt-2"
                                                     />
                                                 </div>
-                                                <div class="w-100">
+                                                <div class="w-full">
                                                     <InputError
                                                         :messages="
                                                             form_payroll_setting
@@ -1816,9 +1817,9 @@ watch(
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="d-flex ms-2 my-auto">
+                                        <div class="flex ms-2 my-auto">
                                             <span
-                                                class="text-nowrap text-primary-emphasis"
+                                                class="whitespace-nowrap text-primary-emphasis"
                                             >
                                                 {{
                                                     formatIDR(
@@ -1843,7 +1844,7 @@ watch(
                                         form_payroll_setting.errors.level_list
                                     "
                                 />
-                                <div class="d-block mt-2">
+                                <div class="block mt-2">
                                     <span
                                         v-if="
                                             form_payroll_setting.level_list.reduce(
@@ -1852,7 +1853,7 @@ watch(
                                                 0
                                             ) > 100
                                         "
-                                        class="d-flex my-auto text-danger"
+                                        class="flex my-auto text-danger"
                                         style="font-size: 0.8rem"
                                     >
                                         <i
@@ -1870,7 +1871,7 @@ watch(
                                                 0
                                             ) < 100
                                         "
-                                        class="d-flex my-auto text-danger"
+                                        class="flex my-auto text-danger"
                                         style="font-size: 0.8rem"
                                     >
                                         <i
@@ -1880,17 +1881,17 @@ watch(
                                             "Warning! Total salary percentage is less than 100."
                                         }}
                                     </span>
-                                    <div class="d-flex w-100">
+                                    <div class="flex w-full">
                                         <button
                                             type="button"
-                                            class="btn btn-sm btn-outline-secondary border-0 py-0 text-nowrap"
+                                            class="btn btn-sm btn-outline-secondary border-0 py-0 whitespace-nowrap"
                                             @click="resetPayrollSetting"
                                         >
                                             {{ "Reset" }}
                                         </button>
                                         <button
                                             type="button"
-                                            class="btn btn-sm btn-outline-primary border-0 py-0 ms-auto text-nowrap"
+                                            class="btn btn-sm btn-outline-primary border-0 py-0 ms-auto whitespace-nowrap"
                                             @click="newLevel"
                                         >
                                             {{ "New Level" }}
@@ -1903,7 +1904,7 @@ watch(
                     <div class="modal-footer p-1">
                         <button
                             type="submit"
-                            class="btn btn-sm btn-primary w-25"
+                            class="btn btn-sm btn-primary w-1/4"
                         >
                             {{ "Set" }}
                         </button>

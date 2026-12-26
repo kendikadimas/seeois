@@ -7,9 +7,9 @@
             <Notif v-if="notif" :notif="notif" />
 
             <div class="card shadow-sm border-0">
-                <div class="card-header bg-white py-3 fw-bold d-flex justify-content-between align-items-center">
+                <div class="card-header bg-white py-3 font-bold flex justify-between items-center">
                     <span class="text-primary"><i class="bi bi-cake2 me-2"></i>Staff Birthdays</span>
-                    <span class="badge bg-primary rounded-pill">{{ users.length }} Staff</span>
+                    <span class="badge bg-primary rounded-full">{{ users.length }} Staff</span>
                 </div>
                 <div class="table-responsive">
                     <table class="table mb-0 align-middle table-hover">
@@ -26,7 +26,7 @@
                         <tbody>
                             <tr v-for="user in users" :key="user.id" :class="{'table-info-subtle': user.birthday_in_days >= 0 && user.birthday_in_days <= 7}">
                                 <td>
-                                    <div class="fw-medium">{{ user.name }}</div>
+                                    <div class="font-medium">{{ user.name }}</div>
                                 </td>
                                 <td>{{ user.role_name || '-' }}</td>
                                 <td>
@@ -50,7 +50,7 @@
                             </tr>
                             <tr v-if="users.length === 0">
                                 <td colspan="6" class="text-center text-muted py-5">
-                                    <i class="bi bi-person-exclamation fs-2 d-block mb-2"></i>
+                                    <i class="bi bi-person-exclamation fs-2 block mb-2"></i>
                                     No staff data found.
                                 </td>
                             </tr>
@@ -65,17 +65,17 @@
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content border-0 shadow">
                     <div class="modal-header">
-                        <h5 class="modal-title fw-bold">Set Tanggal Lahir</h5>
+                        <h5 class="modal-title font-bold">Set Tanggal Lahir</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <form @submit.prevent="submit">
                         <div class="modal-body">
                             <div class="mb-3 text-center">
                                 <div class="small text-muted mb-1">Karyawan</div>
-                                <div class="fw-bold fs-5">{{ editingUser?.name }}</div>
+                                <div class="font-bold fs-5">{{ editingUser?.name }}</div>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label small fw-medium">Tanggal Lahir</label>
+                                <label class="form-label small font-medium">Tanggal Lahir</label>
                                 <input type="date" v-model="form.birth_date" class="form-control" required>
                                 <div v-if="errors.birth_date" class="text-danger small mt-1">{{ errors.birth_date }}</div>
                             </div>
@@ -95,6 +95,7 @@
 </template>
 
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
 import Notif from '@/Components/Notif.vue';
 import { Head, useForm } from '@inertiajs/vue3';
@@ -115,8 +116,8 @@ const form = useForm({
 });
 
 onMounted(() => {
-    if (typeof window.bootstrap !== 'undefined') {
-        bootstrapModal = new window.bootstrap.Modal(modalRef.value);
+    if (typeof document !== 'undefined') {
+        bootstrapModal = new Modal(modalRef.value);
     }
 });
 

@@ -1,63 +1,44 @@
 /*
  * =====================================================
- * CSS LAYER ORDER — SANGAT PENTING!
+ * SEEOIS v6.0 — 100% TAILWIND CSS v4
  * =====================================================
- * Urutan layer menentukan prioritas (atas = terendah):
- *   1. base     → Bootstrap CSS (di-reset oleh utilities jika konflik)
- *   2. theme    → Tailwind CSS variables/tokens
- *   3. utilities → Tailwind utilities (PRIORITAS TERTINGGI)
- *
- * Dengan cara ini:
- *   ✅ Bootstrap bekerja di Login, Register, Staff Dashboard, dll.
- *   ✅ Tailwind utilities (flex, grid, hidden, dll.) bisa override Bootstrap
- *   ✅ Tidak perlu CDN Bootstrap di tiap layout
+ * Bootstrap CSS has been completely removed. Reusable semantic components
+ * live in ./ui-components.css inside @layer components so Tailwind utilities
+ * always have the highest cascade priority.
  * =====================================================
  */
+@import "tailwindcss";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+@import "./ui-components.css";
 
-/* Deklarasikan urutan layer di awal */
-@layer base, theme, utilities;
-
-/* Bootstrap masuk ke layer `base` (prioritas paling rendah) */
-@import "./generated/bootstrap.min.css" layer(base);
-
-/* Tailwind theme tokens dan utilities (prioritas lebih tinggi dari Bootstrap) */
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
-
-/* Bootstrap Icons */
-@import "bootstrap-icons/font/bootstrap-icons.css" layer(base);
-
-/*
- * =====================================================
- * CUSTOM THEME TOKENS (Tailwind v4 pakai @theme di CSS,
- * bukan tailwind.config.js)
- * =====================================================
- */
 @theme {
-  /* Custom Colors */
-  --color-primary: #4F46E5;
-  --color-primary-50: #EEF2FF;
-  --color-primary-100: #E0E7FF;
-  --color-primary-200: #C7D2FE;
-  --color-primary-300: #A5B4FC;
-  --color-primary-400: #818CF8;
-  --color-primary-500: #6366F1;
-  --color-primary-600: #4F46E5;
-  --color-primary-700: #4338CA;
-  --color-primary-800: #3730A3;
-  --color-primary-900: #312E81;
+  /* Brand Colors — SEEO Deep Navy & Slate */
+  --color-brand-navy: #004182;
+  --color-brand-gold: #FFD700;
 
-  --color-secondary: #F59E0B;
-  --color-secondary-50: #FFFBEB;
-  --color-secondary-100: #FEF3C7;
-  --color-secondary-200: #FDE68A;
-  --color-secondary-300: #FCD34D;
-  --color-secondary-400: #FBBF24;
-  --color-secondary-500: #F59E0B;
-  --color-secondary-600: #D97706;
-  --color-secondary-700: #B45309;
-  --color-secondary-800: #92400E;
-  --color-secondary-900: #78350F;
+  --color-primary: #004182;
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #3b82f6;
+  --color-primary-500: #1d5fa3;
+  --color-primary-600: #004182;
+  --color-primary-700: #00356b;
+  --color-primary-800: #002952;
+  --color-primary-900: #071e3d;
+
+  --color-secondary: #64748B;
+  --color-secondary-50: #f8fafc;
+  --color-secondary-100: #f1f5f9;
+  --color-secondary-200: #e2e8f0;
+  --color-secondary-300: #cbd5e1;
+  --color-secondary-400: #94a3b8;
+  --color-secondary-500: #64748b;
+  --color-secondary-600: #475569;
+  --color-secondary-700: #334155;
+  --color-secondary-800: #1e293b;
+  --color-secondary-900: #0f172a;
 
   --color-accent: #10B981;
   --color-accent-50: #ECFDF5;
@@ -80,30 +61,11 @@
   --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-/*
- * =====================================================
- * MINIMAL RESET UNTUK PUBLIC PAGES
- * Menggantikan Tailwind Preflight yang sengaja dimatikan.
- * Scoped ke .public-page agar tidak merusak Bootstrap di Staff.
- * =====================================================
- */
-.public-page *,
-.public-page *::before,
-.public-page *::after {
-    box-sizing: border-box;
-}
-
 .public-page {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     line-height: 1.5;
-}
-
-.public-page img,
-.public-page video {
-    max-width: 100%;
-    height: auto;
 }
 
 .public-page a {
@@ -115,7 +77,6 @@
     cursor: pointer;
 }
 
-/* Custom Animation Utilities */
 @layer utilities {
   .animate-float {
     animation: float 6s ease-in-out infinite;
@@ -141,109 +102,41 @@
 }
 
 @keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
 }
 
 @keyframes gradient {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
-/* Bootstrap hanya menyediakan beberapa tingkat opacity. Nilai berikut dipakai
- * oleh komponen staf dan harus didefinisikan agar warna latar tidak menjadi
- * solid lalu menutupi teks dengan warna yang sama. */
-.bg-opacity-15 {
-    --bs-bg-opacity: 0.15;
-}
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background-color: #c1c9d2; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background-color: #94a3b8; }
 
-.bg-opacity-20 {
-    --bs-bg-opacity: 0.2;
-}
-
-.text-opacity-60 {
-    --bs-text-opacity: 0.6;
-}
-
-.text-opacity-70 {
-    --bs-text-opacity: 0.7;
-}
-
-.text-opacity-80 {
-    --bs-text-opacity: 0.8;
-}
-
-.border-opacity-15 {
-    --bs-border-opacity: 0.15;
-}
-
-.border-opacity-20 {
-    --bs-border-opacity: 0.2;
-}
-
-/* Scrollbar global (tipis dan netral agar tidak mengganggu Bootstrap) */
-::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-}
-
-::-webkit-scrollbar-thumb {
-    background-color: #c1c9d2;
-    border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background-color: #94a3b8;
-}
-
-/* Scrollbar public pages (berwarna sesuai brand) */
-.public-page::-webkit-scrollbar {
-    width: 8px;
-}
-
+.public-page::-webkit-scrollbar { width: 8px; }
 .public-page::-webkit-scrollbar-thumb {
-    background: linear-gradient(to bottom, #4F46E5, #F59E0B);
+    background: linear-gradient(to bottom, #004182, #FFD700);
     border-radius: 4px;
 }
 
-/* Scroll container utilities */
 .scroll-container {
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: #888 transparent;
 }
-
-.scroll-container::-webkit-scrollbar {
-    width: 8px;
-}
-
-.scroll-container::-webkit-scrollbar-thumb {
-    background-color: #888;
-    border-radius: 4px;
-}
+.scroll-container::-webkit-scrollbar { width: 8px; }
+.scroll-container::-webkit-scrollbar-thumb { background-color: #888; border-radius: 4px; }
 
 .scroll-container-0 {
     overflow-y: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
 }
-
-.scroll-container-0::-webkit-scrollbar {
-    width: 0;
-    height: 0;
-}
-
-.scroll-container-0::-webkit-scrollbar-thumb {
-    background: transparent;
-}
+.scroll-container-0::-webkit-scrollbar { width: 0; height: 0; }
+.scroll-container-0::-webkit-scrollbar-thumb { background: transparent; }
 
 .truncate-text {
     white-space: nowrap;
@@ -256,133 +149,55 @@
  * SEEOIS 6 — SHARED PRODUCT UI
  * ===================================================== */
 :root {
-    --seeo-primary: #4f46e5;
-    --seeo-primary-dark: #3730a3;
-    --seeo-surface: #ffffff;
+    --seeo-primary: #004182;
+    --seeo-primary-dark: #003162;
+    --seeo-gold: #FFD700;
+    --seeo-surface: #f4f7fb;
     --seeo-border: #e2e8f0;
     --seeo-text: #172033;
     --seeo-muted: #64748b;
     --seeo-radius: 0.75rem;
-    --seeo-shadow: 0 2px 8px rgba(30, 41, 59, 0.045);
+    --seeo-shadow: 0 2px 10px rgba(15, 23, 42, 0.045);
 }
 
-.staff-app-root,
-.staff-app-root * {
-    box-sizing: border-box;
-}
-
-.staff-app-root .main-content-wrapper {
-    min-width: 0;
-    min-height: 0;
-}
-
-.staff-app-root .content-container {
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-}
-
-.staff-app-root .content-stage {
-    width: 100%;
-    max-width: 1520px;
-    margin-inline: auto;
-}
-
+.staff-app-root .main-content-wrapper { min-width: 0; min-height: 0; }
+.staff-app-root .content-container { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.staff-app-root .content-stage { width: 100%; max-width: 1520px; margin-inline: auto; }
 .staff-app-root .content-stage > .container,
-.staff-app-root .content-stage > .container-fluid {
-    width: 100%;
-    max-width: 100%;
-    margin-inline: auto;
-}
+.staff-app-root .content-stage > .container-fluid { width: 100%; max-width: 100%; margin-inline: auto; }
 
 .staff-app-root .card {
-    border: 1px solid rgba(226, 232, 240, 0.85) !important;
-    border-radius: var(--seeo-radius) !important;
-    box-shadow: var(--seeo-shadow) !important;
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    border-radius: var(--seeo-radius);
+    box-shadow: var(--seeo-shadow);
 }
-
 .staff-app-root .card-header {
-    border-color: rgba(226, 232, 240, 0.8) !important;
-    border-radius: var(--seeo-radius) var(--seeo-radius) 0 0 !important;
+    border-color: rgba(226, 232, 240, 0.8);
+    border-radius: var(--seeo-radius) var(--seeo-radius) 0 0;
 }
-
-.staff-app-root .card-title,
-.staff-app-root h1,
-.staff-app-root h2,
-.staff-app-root h3,
-.staff-app-root h4,
-.staff-app-root h5,
-.staff-app-root h6 {
-    letter-spacing: -0.015em;
-}
-
-.staff-app-root .btn {
-    min-height: 42px;
-    border-radius: 0.55rem;
-    font-weight: 600;
-    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
-}
-
-.staff-app-root .btn-sm {
-    min-height: 34px;
-    border-radius: 0.48rem;
-}
-
-.staff-app-root .btn-primary,
-.auth-shell .btn-primary {
-    --bs-btn-bg: var(--seeo-primary);
-    --bs-btn-border-color: var(--seeo-primary);
-    --bs-btn-hover-bg: var(--seeo-primary-dark);
-    --bs-btn-hover-border-color: var(--seeo-primary-dark);
-    --bs-btn-active-bg: var(--seeo-primary-dark);
-    --bs-btn-active-border-color: var(--seeo-primary-dark);
-    box-shadow: none;
-}
-
+.staff-app-root .btn { min-height: 40px; border-radius: 0.55rem; font-weight: 600; }
+.staff-app-root .btn-sm { min-height: 32px; border-radius: 0.48rem; }
 .staff-app-root .form-control,
 .staff-app-root .form-select,
 .auth-shell .form-control,
 .auth-shell .form-select {
-    min-height: 44px;
+    min-height: 42px;
     border-color: #d8e0eb;
     border-radius: 0.55rem;
     background-color: #fff;
 }
-
-.staff-app-root textarea.form-control {
-    min-height: auto;
-}
-
-.staff-app-root .form-control:focus,
-.staff-app-root .form-select:focus,
-.auth-shell .form-control:focus,
-.auth-shell .form-select:focus {
-    border-color: #818cf8;
-    box-shadow: 0 0 0 0.22rem rgba(99, 102, 241, 0.14);
-}
-
+.staff-app-root textarea.form-control { min-height: auto; }
 .staff-app-root :focus-visible,
-.auth-shell :focus-visible {
-    outline: 3px solid rgba(99, 102, 241, 0.28);
-    outline-offset: 2px;
-}
+.auth-shell :focus-visible { outline: 3px solid rgba(0, 65, 130, 0.28); outline-offset: 2px; }
 
 .staff-app-root .table-responsive {
     border: 1px solid #e5eaf1;
     border-radius: 0.65rem;
     scrollbar-color: #aab4c3 #eef1f5;
     scrollbar-width: thin;
-    -webkit-overflow-scrolling: touch;
 }
-
-.staff-app-root .table {
-    --bs-table-hover-bg: #f8faff;
-    margin-bottom: 0;
-}
-
 .staff-app-root .table > thead > tr > th {
-    padding-block: 0.85rem;
-    border-bottom-width: 1px;
+    padding-block: 0.8rem;
     color: #526078;
     font-size: 0.72rem;
     font-weight: 800;
@@ -390,214 +205,54 @@
     text-transform: uppercase;
     white-space: nowrap;
 }
-
 .staff-app-root .table > tbody > tr > td {
-    padding-block: 0.85rem;
+    padding-block: 0.78rem;
     border-color: #edf1f7;
     vertical-align: middle;
 }
-
-.staff-app-root .table > tbody > tr:last-child > td {
-    border-bottom-width: 0;
-}
-
-.staff-app-root .modal-content {
-    overflow: hidden;
-    border: 0;
-    border-radius: 1.15rem;
-    box-shadow: 0 28px 70px rgba(15, 23, 42, 0.22);
-}
-
-.staff-app-root .modal-header,
-.staff-app-root .modal-footer {
-    border-color: #e8edf4;
-}
-
-.staff-app-root .dropdown-menu {
-    padding: 0.5rem;
-    border: 1px solid rgba(226, 232, 240, 0.85) !important;
-    border-radius: 0.9rem !important;
-    box-shadow: 0 18px 45px rgba(30, 41, 59, 0.14) !important;
-}
-
-.staff-app-root .dropdown-item {
-    border-radius: 0.55rem;
-}
-
-.staff-app-root .badge {
-    border-radius: 0.4rem !important;
-    font-weight: 650;
-    letter-spacing: 0.01em;
-}
-
-/* Bootstrap info/warning terlalu terang untuk teks putih berukuran kecil. */
-.staff-app-root .bg-info.text-white,
-.staff-app-root .bg-warning.text-white,
-.staff-app-root .badge.bg-info.text-white,
-.staff-app-root .badge.bg-warning.text-white {
-    color: #172033 !important;
-}
+.staff-app-root .table > tbody > tr:last-child > td { border-bottom-width: 0; }
 
 .staff-app-root .nav-tabs,
-.staff-app-root .nav-pills {
-    max-width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-
+.staff-app-root .nav-pills { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .staff-app-root .nav-tabs::-webkit-scrollbar,
-.staff-app-root .nav-pills::-webkit-scrollbar {
-    display: none;
-}
-
-.staff-app-root .nav-link {
-    min-height: 42px;
-    white-space: nowrap;
-}
-
-.staff-app-root img {
-    max-width: 100%;
-}
+.staff-app-root .nav-pills::-webkit-scrollbar { display: none; }
+.staff-app-root .nav-link { min-height: 40px; white-space: nowrap; }
 
 .staff-app-root .modal-body,
 .staff-app-root .card-body,
 .staff-app-root td,
-.staff-app-root p {
-    overflow-wrap: anywhere;
-}
+.staff-app-root p { overflow-wrap: anywhere; }
 
-/* Authentication pages */
+/* Auth Shell */
 .auth-shell {
     min-height: 100dvh;
     background: #f5f7fb;
     font-family: 'Plus Jakarta Sans', 'Poppins', system-ui, sans-serif;
 }
-
-.auth-shell > .row {
-    min-height: 100dvh;
-}
-
+.auth-shell > .row { min-height: 100dvh; }
 .auth-shell .bg-primary.bg-gradient {
     position: relative;
     isolation: isolate;
     overflow: hidden;
     background:
-        radial-gradient(circle at 20% 15%, rgba(129, 140, 248, 0.72), transparent 28%),
-        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.3), transparent 30%),
-        linear-gradient(145deg, #17153f 0%, #4338ca 55%, #4f46e5 100%) !important;
+        radial-gradient(circle at 20% 15%, rgba(59, 130, 246, 0.48), transparent 28%),
+        radial-gradient(circle at 85% 85%, rgba(255, 215, 0, 0.28), transparent 30%),
+        linear-gradient(145deg, #071e3d 0%, #00356b 55%, #004182 100%);
 }
-
-.auth-shell .bg-primary.bg-gradient::before,
-.auth-shell .bg-primary.bg-gradient::after {
-    position: absolute;
-    z-index: -1;
-    width: 18rem;
-    height: 18rem;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 50%;
-    content: '';
-}
-
-.auth-shell .bg-primary.bg-gradient::before {
-    top: -7rem;
-    right: -5rem;
-}
-
-.auth-shell .bg-primary.bg-gradient::after {
-    bottom: -8rem;
-    left: -6rem;
-}
-
 .auth-shell .card {
-    border: 1px solid rgba(226, 232, 240, 0.82) !important;
-    border-radius: 1.4rem !important;
-    box-shadow: 0 24px 65px rgba(30, 41, 59, 0.12) !important;
-}
-
-.auth-shell .btn-lg {
-    min-height: 50px;
-    border-radius: 0.82rem;
-    font-weight: 700;
-}
-
-.auth-shell a {
-    text-underline-offset: 0.18em;
+    border: 1px solid rgba(226, 232, 240, 0.82);
+    border-radius: 1.4rem;
+    box-shadow: 0 24px 65px rgba(30, 41, 59, 0.12);
 }
 
 @media (max-width: 767.98px) {
-    .staff-app-root .content-container {
-        padding: 0.65rem !important;
-    }
-
-    .staff-app-root .content-stage > .container,
-    .staff-app-root .content-stage > .container-fluid {
-        padding: 0 !important;
-    }
-
-    .staff-app-root .card-body {
-        padding: 0.9rem;
-    }
-
-    .staff-app-root .modal-dialog {
-        margin: 0.5rem;
-    }
-
-    .staff-app-root .modal-dialog-centered {
-        min-height: calc(100% - 1rem);
-    }
-
-    .staff-app-root .modal-content {
-        max-height: calc(100dvh - 1rem);
-        border-radius: 0.85rem;
-    }
-
-    .staff-app-root .modal-body {
-        overflow-y: auto;
-    }
-
-    .staff-app-root .modal-footer {
-        gap: 0.5rem;
-    }
-
-    .staff-app-root .modal-footer > .btn {
-        flex: 1 1 auto;
-        margin: 0;
-    }
-
-    .staff-app-root .table-responsive {
-        margin-inline: -0.15rem;
-        border-radius: 0.5rem;
-    }
-
-    .staff-app-root .table-responsive > .table {
-        min-width: 640px;
-    }
-
-    .staff-app-root .table > thead > tr > th,
-    .staff-app-root .table > tbody > tr > td {
-        padding: 0.7rem 0.65rem;
-    }
-
-    .staff-app-root .btn-group {
-        max-width: 100%;
-    }
-
-    .staff-app-root .input-group > .btn {
-        min-width: 42px;
-    }
-
+    .staff-app-root .content-container { padding: 0.65rem !important; }
+    .staff-app-root .card-body { padding: 0.9rem; }
+    .staff-app-root .modal-dialog { margin: 0.5rem; }
+    .staff-app-root .table-responsive > .table { min-width: 640px; }
     .staff-app-root input,
     .staff-app-root select,
-    .staff-app-root textarea {
-        font-size: 16px !important;
-    }
-
-    .auth-shell > .row > .bg-light {
-        background:
-            radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.14), transparent 18rem),
-            #f5f7fb !important;
-    }
+    .staff-app-root textarea { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -608,4 +263,13 @@
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
     }
+}
+
+/* Inertia NProgress Indicator */
+#nprogress .bar {
+    height: 3px !important;
+    z-index: 9999 !important;
+}
+#nprogress .spinner {
+    z-index: 9999 !important;
 }

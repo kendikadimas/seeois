@@ -54,33 +54,33 @@ watch(
     <Head :title="title" />
 
     <div class="container-fluid g-0 auth-shell">
-        <div class="row g-0 vh-100">
-            <div class="col-lg-6 d-none d-lg-flex flex-column justify-content-center align-items-center bg-primary bg-gradient text-white p-5">
+        <div class="row g-0 h-screen">
+            <div class="col-lg-6 hidden lg:flex flex-col justify-center items-center bg-primary bg-gradient text-white p-5">
                 <div class="text-center" style="max-width: 450px;">
-                    <div class="mb-4 d-flex ">
-                        <div class="mx-auto d-flex align-items-center justify-content-center bg-white bg-opacity-25 rounded-circle shadow-lg" style="width: 130px; height: 130px;">
-                            <img :src="logoSrc" alt="SEEO Logo" class="rounded-circle" style="width: 90px; height: 90px;">
+                    <div class="mb-4 flex">
+                        <div class="mx-auto flex items-center justify-center bg-white bg-opacity-25 rounded-full shadow-lg" style="width: 130px; height: 130px;">
+                            <img :src="logoSrc" alt="SEEO Logo" class="rounded-full" style="width: 90px; height: 90px;">
                         </div>
                     </div>
-                    <h1 class="display-4 fw-bolder mb-3">SIS v{{ $page.props.app?.version || '6.0' }}</h1>
-                    <h2 class="h3 fw-light mb-4">SEEO INFORMATION SYSTEM</h2>
+                    <h1 class="display-4 font-extrabold mb-3">SIS v{{ $page.props.app?.version || '6.0' }}</h1>
+                    <h2 class="h3 font-light mb-4">SEEO INFORMATION SYSTEM</h2>
                 </div>
             </div>
 
-            <div class="col-lg-6 d-flex flex-column justify-content-center align-items-center bg-light p-4 p-lg-5">
+            <div class="col-lg-6 flex flex-col justify-center items-center bg-light p-4 p-lg-5">
                 
-                <div class="card shadow-lg border-0 rounded-4" style="width: 100%; max-width: 450px;">
+                <div class="card shadow-lg border-0 rounded-xl" style="width: 100%; max-width: 450px;">
                     <div class="card-body p-4 p-lg-5">
                         
                         <div class="text-center mb-4">
-                            <div class="d-lg-none mb-4">
+                            <div class="lg:hidden mb-4">
                                 <img :src="logoSrc" alt="SEEO Logo" style="width: 70px; height: 70px;">
                             </div>
-                            <h2 class="h3 fw-bold mb-2">Selesaikan Pendaftaran</h2>
+                            <h2 class="h3 font-bold mb-2">Selesaikan Pendaftaran</h2>
                             <p class="text-muted">Lengkapi data akun Google Anda.</p>
                         </div>
                         
-                        <p class="fw-bold text-danger bg-danger-subtle border text-center rounded border-danger p-2 mb-3 small">
+                        <p class="font-bold text-danger bg-danger-subtle border text-center rounded border-danger p-2 mb-3 small">
                             Jangan tinggalkan atau refresh halaman ini!
                         </p>
                         <p class="text-muted mb-4 small" style="text-align: justify">
@@ -106,7 +106,7 @@ watch(
                                 />
                             </div>
 
-                            <div class="mb-3 form-floating position-relative">
+                            <div class="mb-3 form-floating relative">
                                 <input
                                     id="password"
                                     :type="showPassword.password ? 'text' : 'password'"
@@ -120,7 +120,7 @@ watch(
                                 <button
                                     type="button"
                                     @click="togglePasswordVisibility('password')"
-                                    class="btn btn-outline-secondary position-absolute top-50 end-0 translate-middle-y me-2 border-0"
+                                    class="btn btn-outline-secondary absolute top-50 end-0 translate-middle-y me-2 border-0"
                                     style="z-index:2;"
                                 >
                                     <svg v-if="!showPassword.password" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg>
@@ -132,7 +132,7 @@ watch(
                                 />
                             </div>
 
-                            <div class="mb-3 form-floating position-relative">
+                            <div class="mb-3 form-floating relative">
                                 <input
                                     id="password_confirmation"
                                     :type="showPassword.password_confirmation ? 'text' : 'password'"
@@ -146,7 +146,7 @@ watch(
                                 <button
                                     type="button"
                                     @click="togglePasswordVisibility('password_confirmation')"
-                                    class="btn btn-outline-secondary position-absolute top-50 end-0 translate-middle-y me-2 border-0"
+                                    class="btn btn-outline-secondary absolute top-50 end-0 translate-middle-y me-2 border-0"
                                     style="z-index:2;"
                                 >
                                     <svg v-if="!showPassword.password_confirmation" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg>
@@ -158,7 +158,7 @@ watch(
                                 />
                             </div>
 
-                            <div class="d-grid mt-4">
+                            <div class="grid mt-4">
                                 <button type="submit" class="btn btn-primary btn-lg" :disabled="form_register_google.processing">
                                     <span v-if="form_register_google.processing" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                                     <span v-if="form_register_google.processing"> Mendaftar...</span>

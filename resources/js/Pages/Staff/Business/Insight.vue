@@ -1,4 +1,5 @@
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from "@/Layouts/StaffLayout.vue";
 import InputError from "@/Components/InputError.vue";
 import Notif from "@/Components/Notif.vue";
@@ -59,7 +60,7 @@ function showTasteTagSettingModal(is_show) {
     if (modalTasteTagSettingRef.value == null) {
         const modal = document.getElementById("tasteSettingModal");
         modalTasteTagSettingRef.value =
-            bootstrap.Modal.getOrCreateInstance(modal);
+            Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalTasteTagSettingRef.value.show();
@@ -217,7 +218,7 @@ watch(
             <div class="row mt-4">
                 <div class="col-12">
                     <div class="card p-1">
-                        <div class="d-flex">
+                        <div class="flex">
                             <button
                                 :class="
                                     'btn btn-outline-primary border-0 w-100 text-nowrap ' +
@@ -308,7 +309,7 @@ watch(
                             <div class="col-12">
                                 <div class="card p-3 border-0">
                                     <div
-                                        class="d-flex  pb-2"
+                                        class="flex pb-2"
                                     >
                                         <span
                                             class="text-primary-emphasis h6 my-auto"
@@ -328,7 +329,7 @@ watch(
                                     <div
                                         class="scroll-container-horizontal-lg scroll-container-horizontal"
                                     >
-                                        <div class="text-nowrap">
+                                        <div class="whitespace-nowrap">
                                             <canvas
                                                 ref="tasteChart"
                                                 style="height: 160px"
@@ -341,7 +342,7 @@ watch(
                             <div class="col-12">
                                 <div class="card p-3 border-0">
                                     <div
-                                        class="d-flex  pb-2"
+                                        class="flex pb-2"
                                     >
                                         <span
                                             class="text-primary-emphasis h6 my-auto"
@@ -351,14 +352,14 @@ watch(
                                     <div
                                         class="scroll-container-horizontal-lg scroll-container-horizontal"
                                     >
-                                        <div class="d-flex">
-                                            <div class="w-100">
-                                                <div class="d-flex my-2">
+                                        <div class="flex">
+                                            <div class="w-full">
+                                                <div class="flex my-2">
                                                     <i
                                                         class="bi bi-graph-up-arrow text-primary ms-auto me-2"
                                                     ></i>
                                                     <span
-                                                        class="me-auto d-block text-primary-emphasis h6 my-auto"
+                                                        class="me-auto block text-primary-emphasis h6 my-auto"
                                                         >{{
                                                             "Top Selling"
                                                         }}</span
@@ -398,12 +399,12 @@ watch(
                                                                 {{ index + 1 }}
                                                             </td>
                                                             <td
-                                                                class="text-nowrap"
+                                                                class="whitespace-nowrap"
                                                             >
                                                                 {{ item.name }}
                                                             </td>
                                                             <td
-                                                                class="text-nowrap text-primary"
+                                                                class="whitespace-nowrap text-primary"
                                                             >
                                                                 {{
                                                                     item.sale +
@@ -414,19 +415,19 @@ watch(
                                                     </tbody>
                                                 </table>
                                             </div>
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <span
                                                     class="text-primary mt-2"
                                                     >{{ "Vs" }}</span
                                                 >
                                             </div>
-                                            <div class="w-100">
-                                                <div class="d-flex my-2">
+                                            <div class="w-full">
+                                                <div class="flex my-2">
                                                     <i
                                                         class="bi bi-graph-down-arrow text-primary ms-auto me-2"
                                                     ></i>
                                                     <span
-                                                        class="me-auto d-block text-primary-emphasis h6 my-auto"
+                                                        class="me-auto block text-primary-emphasis h6 my-auto"
                                                         >{{
                                                             "Less Popular"
                                                         }}</span
@@ -466,12 +467,12 @@ watch(
                                                                 {{ index + 1 }}
                                                             </td>
                                                             <td
-                                                                class="text-nowrap"
+                                                                class="whitespace-nowrap"
                                                             >
                                                                 {{ item.name }}
                                                             </td>
                                                             <td
-                                                                class="text-nowrap text-primary"
+                                                                class="whitespace-nowrap text-primary"
                                                             >
                                                                 {{
                                                                     item.sale +
@@ -491,7 +492,7 @@ watch(
                     <!-- Combo Pattern -->
                     <div class="col-12 col-lg-4">
                         <div class="card p-3 border-0">
-                            <div class="d-flex ">
+                            <div class="flex">
                                 <span class="h6 text-primary-emphasis">
                                     {{ "Menu Combo Pattern" }}
                                 </span>
@@ -504,15 +505,15 @@ watch(
                                         class="list-group-item list-group-item-action mb-0"
                                         v-for="item in combo_list"
                                     >
-                                        <div class="d-flex">
+                                        <div class="flex">
                                             <div class="me-0">
                                                 <span
-                                                    class="text-secondary d-block"
+                                                    class="text-secondary block"
                                                     style="font-size: 0.8rem"
                                                     >{{ "Transaction" }}</span
                                                 >
                                                 <span
-                                                    class="text-primary d-block"
+                                                    class="text-primary block"
                                                     >{{
                                                         item.transaction +
                                                         " time"
@@ -521,7 +522,7 @@ watch(
                                             </div>
                                             <div class="ms-3">
                                                 <span
-                                                    class="text-secondary d-block"
+                                                    class="text-secondary block"
                                                     style="font-size: 0.8rem"
                                                     >{{
                                                         "Menu Pattern  "
@@ -533,7 +534,7 @@ watch(
                                                             item.menu_list
                                                         )
                                                     "
-                                                    class="d-flex"
+                                                    class="flex"
                                                     v-for="menu in item.menu_list"
                                                 >
                                                     <i
@@ -567,7 +568,7 @@ watch(
                 <div v-if="active_tab == 2" class="row mt-0 g-4">
                     <div class="col-12 col-lg-6">
                         <div class="card p-3">
-                            <div class="d-flex ">
+                            <div class="flex">
                                 <span class="text-primary-emphasis h6">{{
                                     "Customer Lifetime Value"
                                 }}</span>
@@ -608,11 +609,11 @@ watch(
                                                 style="font-size: 0.8rem"
                                             ></i>
                                         </td>
-                                        <td class="text-nowrap text-primary">
+                                        <td class="whitespace-nowrap text-primary">
                                             {{ formatIDR(item.transaction) }}
                                         </td>
                                         <td
-                                            class="text-nowrap text-primary-emphasis"
+                                            class="whitespace-nowrap text-primary-emphasis"
                                         >
                                             <i
                                                 class="fa-solid fa-coins text-warning"
@@ -626,16 +627,16 @@ watch(
                     </div>
                     <div class="col-12 col-lg-6">
                         <div class="card p-3">
-                            <div class="d-flex ">
+                            <div class="flex">
                                 <span class="text-primary-emphasis h6">{{
                                     "Customer Rating & Feedback"
                                 }}</span>
                             </div>
-                            <div class="d-flex my-2 px-2 py-1">
+                            <div class="flex my-2 px-2 py-1">
                                 <span class="text-secondary">{{
                                     "Average Rating"
                                 }}</span>
-                                <div class="d-flex ms-auto">
+                                <div class="flex ms-auto">
                                     <i
                                         v-for="rate in 5"
                                         :class="
@@ -649,7 +650,7 @@ watch(
                                         "
                                     ></i>
                                     <span
-                                        class="text-primary my-auto border-start border-primary ps-2"
+                                        class="text-primary my-auto border-l border-primary ps-2"
                                         >{{ customer_feedback.average }}</span
                                     >
                                 </div>
@@ -662,9 +663,9 @@ watch(
                                         class="list-group-item list-group-item-action mb-0"
                                         v-for="item in customer_feedback.feedback_list"
                                     >
-                                        <div class="d-flex">
+                                        <div class="flex">
                                             <div class="scroll-x-hidden">
-                                                <span class="text-nowrap">{{
+                                                <span class="whitespace-nowrap">{{
                                                     item.customer.name
                                                 }}</span>
                                             </div>
@@ -701,14 +702,14 @@ watch(
                     <div class="col-12 col-lg-6">
                         <div class="card bg-white p-3">
                             <div
-                                class=" d-flex"
+                                class="flex"
                             >
                                 <span class="text-primary-emphasis h6">{{
                                     "Cashflow"
                                 }}</span>
                                 <a
                                     :href="`/seeo/staff/blaterian/insight/cashflow`"
-                                    class="text-decoration-none ms-auto my-auto"
+                                    class="no-underline ms-auto my-auto"
                                     style="font-size: 0.8rem"
                                 >
                                     {{ "details" }}
@@ -717,66 +718,66 @@ watch(
                                     ></i>
                                 </a>
                             </div>
-                            <span class="d-block text-secondary mt-2">
+                            <span class="block text-secondary mt-2">
                                 {{ "Foods and Beverages" }}
                             </span>
                             <div class="row gx-2">
-                                <div class="col-6 col-lg-4 d-flex mt-2">
+                                <div class="col-6 col-lg-4 flex mt-2">
                                     <i
                                         class="bi bi-wallet2 fs-5 my-auto text-primary"
                                     ></i>
                                     <div class="ms-3">
                                         <span
-                                            class="d-block text-secondary"
+                                            class="block text-secondary"
                                             :style="'font-size:0.8rem;'"
                                             >{{ "Balance" }}</span
                                         >
-                                        <span class="d-block">{{
+                                        <span class="block">{{
                                             formatIDR(foods.balance.balance)
                                         }}</span>
                                     </div>
                                 </div>
-                                <div class="col-6 col-lg-4 d-flex mt-2">
+                                <div class="col-6 col-lg-4 flex mt-2">
                                     <i
                                         class="bi bi-box-arrow-in-down fs-5 my-auto text-primary"
                                     ></i>
                                     <div class="ms-3">
                                         <span
-                                            class="d-block text-secondary"
+                                            class="block text-secondary"
                                             :style="'font-size:0.8rem;'"
                                             >{{ "Cash In" }}</span
                                         >
-                                        <span class="d-block">{{
+                                        <span class="block">{{
                                             formatIDR(foods.balance.income)
                                         }}</span>
                                     </div>
                                 </div>
-                                <div class="col-6 col-lg-4 d-flex mt-2">
+                                <div class="col-6 col-lg-4 flex mt-2">
                                     <i
                                         class="bi bi-box-arrow-up fs-5 my-auto text-primary"
                                     ></i>
                                     <div class="ms-3">
                                         <span
-                                            class="d-block text-secondary"
+                                            class="block text-secondary"
                                             :style="'font-size:0.8rem;'"
                                             >{{ "Cash Out" }}</span
                                         >
-                                        <span class="d-block">{{
+                                        <span class="block">{{
                                             formatIDR(foods.balance.expense)
                                         }}</span>
                                     </div>
                                 </div>
-                                <div class="col-6 col-lg-4 d-flex mt-2">
+                                <div class="col-6 col-lg-4 flex mt-2">
                                     <i
                                         class="bi bi-cash-stack fs-5 my-auto text-primary"
                                     ></i>
                                     <div class="ms-3">
                                         <span
-                                            class="d-block text-secondary"
+                                            class="block text-secondary"
                                             :style="'font-size:0.8rem;'"
                                             >{{ "Profit" }}</span
                                         >
-                                        <span class="d-block">{{
+                                        <span class="block">{{
                                             formatIDR(
                                                 foods.total_income -
                                                     foods.total_expense
@@ -784,32 +785,32 @@ watch(
                                         }}</span>
                                     </div>
                                 </div>
-                                <div class="col-6 col-lg-4 d-flex mt-2">
+                                <div class="col-6 col-lg-4 flex mt-2">
                                     <i
                                         class="bi bi-graph-up fs-5 my-auto text-primary"
                                     ></i>
                                     <div class="ms-3">
                                         <span
-                                            class="d-block text-secondary"
+                                            class="block text-secondary"
                                             :style="'font-size:0.8rem;'"
                                             >{{ "Income" }}</span
                                         >
-                                        <span class="d-block">{{
+                                        <span class="block">{{
                                             formatIDR(foods.total_income)
                                         }}</span>
                                     </div>
                                 </div>
-                                <div class="col-6 col-lg-4 d-flex mt-2">
+                                <div class="col-6 col-lg-4 flex mt-2">
                                     <i
                                         class="bi bi-graph-down fs-5 my-auto text-primary"
                                     ></i>
                                     <div class="ms-3">
                                         <span
-                                            class="d-block text-secondary"
+                                            class="block text-secondary"
                                             :style="'font-size:0.8rem;'"
                                             >{{ "Expense" }}</span
                                         >
-                                        <span class="d-block">{{
+                                        <span class="block">{{
                                             formatIDR(foods.total_expense)
                                         }}</span>
                                     </div>
@@ -817,66 +818,66 @@ watch(
                             </div>
                             <!-- Temporary Hidden -->
                             <!-- Using d-none to hidden -->
-                            <span class="d-block text-secondary mt-2 d-none">
+                            <span class="block text-secondary mt-2 hidden">
                                 {{ "Goods " }}
                             </span>
-                            <div class="row gx-2 d-none">
-                                <div class="col-6 col-lg-4 d-flex mt-2">
+                            <div class="row gx-2 hidden">
+                                <div class="col-6 col-lg-4 flex mt-2">
                                     <i
                                         class="bi bi-wallet2 fs-5 my-auto text-primary"
                                     ></i>
                                     <div class="ms-3">
                                         <span
-                                            class="d-block text-secondary"
+                                            class="block text-secondary"
                                             :style="'font-size:0.8rem;'"
                                             >{{ "Balance" }}</span
                                         >
-                                        <span class="d-block">{{
+                                        <span class="block">{{
                                             formatIDR(goods.balance.balance)
                                         }}</span>
                                     </div>
                                 </div>
-                                <div class="col-6 col-lg-4 d-flex mt-2">
+                                <div class="col-6 col-lg-4 flex mt-2">
                                     <i
                                         class="bi bi-box-arrow-in-down fs-5 my-auto text-primary"
                                     ></i>
                                     <div class="ms-3">
                                         <span
-                                            class="d-block text-secondary"
+                                            class="block text-secondary"
                                             :style="'font-size:0.8rem;'"
                                             >{{ "Cash In" }}</span
                                         >
-                                        <span class="d-block">{{
+                                        <span class="block">{{
                                             formatIDR(goods.balance.income)
                                         }}</span>
                                     </div>
                                 </div>
-                                <div class="col-6 col-lg-4 d-flex mt-2">
+                                <div class="col-6 col-lg-4 flex mt-2">
                                     <i
                                         class="bi bi-box-arrow-up fs-5 my-auto text-primary"
                                     ></i>
                                     <div class="ms-3">
                                         <span
-                                            class="d-block text-secondary"
+                                            class="block text-secondary"
                                             :style="'font-size:0.8rem;'"
                                             >{{ "Cash Out" }}</span
                                         >
-                                        <span class="d-block">{{
+                                        <span class="block">{{
                                             formatIDR(goods.balance.expense)
                                         }}</span>
                                     </div>
                                 </div>
-                                <div class="col-6 col-lg-4 d-flex mt-2">
+                                <div class="col-6 col-lg-4 flex mt-2">
                                     <i
                                         class="bi bi-cash-stack fs-5 my-auto text-primary"
                                     ></i>
                                     <div class="ms-3">
                                         <span
-                                            class="d-block text-secondary"
+                                            class="block text-secondary"
                                             :style="'font-size:0.8rem;'"
                                             >{{ "Profit" }}</span
                                         >
-                                        <span class="d-block">{{
+                                        <span class="block">{{
                                             formatIDR(
                                                 goods.total_income -
                                                     goods.total_expense
@@ -884,32 +885,32 @@ watch(
                                         }}</span>
                                     </div>
                                 </div>
-                                <div class="col-6 col-lg-4 d-flex mt-2">
+                                <div class="col-6 col-lg-4 flex mt-2">
                                     <i
                                         class="bi bi-graph-up fs-5 my-auto text-primary"
                                     ></i>
                                     <div class="ms-3">
                                         <span
-                                            class="d-block text-secondary"
+                                            class="block text-secondary"
                                             :style="'font-size:0.8rem;'"
                                             >{{ "Income" }}</span
                                         >
-                                        <span class="d-block">{{
+                                        <span class="block">{{
                                             formatIDR(goods.total_income)
                                         }}</span>
                                     </div>
                                 </div>
-                                <div class="col-6 col-lg-4 d-flex mt-2">
+                                <div class="col-6 col-lg-4 flex mt-2">
                                     <i
                                         class="bi bi-graph-down fs-5 my-auto text-primary"
                                     ></i>
                                     <div class="ms-3">
                                         <span
-                                            class="d-block text-secondary"
+                                            class="block text-secondary"
                                             :style="'font-size:0.8rem;'"
                                             >{{ "Expense" }}</span
                                         >
-                                        <span class="d-block">{{
+                                        <span class="block">{{
                                             formatIDR(goods.total_expense)
                                         }}</span>
                                     </div>
@@ -947,7 +948,7 @@ watch(
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="d-flex border-bottom border-2 pb-1">
+                    <div class="flex border-b border-2 pb-1">
                         <span class="text-dark">{{ "Tag List" }}</span>
                         <button
                             @click="newTag"
@@ -960,8 +961,8 @@ watch(
                         class=""
                         v-for="(item, index) in form_taste_tag.food_tag"
                     >
-                        <div class="d-flex" v-if="item.deleted_at == null">
-                            <div class="w-50">
+                        <div class="flex" v-if="item.deleted_at == null">
+                            <div class="w-1/2">
                                 <label
                                     style="font-size: 0.8rem"
                                     :for="'form_food_tag_' + index"
@@ -976,7 +977,7 @@ watch(
                                     "
                                 />
                             </div>
-                            <div class="w-50 ms-2">
+                            <div class="w-1/2 ms-2">
                                 <label
                                     style="font-size: 0.8rem"
                                     :for="'form_food_tag_' + index"
@@ -1008,16 +1009,16 @@ watch(
                     <InputError :message="form_taste_tag.errors.food_tag" />
                 </div>
                 <div class="modal-footer p-1">
-                    <div class="d-flex w-100">
+                    <div class="flex w-full">
                         <button
                             @click="form_taste_tag.food_tag = food_tag_list"
-                            class="btn btn-sm btn-outline-primary w-50 rounded-end-0"
+                            class="btn btn-sm btn-outline-primary w-1/2 rounded-end-0"
                         >
                             {{ "Reset" }}
                         </button>
                         <button
                             @click="handleSetTasteTag"
-                            class="btn btn-sm btn-primary w-50 rounded-start-0"
+                            class="btn btn-sm btn-primary w-1/2 rounded-start-0"
                         >
                             {{ "Save" }}
                         </button>

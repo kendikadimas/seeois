@@ -1,4 +1,5 @@
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from "@/Layouts/StaffLayout.vue";
 import InputError from "@/Components/InputError.vue";
 import Notif from "@/Components/Notif.vue";
@@ -9,7 +10,6 @@ import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import html2canvas from "html2canvas";
 import IncomeReceiptTemplate from "@/Components/IncomeReceiptTemplate.vue";
-import ToastNotification from "@/Components/ToastNotification.vue";
 import {
     ref,
     computed,
@@ -305,7 +305,7 @@ const modalWorkflowGuide = ref(null);
 function showWorkflowGuideModal(is_show) {
     if (modalWorkflowGuide.value == null) {
         const modal = document.getElementById("workflowGuideModal");
-        modalWorkflowGuide.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalWorkflowGuide.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalWorkflowGuide.value.show();
@@ -318,7 +318,7 @@ function showAttachRecipeModal(is_show, item = null) {
     if (modalAttachRecipe.value == null) {
         const modal = document.getElementById('attachRecipeModal');
         if (modal) {
-            modalAttachRecipe.value = bootstrap.Modal.getOrCreateInstance(modal);
+            modalAttachRecipe.value = Modal.getOrCreateInstance(modal);
         }
     }
     
@@ -440,12 +440,10 @@ function prefetchExpenseReceipts(limit = MAX_PREFETCH) {
         if (receiptBlobCache.has(fname)) continue; // already cached
         const url = buildReceiptUrlForFile(fname);
         if (!url) continue;
-        fetch(url)
-            .then(r => (r.ok ? r.blob() : Promise.reject(r.status)))
-            .then(blob => {
-                const objUrl = URL.createObjectURL(blob);
+        window.axios.get(url, { responseType: 'blob' })
+            .then(r => {
+                const objUrl = URL.createObjectURL(r.data);
                 receiptBlobCache.set(fname, objUrl);
-                console.debug('[StandDetail] Prefetched receipt', fname);
             })
             .catch(err => console.debug('[StandDetail] Prefetch failed', fname, err));
         count++;
@@ -500,11 +498,10 @@ function onExpenseReceiptError(e) {
 function downloadExpenseReceipt() {
     if (!expenseReceiptUrl.value || !expenseReceiptFile.value) return;
     // Force fetch to blob then download for reliability (auth protected route)
-    fetch(expenseReceiptUrl.value)
-        .then(r => r.ok ? r.blob() : Promise.reject('HTTP ' + r.status))
-        .then(blob => {
+    window.axios.get(expenseReceiptUrl.value, { responseType: 'blob' })
+        .then(r => {
             const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
+            link.href = URL.createObjectURL(r.data);
             link.download = expenseReceiptFile.value;
             document.body.appendChild(link);
             link.click();
@@ -539,7 +536,7 @@ function shareExpenseReceiptWhatsApp() {
 function showEditStandModal(is_show) {
     if (modalEditStand.value == null) {
         const modal = document.getElementById("editStandModal");
-        modalEditStand.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalEditStand.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalEditStand.value.show();
@@ -551,7 +548,7 @@ function showEditStandModal(is_show) {
 function showDeleteStandModal(is_show) {
     if (modalDeleteStand.value == null) {
         const modal = document.getElementById("deleteStandModal");
-        modalDeleteStand.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalDeleteStand.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalDeleteStand.value.show();
@@ -563,7 +560,7 @@ function showDeleteStandModal(is_show) {
 function showAddMenuModal(is_show) {
     if (modalAddMenu.value == null) {
         const modal = document.getElementById("addMenuModal");
-        modalAddMenu.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalAddMenu.value = Modal.getOrCreateInstance(modal);
     }
     is_show ? modalAddMenu.value.show() : modalAddMenu.value.hide();
 }
@@ -572,7 +569,7 @@ const modalEditMenu = ref(null);
 function showEditMenuModal(is_show, item = null) {
     if (modalEditMenu.value == null) {
         const modal = document.getElementById("editMenuModal");
-        modalEditMenu.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalEditMenu.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         if (item) {
@@ -592,7 +589,7 @@ function showEditMenuModal(is_show, item = null) {
 function showAddStockModal(is_show, item = null) {
     if (modalAddStock.value == null) {
         const modal = document.getElementById("addStockModal");
-        modalAddStock.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalAddStock.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         if (item) selected_stock.value = item;
@@ -605,7 +602,7 @@ function showAddStockModal(is_show, item = null) {
 function showAddExpenseModal(is_show) {
     if (modalAddExpense.value == null) {
         const modal = document.getElementById("addExpenseModal");
-        modalAddExpense.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalAddExpense.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalAddExpense.value.show();
@@ -637,7 +634,7 @@ function handleReuseReceiptToggle() {
 function showIncomeDetailModal(is_show) {
     if (modalIncomeDetail.value == null) {
         const modal = document.getElementById("incomeDetailModal");
-        modalIncomeDetail.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalIncomeDetail.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalIncomeDetail.value.show();
@@ -649,7 +646,7 @@ function showIncomeDetailModal(is_show) {
 function showExpenseReceiptModal(is_show) {
     if (modalExpenseReceipt.value == null) {
         const modal = document.getElementById("receiptModal");
-        modalExpenseReceipt.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalExpenseReceipt.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalExpenseReceipt.value.show();
@@ -661,7 +658,7 @@ function showExpenseReceiptModal(is_show) {
 function showProductionStaffModal(is_show) {
     if (modalProductionStaff.value == null) {
         const modal = document.getElementById("prouctionStaffModal");
-        modalProductionStaff.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalProductionStaff.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalProductionStaff.value.show();
@@ -673,7 +670,7 @@ function showProductionStaffModal(is_show) {
 function showCashierStaffModal(is_show) {
     if (modalCashierStaff.value == null) {
         const modal = document.getElementById("cashierStaffModal");
-        modalCashierStaff.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalCashierStaff.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalCashierStaff.value.show();
@@ -685,7 +682,7 @@ function showCashierStaffModal(is_show) {
 function showDanaContactModal(is_show) {
     if (modalDanaContact.value == null) {
         const modal = document.getElementById("danaContactModal");
-        modalDanaContact.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalDanaContact.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalDanaContact.value.show();
@@ -697,7 +694,7 @@ function showDanaContactModal(is_show) {
 function showEditMenuImageModal(is_show, item = null) {
     if (modalEditMenuImage.value == null) {
         const modal = document.getElementById("editMenuImageModal");
-        modalEditMenuImage.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalEditMenuImage.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         if (item) selected_menu.value = item;
@@ -841,13 +838,10 @@ function selectExpense(item) {
         if (file && !receiptBlobCache.has(file)) {
             const url = buildReceiptUrlForFile(file);
             if (url) {
-                fetch(url)
-                    .then(r => (r.ok ? r.blob() : Promise.reject(r.status)))
-                    .then(blob => {
-                        const objUrl = URL.createObjectURL(blob);
+                window.axios.get(url, { responseType: 'blob' })
+                    .then(r => {
+                        const objUrl = URL.createObjectURL(r.data);
                         receiptBlobCache.set(file, objUrl);
-                        console.debug('[StandDetail] On-demand prefetched receipt', file);
-                        // Trigger reactivity manually by toggling loading if still open
                         expenseReceiptLoading.value = false;
                     })
                     .catch(err => console.debug('[StandDetail] On-demand prefetch failed', file, err));
@@ -1098,9 +1092,9 @@ watch(
         <template #header>
             <a
                 :href="route('food.stand')"
-                class="bg-opacity-0 text-decoration-none text-primary-emphasis"
+                class="bg-opacity-0 no-underline text-primary-emphasis"
             >
-                <span class="fw-light">Manajemen Stand</span>
+                <span class="font-light">Manajemen Stand</span>
             </a>
             <span class="ms-2">{{ "/" }}</span>
             {{ title }}
@@ -1111,37 +1105,37 @@ watch(
             <div class="row gx-4 mt-4 mb-5">
                 <div class="col-12">
                     <div class="card bg-white p-3">
-                        <div class="d-flex ">
+                        <div class="flex">
                             <span class="h5 text-primary-emphasis me-auto">
                                 <i class="bi bi-shop me-2"></i>{{ stand?.name || 'Stand tanpa nama' }}
                             </span>
-                            <div class="ms-auto d-flex gap-2">
+                            <div class="ms-auto flex gap-2">
                                 <button
                                     @click="showWorkflowGuideModal(true)"
-                                    class="btn btn-sm btn-outline-info rounded-pill px-3 mb-auto"
+                                    class="btn btn-sm btn-outline-info rounded-full px-3 mb-auto"
                                     title="Buka panduan pengelolaan stand"
                                 >
-                                    <i class="bi bi-lightbulb-fill me-1"></i><span class="d-none d-md-inline">Panduan</span>
+                                    <i class="bi bi-lightbulb-fill me-1"></i><span class="hidden d-md-inline">Panduan</span>
                                 </button>
                                 <a
                                     v-if="can_open_operating_panel"
                                     :href="route('operating.panel')"
-                                    class="btn btn-sm btn-outline-primary rounded-pill px-3 mb-auto"
+                                    class="btn btn-sm btn-outline-primary rounded-full px-3 mb-auto"
                                     title="Buka panel operasional"
                                 >
-                                    <i class="bi bi-box-arrow-up-right me-1"></i><span class="d-none d-xl-inline">Panel Operasional</span>
+                                    <i class="bi bi-box-arrow-up-right me-1"></i><span class="hidden d-xl-inline">Panel Operasional</span>
                                 </a>
                                 <button
                                     v-if="can_manage_stand"
                                     @click="() => { showEditStandModal(true); form_edit_stand.name = stand?.name || null; form_edit_stand.pic_id = stand?.pic_id || null; form_edit_stand.place = stand?.place || null; form_edit_stand.date = stand?.date || null; form_edit_stand.type = stand?.type || null; }"
-                                    class="btn btn-sm btn-outline-secondary rounded-pill px-3 mb-auto"
+                                    class="btn btn-sm btn-outline-secondary rounded-full px-3 mb-auto"
                                 >
                                     <i class="bi bi-pencil me-1"></i><span>Edit</span>
                                 </button>
                                 <button
                                     v-if="can_manage_stand"
                                     @click="showDeleteStandModal(true)"
-                                    class="btn btn-sm btn-outline-danger rounded-pill px-3 mb-auto"
+                                    class="btn btn-sm btn-outline-danger rounded-full px-3 mb-auto"
                                 >
                                     <i class="bi bi-trash3 me-1"></i><span>Hapus</span>
                                 </button>
@@ -1150,24 +1144,24 @@ watch(
                         <div class="row g-2 mt-1">
                             <div class="col-6 col-lg-3">
                                 <span
-                                    class="d-block text-secondary"
+                                    class="block text-secondary"
                                     style="font-size: 0.8rem"
                                     >Penanggung jawab</span
                                 >
                                 <div class="scroll-x-hidden">
                                     <span
-                                        class="d-block text-primary-emphasis text-nowrap"
+                                        class="block text-primary-emphasis whitespace-nowrap"
                                         >{{ stand.pic?.name || 'Belum ditentukan' }}</span
                                     >
                                 </div>
                             </div>
                             <div class="col-6 col-lg-3">
                                 <span
-                                    class="d-block text-secondary"
+                                    class="block text-secondary"
                                     style="font-size: 0.8rem"
                                     >{{ "Status" }}</span
                                 >
-                                <div class="d-flex">
+                                <div class="flex">
                                     <div class="scroll-x-hidden">
                                         <span
                                             :class="
@@ -1192,39 +1186,39 @@ watch(
                             </div>
                             <div class="col-6 col-lg-3">
                                 <span
-                                    class="d-block text-secondary"
+                                    class="block text-secondary"
                                     style="font-size: 0.8rem"
                                     >Lokasi</span
                                 >
                                 <div class="scroll-x-hidden">
                                     <span
-                                        class="d-block text-primary-emphasis text-nowrap"
+                                        class="block text-primary-emphasis whitespace-nowrap"
                                         >{{ stand?.place || '-' }}</span
                                     >
                                 </div>
                             </div>
                             <div class="col-6 col-lg-3">
                                 <span
-                                    class="d-block text-secondary"
+                                    class="block text-secondary"
                                     style="font-size: 0.8rem"
                                     >Tanggal</span
                                 >
                                 <div class="scroll-x-hidden">
                                     <span
-                                        class="d-block text-primary-emphasis text-nowrap"
+                                        class="block text-primary-emphasis whitespace-nowrap"
                                         >{{ stand?.date ? formatDateOnly(stand.date) : '-' }}</span
                                     >
                                 </div>
                             </div>
                             <div class="col-6 col-lg-3">
                                 <span
-                                    class="d-block text-secondary"
+                                    class="block text-secondary"
                                     style="font-size: 0.8rem"
                                     >Tipe penjualan</span
                                 >
                                 <div class="scroll-x-hidden">
                                     <span
-                                        class="d-block text-primary-emphasis text-nowrap"
+                                        class="block text-primary-emphasis whitespace-nowrap"
                                         >{{
                                             stand_type.find(
                                                 (item) =>
@@ -1236,39 +1230,39 @@ watch(
                             </div>
                             <div class="col-6 col-lg-3">
                                 <span
-                                    class="d-block text-secondary"
+                                    class="block text-secondary"
                                     style="font-size: 0.8rem"
                                     >Keuntungan</span
                                 >
                                 <div class="scroll-x-hidden">
                                     <span
-                                        class="d-block text-primary-emphasis text-nowrap"
+                                        class="block text-primary-emphasis whitespace-nowrap"
                                         >{{ formatIDR(stand?.profit || 0) }}</span
                                     >
                                 </div>
                             </div>
                             <div class="col-6 col-lg-3">
                                 <span
-                                    class="d-block text-secondary"
+                                    class="block text-secondary"
                                     style="font-size: 0.8rem"
                                     >Pemasukan</span
                                 >
                                 <div class="scroll-x-hidden">
                                     <span
-                                        class="d-block text-primary-emphasis text-nowrap"
+                                        class="block text-primary-emphasis whitespace-nowrap"
                                         >{{ formatIDR(stand?.income || 0) }}</span
                                     >
                                 </div>
                             </div>
                             <div class="col-6 col-lg-3">
                                 <span
-                                    class="d-block text-secondary"
+                                    class="block text-secondary"
                                     style="font-size: 0.8rem"
                                     >Pengeluaran</span
                                 >
                                 <div class="scroll-x-hidden">
                                     <span
-                                        class="d-block text-primary-emphasis text-nowrap"
+                                        class="block text-primary-emphasis whitespace-nowrap"
                                         >{{ formatIDR(stand?.expense || 0) }}</span
                                     >
                                 </div>
@@ -1281,24 +1275,24 @@ watch(
             <!-- Header -->
             <div class="row gx-4 mt-4">
                 <div class="col-12">
-                    <div class="card bg-white p-1 d-lg-none">
-                        <div class="d-flex">
+                    <div class="card bg-white p-1 lg:hidden">
+                        <div class="flex">
                             <button
                                 @click="showTab(1)"
-                                class="btn btn-sm btn-outline-primary border-0 w-100 me-2"
+                                class="btn btn-sm btn-outline-primary border-0 w-full me-2"
                             >
                                 <i class="bi bi-list-ul me-1"></i>Menu
                             </button>
                             <button
                                 @click="showTab(2)"
-                                class="btn btn-sm btn-outline-primary border-0 w-100 me-2"
+                                class="btn btn-sm btn-outline-primary border-0 w-full me-2"
                             >
                                 <i class="bi bi-cart4 me-1"></i>Pengeluaran
                             </button>
 
                             <button
                                 @click="showTab(3)"
-                                class="btn btn-sm btn-outline-primary border-0 w-100 me-2"
+                                class="btn btn-sm btn-outline-primary border-0 w-full me-2"
                             >
                                 <i class="bi bi-graph-up me-1"></i>Pemasukan
                             </button>
@@ -1319,14 +1313,14 @@ watch(
                         v-if="active_tab == 1 || isLargeScreen"
                     >
                         <div class="card bg-white p-2">
-                            <div class="d-flex pb-2">
+                            <div class="flex pb-2">
                                 <span class="text-primary ms-2">
                                     <i
-                                        class="bi bi-list-ul me-2 d-none d-lg-inline"
+                                        class="bi bi-list-ul me-2 hidden d-lg-inline"
                                     ></i
                                     >{{ "Menu" }}</span
                                 >
-                                <div class="ms-auto me-2 d-flex gap-1">
+                                <div class="ms-auto me-2 flex gap-1">
                                     <div
                                         @click="
                                             (stand_status !== 'Waiting for menu lock' && auth_user.roles_id != 99)
@@ -1367,7 +1361,7 @@ watch(
                                         </a>
                                     </div>
                                     <div
-                                        class="border-start border-2 mt-1 mx-1"
+                                        class="border-l border-2 mt-1 mx-1"
                                         v-if="
                                             (auth_user.roles_id == 99 || auth_user.id == stand?.pic_id) &&
                                             (auth_user.roles_id == 3 || auth_user.roles_id == 99)
@@ -1438,8 +1432,8 @@ watch(
                                         v-for="item in menu_list"
                                     >
                                         <div class="p-1">
-                                            <div class="d-flex">
-                                                <div class="border-2 border-primary-subtle rounded-3 overflow-hidden d-flex align-items-center justify-content-center bg-light" style="width: 85px; height: 85px; flex-shrink: 0;">
+                                            <div class="flex">
+                                                <div class="border-2 border-primary-subtle rounded-lg overflow-hidden flex items-center justify-center bg-light" style="width: 85px; height: 85px; flex-shrink: 0;">
                                                     <img
                                                         :src="item.image ? '/storage/images/shop/foods/menu/' + item.image : '/storage/images/shop/foods/menu/default.png'"
                                                         alt="image"
@@ -1451,13 +1445,13 @@ watch(
                                                 <div class="ps-2" style="width: 80%">
                                                     <div class="scroll-x-hidden mb-1">
                                                         <span
-                                                            class="text-primary-emphasis d-block"
+                                                            class="text-primary-emphasis block"
                                                             :title="item?.name || ''"
                                                             >{{ item?.name || '' }}</span
                                                         >
                                                     </div>
                                                     <div class="mb-1">
-                                                        <span class="text-secondary d-block"
+                                                        <span class="text-secondary block"
                                                             >{{
                                                                 (item.volume > 0
                                                                     ? item.volume + item.volume_unit + ' '
@@ -1468,9 +1462,9 @@ watch(
                                                                     : '')
                                                             }}</span
                                                         >
-                                                        <span class="text-primary d-block">{{ formatIDR(item.price) }}</span>
+                                                        <span class="text-primary block">{{ formatIDR(item.price) }}</span>
                                                     </div>
-                                                    <span class="rounded-3 text-dark px-1 text-nowrap d-block mb-2">
+                                                    <span class="rounded-lg text-dark px-1 whitespace-nowrap block mb-2">
                                                         {{ '( ' }}
                                                         <span class="text-secondary" style="font-size: 0.8rem">{{ 'sold:' }}</span>
                                                         {{ item.sale + ' / ' }}
@@ -1479,13 +1473,13 @@ watch(
                                                     </span>
                                                     <div class="mb-2">
                                                         <template v-if="Array.isArray(item.recipe_components) && item.recipe_components.length > 0">
-                                                            <span class="badge bg-success-subtle text-success border border-success border-opacity-25 d-inline-flex align-items-center" style="font-size:0.65rem">
+                                                            <span class="badge bg-success-subtle text-success border border-success border-opacity-25 inline-flex items-center" style="font-size:0.65rem">
                                                                 <i class="bi bi-check-all me-1"></i>{{ (item.recipe_components || []).length }} Ingredients
-                                                                <span class="ms-1 border-start ps-1 border-success border-opacity-25">Modal: {{ formatIDR((item.recipe_components || []).reduce((acc, curr) => {
+                                                                <span class="ms-1 border-l ps-1 border-success border-opacity-25">Modal: {{ formatIDR((item.recipe_components || []).reduce((acc, curr) => {
                                                                     const cost = parseFloat(curr.price > 0 ? curr.price : (curr.expense?.price ?? 0));
                                                                     return acc + (parseFloat(curr.quantity_used || 0) * cost);
                                                                 }, 0)) }}</span>
-                                                                <span class="ms-1 border-start ps-1 border-success border-opacity-25 text-primary">Untung: {{ formatIDR(parseFloat(item.price || 0) - (item.recipe_components || []).reduce((acc, curr) => {
+                                                                <span class="ms-1 border-l ps-1 border-success border-opacity-25 text-primary">Untung: {{ formatIDR(parseFloat(item.price || 0) - (item.recipe_components || []).reduce((acc, curr) => {
                                                                     const cost = parseFloat(curr.price > 0 ? curr.price : (curr.expense?.price ?? 0));
                                                                     return acc + (parseFloat(curr.quantity_used || 0) * cost);
                                                                 }, 0)) }}</span>
@@ -1497,7 +1491,7 @@ watch(
                                                             </span>
                                                         </template>
                                                     </div>
-                                                    <div class="d-flex mt-auto flex-wrap gap-1">
+                                                    <div class="flex mt-auto flex-wrap gap-1">
                                                         <div v-if="auth_user.roles_id == 99 || auth_user.roles_id == 10 || auth_user.roles_id == 3">
                                                             <button
                                                                 @click="showEditMenuModal(true, item)"
@@ -1529,7 +1523,7 @@ watch(
                                                         </div>
                                                         <div v-if="auth_user.roles_id == 99 || auth_user.roles_id == 10 || is_production">
                                                             <button
-                                                                class="btn btn-sm btn-success px-2 py-1 d-inline-flex align-items-center gap-1"
+                                                                class="btn btn-sm btn-success px-2 py-1 inline-flex items-center gap-1"
                                                                 @click="showAttachRecipeModal(true, item)"
                                                                 :disabled="stand.sale_validation > 0 && auth_user.roles_id != 99"
                                                                 title="Atur bahan, takaran, dan HPP menu"
@@ -1572,15 +1566,15 @@ watch(
                         v-if="active_tab == 2 || isLargeScreen"
                     >
                         <div class="card bg-white p-2">
-                            <div class="d-flex mb-2">
+                            <div class="flex mb-2">
                                 <span class="text-primary ms-2">
                                     <i
-                                        class="bi bi-cart4 me-2 d-none d-lg-inline"
+                                        class="bi bi-cart4 me-2 hidden d-lg-inline"
                                     ></i
                                     >Pengeluaran</span
                                 >
                                 <div
-                                    class="ms-auto me-2 d-flex gap-1"
+                                    class="ms-auto me-2 flex gap-1"
                                     @click="
                                         stand_status == 'Inactive'
                                             ? alertNotification(
@@ -1633,7 +1627,7 @@ watch(
                                     </a>
                                 </div>
                             </div>
-                            <div class="d-flex">
+                            <div class="flex">
                                 <div class="input-group">
                                     <input
                                         type="text"
@@ -1654,9 +1648,9 @@ watch(
                                     ></span>
                                 </div>
                             </div>
-                            <div class="d-flex mb-1">
+                            <div class="flex mb-1">
                                 <span
-                                    class="text-secondary fst-italic mx-auto"
+                                    class="text-secondary italic mx-auto"
                                     style="font-size: 0.8rem"
                                 >
                                     <i class="bi bi-exclamation-triangle"></i>
@@ -1673,8 +1667,8 @@ watch(
                                         v-if="expense_list.length === 0"
                                         class="list-group-item text-center py-4 text-secondary"
                                     >
-                                        <i class="bi bi-receipt d-block fs-3 mb-2"></i>
-                                        <span class="d-block">Belum ada pengeluaran.</span>
+                                        <i class="bi bi-receipt block fs-3 mb-2"></i>
+                                        <span class="block">Belum ada pengeluaran.</span>
                                         <button
                                             v-if="can_add_expense && stand_status != 'Inactive'"
                                             type="button"
@@ -1689,16 +1683,16 @@ watch(
                                         v-for="item in expense_list"
                                         :key="item.id"
                                     >
-                                        <div class="d-block">
+                                        <div class="block">
                                             <div class="scroll-x-hidden mb-1">
-                                                <span class="text-dark d-block" :title="item?.name || ''">{{ item?.name || '' }}</span>
-                                                <span class="rounded-3 text-primary-emphasis px-1" style="font-size:0.75rem">{{ '( ' + item.qty + ' )' }}</span>
+                                                <span class="text-dark block" :title="item?.name || ''">{{ item?.name || '' }}</span>
+                                                <span class="rounded-lg text-primary-emphasis px-1" style="font-size:0.75rem">{{ '( ' + item.qty + ' )' }}</span>
                                             </div>
                                             <div class="mb-1">
-                                                <span class="text-secondary d-block">{{ '- ' + formatIDR(item.price) + '/' + item.unit }}</span>
-                                                <span class="text-primary d-block">{{ formatIDR(item.total_price) }}</span>
+                                                <span class="text-secondary block">{{ '- ' + formatIDR(item.price) + '/' + item.unit }}</span>
+                                                <span class="text-primary block">{{ formatIDR(item.total_price) }}</span>
                                             </div>
-                                            <div class="d-flex gap-2">
+                                            <div class="flex gap-2">
                                                 <button
                                                     data-bs-toggle="modal"
                                                     data-bs-target="#receiptModal"
@@ -1752,11 +1746,11 @@ watch(
                         v-if="active_tab == 3 || isLargeScreen"
                     >
                         <div class="card bg-white p-2">
-                            <div class="d-flex mb-2">
+                            <div class="flex mb-2">
                                 <span class="text-primary ms-2">
-                                    <i class="bi bi-graph-up me-2 d-none d-lg-inline"></i>Pemasukan
+                                    <i class="bi bi-graph-up me-2 hidden d-lg-inline"></i>Pemasukan
                                 </span>
-                                <div class="ms-auto me-2 d-flex gap-1">
+                                <div class="ms-auto me-2 flex gap-1">
                                     <!-- Validate Stand Button for Super Admin & Operating -->
                                     <button
                                         v-if="can_validate_stand && stand.sale_validation == 0"
@@ -1796,7 +1790,7 @@ watch(
                                     </a>
                                 </div>
                             </div>
-                            <div class="d-flex">
+                            <div class="flex">
                                 <div class="input-group">
                                     <input
                                         type="text"
@@ -1825,16 +1819,16 @@ watch(
                                         class="list-group-item list-group-item-action px-2 py-1"
                                         v-for="item in income_list"
                                     >
-                                        <div class="d-block">
+                                        <div class="block">
                                             <div class="scroll-x-hidden mb-1">
                                                 <span
-                                                    class="text-dark d-block"
+                                                    class="text-dark block"
                                                     :title="item.customer?.name"
                                                     >{{ item.customer?.name ?? 'Unregistered' }}</span>
-                                                <span class="text-secondary d-block" style="font-size:0.75rem">{{ formatTime(item.created_at) }}</span>
+                                                <span class="text-secondary block" style="font-size:0.75rem">{{ formatTime(item.created_at) }}</span>
                                             </div>
-                                            <span class="text-primary d-block mb-1">{{ formatIDR(item.transaction) }}</span>
-                                            <div class="d-flex">
+                                            <span class="text-primary block mb-1">{{ formatIDR(item.transaction) }}</span>
+                                            <div class="flex">
                                                 <button
                                                     class="btn btn-sm btn-outline-secondary border-0 ms-auto"
                                                     @click="selectIncome(item)"
@@ -1857,10 +1851,10 @@ watch(
             <div class="row gx-4 mt-4 mb-5">
                 <div class="col-12">
                     <div class="card bg-white p-3">
-                        <div class="d-flex justify-content-center align-items-center" style="height: 200px;">
+                        <div class="flex justify-center items-center" style="height: 200px;">
                             <div class="text-center">
                                 <div class="spinner-border text-primary" role="status">
-                                    <span class="visually-hidden">Loading...</span>
+                                    <span class="sr-only">Loading...</span>
                                 </div>
                                 <p class="mt-2 text-muted">Loading stand data...</p>
                             </div>
@@ -1897,7 +1891,7 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="editStandName"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 {{ "Stand Name" }}
                             </label>
@@ -1917,7 +1911,7 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="editStandPIC"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 {{ "Person In Charge" }}
                             </label>
@@ -1947,7 +1941,7 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="editStandPlace"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 {{ "Place" }}
                             </label>
@@ -1967,7 +1961,7 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="editStandDate"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 {{ "Date" }}
                             </label>
@@ -1987,7 +1981,7 @@ watch(
                         <div class="mb-4">
                             <label
                                 for="editStandType"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 {{ "Type" }}
                             </label>
@@ -2011,7 +2005,7 @@ watch(
                                 class="mt-2"
                             ></InputError>
                         </div>
-                        <div class="d-flex justify-content-end">
+                        <div class="flex justify-end">
                             <button
                                 type="button"
                                 class="btn btn-secondary btn-sm me-2"
@@ -2064,7 +2058,7 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="deleteStandPassword"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 {{ "Confirm with Password" }}
                             </label>
@@ -2080,7 +2074,7 @@ watch(
                                 class="mt-2"
                             ></InputError>
                         </div>
-                        <div class="d-flex justify-content-end">
+                        <div class="flex justify-end">
                             <button
                                 type="button"
                                 class="btn btn-secondary btn-sm me-2"
@@ -2106,22 +2100,22 @@ watch(
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg">
                 <div class="modal-header bg-primary text-white border-0">
-                    <h5 class="modal-title fw-bold">Edit Menu Details</h5>
+                    <h5 class="modal-title font-bold">Edit Menu Details</h5>
                     <button type="button" class="btn-close btn-close-white" @click="showEditMenuModal(false)"></button>
                 </div>
                 <form @submit.prevent="handleEditMenu">
                     <div class="modal-body p-4">
                         <div class="mb-3">
-                            <label class="form-label fw-bold small text-muted">MENU NAME</label>
+                            <label class="form-label font-bold small text-muted">MENU NAME</label>
                             <input type="text" v-model="form_edit_menu.name" class="form-control" placeholder="e.g. Nasi Goreng Special" required />
                         </div>
                         <div class="row g-3 mb-3">
                             <div class="col-6">
-                                <label class="form-label fw-bold small text-muted">PRICE (Rp)</label>
+                                <label class="form-label font-bold small text-muted">PRICE (Rp)</label>
                                 <input type="number" v-model="form_edit_menu.price" class="form-control" placeholder="0" required />
                             </div>
                             <div class="col-6">
-                                <label class="form-label fw-bold small text-muted">CATEGORY</label>
+                                <label class="form-label font-bold small text-muted">CATEGORY</label>
                                 <v-select
                                     v-model="form_edit_menu.category"
                                     :options="category_options"
@@ -2131,7 +2125,7 @@ watch(
                             </div>
                         </div>
                         <div class="mb-0">
-                            <label class="form-label fw-bold small text-muted">FOOD TAGS</label>
+                            <label class="form-label font-bold small text-muted">FOOD TAGS</label>
                             <v-select
                                 v-model="form_edit_menu.food_tag"
                                 :options="food_tags"
@@ -2183,7 +2177,7 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="addMenuName"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 Nama menu <span class="text-danger">*</span>
                             </label>
@@ -2203,7 +2197,7 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="addMenuCategory"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 Kategori <span class="text-danger">*</span>
                             </label>
@@ -2229,9 +2223,9 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="addMenuFoodTag"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
-                                Tag makanan <span class="text-secondary fw-normal">(opsional)</span>
+                                Tag makanan <span class="text-secondary font-normal">(opsional)</span>
                             </label>
                             <v-select
                                 v-model="form_add_menu.food_tag"
@@ -2258,7 +2252,7 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="addMenuPrice"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 Harga jual <span class="text-danger">*</span>
                             </label>
@@ -2280,7 +2274,7 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="addMenuStock"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 Stok awal <span class="text-danger">*</span>
                             </label>
@@ -2302,9 +2296,9 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="addMenuVolume"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
-                                Volume <span class="text-secondary fw-normal">(opsional)</span>
+                                Volume <span class="text-secondary font-normal">(opsional)</span>
                             </label>
                             <div class="input-group">
                                 <input
@@ -2336,9 +2330,9 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="addMenuMass"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
-                                Berat <span class="text-secondary fw-normal">(opsional)</span>
+                                Berat <span class="text-secondary font-normal">(opsional)</span>
                             </label>
                             <div class="input-group">
                                 <input
@@ -2370,9 +2364,9 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="addMenuImage"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
-                                Foto menu <span class="text-secondary fw-normal">(opsional)</span>
+                                Foto menu <span class="text-secondary font-normal">(opsional)</span>
                             </label>
                             <input
                                 ref="fileAddMenuImageRef"
@@ -2388,7 +2382,7 @@ watch(
                                 class="mt-2"
                             ></InputError>
                         </div>
-                        <div class="d-flex justify-content-end">
+                        <div class="flex justify-end">
                             <button
                                 type="button"
                                 class="btn btn-secondary btn-sm me-2"
@@ -2437,7 +2431,7 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="addStockItem"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 {{ "Menu Item" }}
                             </label>
@@ -2453,7 +2447,7 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="addStockAmount"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 {{ "Amount" }}
                             </label>
@@ -2469,7 +2463,7 @@ watch(
                                 class="mt-2"
                             ></InputError>
                         </div>
-                        <div class="d-flex justify-content-end">
+                        <div class="flex justify-end">
                             <button
                                 type="button"
                                 class="btn btn-secondary btn-sm me-2"
@@ -2519,7 +2513,7 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="addExpenseName"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 Nama bahan/kebutuhan <span class="text-danger">*</span>
                             </label>
@@ -2539,7 +2533,7 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="addExpensePrice"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 Harga satuan <span class="text-danger">*</span>
                             </label>
@@ -2561,7 +2555,7 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="addExpenseQty"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 Jumlah <span class="text-danger">*</span>
                             </label>
@@ -2583,7 +2577,7 @@ watch(
                         <div class="mb-3">
                             <label
                                 for="addExpenseUnit"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 Satuan <span class="text-danger">*</span>
                             </label>
@@ -2602,7 +2596,7 @@ watch(
                         </div>
                         <div class="alert alert-light border py-2 mb-3" v-if="add_expense_total > 0">
                             <span class="small text-secondary">Total pengeluaran</span>
-                            <strong class="float-end">{{ formatIDR(add_expense_total) }}</strong>
+                            <strong class="float-right">{{ formatIDR(add_expense_total) }}</strong>
                         </div>
                         <div class="mb-3 form-check" v-if="reusable_receipts.length > 0">
                             <input
@@ -2623,7 +2617,7 @@ watch(
                             </div>
                         </div>
                         <div class="mb-3" v-if="form_add_expense.same_receipt_check">
-                            <label for="addExpenseReceiptSource" class="form-label fw-medium">
+                            <label for="addExpenseReceiptSource" class="form-label font-medium">
                                 Ambil struk dari pengeluaran <span class="text-danger">*</span>
                             </label>
                             <select
@@ -2649,7 +2643,7 @@ watch(
                         <div class="mb-3" v-else>
                             <label
                                 for="addExpenseReceipt"
-                                class="form-label fw-medium"
+                                class="form-label font-medium"
                             >
                                 Foto struk <span class="text-danger">*</span>
                             </label>
@@ -2668,7 +2662,7 @@ watch(
                                 class="mt-2"
                             ></InputError>
                         </div>
-                        <div class="d-flex justify-content-end">
+                        <div class="flex justify-end">
                             <button
                                 type="button"
                                 class="btn btn-secondary btn-sm me-2"
@@ -2752,7 +2746,7 @@ watch(
                 </div>
                 <div class="modal-body">
                     <div v-if="selected_expense">
-                        <p class="mb-1 text-primary-emphasis fw-medium">{{ selected_expense?.name || '' }}</p>
+                        <p class="mb-1 text-primary-emphasis font-medium">{{ selected_expense?.name || '' }}</p>
                         <div class="small mb-2">
                             <div><span class="text-secondary">Qty:</span> {{ selected_expense.qty }}</div>
                             <div><span class="text-secondary">Unit Price:</span> {{ formatIDR(selected_expense.price) }}</div>
@@ -2769,7 +2763,7 @@ watch(
                         <div v-if="expenseReceiptUrl" class="text-center">
                             <div v-if="expenseReceiptLoading" class="py-3">
                                 <div class="spinner-border text-primary spinner-border-sm" role="status">
-                                    <span class="visually-hidden">Loading...</span>
+                                    <span class="sr-only">Loading...</span>
                                 </div>
                                 <div class="small text-muted mt-1">Loading receipt...</div>
                             </div>
@@ -2783,7 +2777,7 @@ watch(
                                 @error="onExpenseReceiptError"
                             />
                             <div v-if="expenseReceiptError" class="small text-danger mt-2">{{ expenseReceiptError }}</div>
-                            <div class="mt-3 d-flex flex-wrap gap-2 justify-content-center">
+                            <div class="mt-3 flex flex-wrap gap-2 justify-center">
                                 <button type="button" class="btn btn-sm btn-outline-primary" @click="downloadExpenseReceipt" :disabled="expenseReceiptLoading || expenseReceiptError">Download</button>
                                 <button type="button" class="btn btn-sm btn-outline-secondary" @click="copyExpenseReceiptLink" :disabled="expenseReceiptLoading || expenseReceiptError">Copy Link</button>
                                 <button type="button" class="btn btn-sm btn-outline-success" @click="shareExpenseReceiptWhatsApp" :disabled="expenseReceiptLoading || expenseReceiptError">Share WA</button>
@@ -2812,7 +2806,7 @@ watch(
         <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
             <div class="modal-content border-0 shadow-lg">
                 <div class="modal-header border-0" style="background-color:#412f55;">
-                    <h5 class="modal-title fw-bold text-white" id="workflowGuideModalLabel">
+                    <h5 class="modal-title font-bold text-white" id="workflowGuideModalLabel">
                         <i class="bi bi-map me-2"></i>Manajemen Stand — Panduan Lengkap
                     </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
@@ -2820,7 +2814,7 @@ watch(
                 <div class="modal-body p-0">
 
                     <!-- Timeline header -->
-                    <div class="px-4 pt-3 pb-2 bg-light border-bottom">
+                    <div class="px-4 pt-3 pb-2 bg-light border-b">
                         <p class="small text-muted mb-0">Ikuti urutan langkah berikut dari awal hingga stand siap berjualan dan ditutup. Setiap langkah memiliki peran yang bertanggung jawab.</p>
                     </div>
 
@@ -2828,14 +2822,14 @@ watch(
                     <div class="px-4 py-3">
 
                         <!-- STEP 1 -->
-                        <div class="d-flex gap-3 mb-4">
-                            <div class="d-flex flex-column align-items-center" style="min-width:36px;">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">1</div>
+                        <div class="flex gap-3 mb-4">
+                            <div class="flex flex-col items-center" style="min-width:36px;">
+                                <div class="rounded-full flex items-center justify-center text-white font-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">1</div>
                                 <div style="width:2px;flex:1;background:#dee2e6;margin-top:4px;"></div>
                             </div>
                             <div class="pb-3" style="flex:1;">
-                                <div class="d-flex align-items-center gap-2 mb-1">
-                                    <h6 class="fw-bold mb-0">Buat Stand</h6>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h6 class="font-bold mb-0">Buat Stand</h6>
                                     <span class="badge bg-primary" style="font-size:0.6rem;">Operating (3)</span>
                                     <span class="badge bg-dark" style="font-size:0.6rem;">Super Admin (99)</span>
                                 </div>
@@ -2848,27 +2842,27 @@ watch(
                         </div>
 
                         <!-- STEP 2 -->
-                        <div class="d-flex gap-3 mb-4">
-                            <div class="d-flex flex-column align-items-center" style="min-width:36px;">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">2</div>
+                        <div class="flex gap-3 mb-4">
+                            <div class="flex flex-col items-center" style="min-width:36px;">
+                                <div class="rounded-full flex items-center justify-center text-white font-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">2</div>
                                 <div style="width:2px;flex:1;background:#dee2e6;margin-top:4px;"></div>
                             </div>
                             <div class="pb-3" style="flex:1;">
-                                <div class="d-flex align-items-center gap-2 mb-1">
-                                    <h6 class="fw-bold mb-0">Daftarkan Production Staff & Cashier</h6>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h6 class="font-bold mb-0">Daftarkan Production Staff & Cashier</h6>
                                     <span class="badge bg-primary" style="font-size:0.6rem;">Operating (3)</span>
                                     <span class="badge" style="font-size:0.6rem;background:#412f55;">PIC Stand</span>
                                 </div>
                                 <p class="small text-muted mb-2">Klik ikon <i class="bi bi-people"></i> (Production Staff) dan <i class="bi bi-person-badge"></i> (Cashier) di tab Expense dan Income untuk mendaftarkan anggota tim.</p>
                                 <div class="row g-2">
                                     <div class="col-6">
-                                        <div class="border rounded p-2 small h-100">
+                                        <div class="border rounded p-2 small h-full">
                                             <i class="bi bi-people text-warning me-1"></i><strong>Production Staff</strong><br>
                                             <span class="text-muted">Bisa input expense & set resep menu.</span>
                                         </div>
                                     </div>
                                     <div class="col-6">
-                                        <div class="border rounded p-2 small h-100">
+                                        <div class="border rounded p-2 small h-full">
                                             <i class="bi bi-person-badge text-info me-1"></i><strong>Cashier Staff</strong><br>
                                             <span class="text-muted">Bisa akses panel kasir & catat transaksi.</span>
                                         </div>
@@ -2878,14 +2872,14 @@ watch(
                         </div>
 
                         <!-- STEP 3 -->
-                        <div class="d-flex gap-3 mb-4">
-                            <div class="d-flex flex-column align-items-center" style="min-width:36px;">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">3</div>
+                        <div class="flex gap-3 mb-4">
+                            <div class="flex flex-col items-center" style="min-width:36px;">
+                                <div class="rounded-full flex items-center justify-center text-white font-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">3</div>
                                 <div style="width:2px;flex:1;background:#dee2e6;margin-top:4px;"></div>
                             </div>
                             <div class="pb-3" style="flex:1;">
-                                <div class="d-flex align-items-center gap-2 mb-1">
-                                    <h6 class="fw-bold mb-0">Input Expense (Belanja Bahan)</h6>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h6 class="font-bold mb-0">Input Expense (Belanja Bahan)</h6>
                                     <span class="badge bg-warning text-dark" style="font-size:0.6rem;">Production Staff</span>
                                 </div>
                                 <p class="small text-muted mb-2">Di tab <strong>Expense</strong>, klik <i class="bi bi-plus-lg"></i> untuk input setiap bahan yang dibeli. Isi nama, harga satuan, jumlah, satuan, dan foto nota.</p>
@@ -2897,14 +2891,14 @@ watch(
                         </div>
 
                         <!-- STEP 4 -->
-                        <div class="d-flex gap-3 mb-4">
-                            <div class="d-flex flex-column align-items-center" style="min-width:36px;">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">4</div>
+                        <div class="flex gap-3 mb-4">
+                            <div class="flex flex-col items-center" style="min-width:36px;">
+                                <div class="rounded-full flex items-center justify-center text-white font-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">4</div>
                                 <div style="width:2px;flex:1;background:#dee2e6;margin-top:4px;"></div>
                             </div>
                             <div class="pb-3" style="flex:1;">
-                                <div class="d-flex align-items-center gap-2 mb-1">
-                                    <h6 class="fw-bold mb-0">Validasi Expense</h6>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h6 class="font-bold mb-0">Validasi Expense</h6>
                                     <span class="badge bg-primary" style="font-size:0.6rem;">Operating (3)</span>
                                     <span class="badge bg-dark" style="font-size:0.6rem;">Super Admin (99)</span>
                                 </div>
@@ -2917,27 +2911,27 @@ watch(
                         </div>
 
                         <!-- STEP 5 -->
-                        <div class="d-flex gap-3 mb-4">
-                            <div class="d-flex flex-column align-items-center" style="min-width:36px;">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">5</div>
+                        <div class="flex gap-3 mb-4">
+                            <div class="flex flex-col items-center" style="min-width:36px;">
+                                <div class="rounded-full flex items-center justify-center text-white font-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">5</div>
                                 <div style="width:2px;flex:1;background:#dee2e6;margin-top:4px;"></div>
                             </div>
                             <div class="pb-3" style="flex:1;">
-                                <div class="d-flex align-items-center gap-2 mb-1">
-                                    <h6 class="fw-bold mb-0">Tambah Menu & Set Resep</h6>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h6 class="font-bold mb-0">Tambah Menu & Set Resep</h6>
                                     <span class="badge bg-info text-dark" style="font-size:0.6rem;">Sales Distribution (10)</span>
                                     <span class="badge bg-warning text-dark" style="font-size:0.6rem;">Production Staff</span>
                                 </div>
                                 <p class="small text-muted mb-2">Di tab <strong>Menu</strong>, klik <i class="bi bi-plus-lg"></i> untuk tambah item menu (nama, kategori, harga, stok, foto). Lalu klik <i class="bi bi-clipboard-plus"></i> untuk set takaran bahan per porsi.</p>
                                 <div class="row g-2">
                                     <div class="col-6">
-                                        <div class="border rounded p-2 small h-100">
+                                        <div class="border rounded p-2 small h-full">
                                             <i class="bi bi-plus-circle text-primary me-1"></i><strong>Tambah Menu</strong><br>
                                             <span class="text-muted">Isi nama, harga, stok awal, foto (rasio 1:1).</span>
                                         </div>
                                     </div>
                                     <div class="col-6">
-                                        <div class="border rounded p-2 small h-100">
+                                        <div class="border rounded p-2 small h-full">
                                             <i class="bi bi-clipboard-plus text-success me-1"></i><strong>Set Resep</strong><br>
                                             <span class="text-muted">Input jumlah bahan per porsi → modal dan untung dihitung otomatis.</span>
                                         </div>
@@ -2947,14 +2941,14 @@ watch(
                         </div>
 
                         <!-- STEP 6 -->
-                        <div class="d-flex gap-3 mb-4">
-                            <div class="d-flex flex-column align-items-center" style="min-width:36px;">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">6</div>
+                        <div class="flex gap-3 mb-4">
+                            <div class="flex flex-col items-center" style="min-width:36px;">
+                                <div class="rounded-full flex items-center justify-center text-white font-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">6</div>
                                 <div style="width:2px;flex:1;background:#dee2e6;margin-top:4px;"></div>
                             </div>
                             <div class="pb-3" style="flex:1;">
-                                <div class="d-flex align-items-center gap-2 mb-1">
-                                    <h6 class="fw-bold mb-0">Kunci Menu — Stand Siap Berjualan</h6>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h6 class="font-bold mb-0">Kunci Menu — Stand Siap Berjualan</h6>
                                     <span class="badge bg-primary" style="font-size:0.6rem;">Operating (3)</span>
                                     <span class="badge bg-dark" style="font-size:0.6rem;">Super Admin (99)</span>
                                 </div>
@@ -2967,14 +2961,14 @@ watch(
                         </div>
 
                         <!-- STEP 7 -->
-                        <div class="d-flex gap-3 mb-4">
-                            <div class="d-flex flex-column align-items-center" style="min-width:36px;">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">7</div>
+                        <div class="flex gap-3 mb-4">
+                            <div class="flex flex-col items-center" style="min-width:36px;">
+                                <div class="rounded-full flex items-center justify-center text-white font-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">7</div>
                                 <div style="width:2px;flex:1;background:#dee2e6;margin-top:4px;"></div>
                             </div>
                             <div class="pb-3" style="flex:1;">
-                                <div class="d-flex align-items-center gap-2 mb-1">
-                                    <h6 class="fw-bold mb-0">Operasional — Catat Transaksi</h6>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h6 class="font-bold mb-0">Operasional — Catat Transaksi</h6>
                                     <span class="badge bg-secondary" style="font-size:0.6rem;">Cashier Staff</span>
                                 </div>
                                 <p class="small text-muted mb-2">Kasir membuka panel kasir melalui tombol <i class="bi bi-cart-plus"></i> di tab Pemasukan. Pilih menu → isi pelanggan → simpan transaksi → cetak atau bagikan struk.</p>
@@ -2986,13 +2980,13 @@ watch(
                         </div>
 
                         <!-- STEP 8 -->
-                        <div class="d-flex gap-3">
-                            <div class="d-flex flex-column align-items-center" style="min-width:36px;">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">8</div>
+                        <div class="flex gap-3">
+                            <div class="flex flex-col items-center" style="min-width:36px;">
+                                <div class="rounded-full flex items-center justify-center text-white font-bold" style="width:36px;height:36px;background:#412f55;flex-shrink:0;">8</div>
                             </div>
                             <div style="flex:1;">
-                                <div class="d-flex align-items-center gap-2 mb-1">
-                                    <h6 class="fw-bold mb-0">Tutup Stand — Validasi Penjualan</h6>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h6 class="font-bold mb-0">Tutup Stand — Validasi Penjualan</h6>
                                     <span class="badge bg-primary" style="font-size:0.6rem;">Operating (3)</span>
                                     <span class="badge bg-dark" style="font-size:0.6rem;">Super Admin (99)</span>
                                 </div>
@@ -3009,7 +3003,7 @@ watch(
                     <!-- Icon legend -->
                     <div class="px-4 pb-3 pt-0">
                         <div class="border rounded p-3 bg-light">
-                            <p class="small fw-bold text-muted mb-2">LEGENDA IKON</p>
+                            <p class="small font-bold text-muted mb-2">LEGENDA IKON</p>
                             <div class="row g-1" style="font-size:0.78rem;">
                                 <div class="col-6"><i class="bi bi-plus-lg text-primary me-1"></i>Tambah item</div>
                                 <div class="col-6"><i class="bi bi-unlock text-success me-1"></i>Lock / Unlock menu</div>
@@ -3037,7 +3031,7 @@ watch(
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg">
                 <div class="modal-header bg-secondary text-white border-0">
-                    <h5 class="modal-title fw-bold">Perbarui Foto Menu</h5>
+                    <h5 class="modal-title font-bold">Perbarui Foto Menu</h5>
                     <button type="button" class="btn-close btn-close-white" @click="showEditMenuImageModal(false)"></button>
                 </div>
                 <form @submit.prevent="handleEditMenuImage">
@@ -3055,7 +3049,7 @@ watch(
                                 accept="image/jpeg,image/png,image/webp"
                                 required
                             />
-                            <InputError :message="form_edit_menu_image.errors.image" class="mt-2 text-start" />
+                            <InputError :message="form_edit_menu_image.errors.image" class="mt-2 text-left" />
                         </div>
                     </div>
                     <div class="modal-footer border-0 p-4 pt-0">
@@ -3075,7 +3069,7 @@ watch(
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content border-0 shadow-lg">
                 <div class="modal-header bg-success text-white border-0">
-                    <h5 class="modal-title fw-bold">Atur Takaran & HPP — {{ selected_menu?.name }}</h5>
+                    <h5 class="modal-title font-bold">Atur Takaran & HPP — {{ selected_menu?.name }}</h5>
                     <button type="button" class="btn-close btn-close-white" @click="showAttachRecipeModal(false)"></button>
                 </div>
                 <form @submit.prevent="handleAttachRecipe">
@@ -3086,15 +3080,15 @@ watch(
                         
                         <div class="scroll-container-3 pe-2">
                             <div v-if="form_attach_recipe.components.length === 0" class="text-center py-5">
-                                <i class="bi bi-inbox fs-1 text-muted d-block mb-2"></i>
+                                <i class="bi bi-inbox fs-1 text-muted block mb-2"></i>
                                 <p class="text-muted mb-0">Belum ada bahan belanja tervalidasi. Tambahkan bahan melalui bagian <strong>Expense</strong>, lalu minta bagian operasional memvalidasi bukti belanjanya.</p>
                             </div>
                             
                             <div v-for="(comp, index) in form_attach_recipe.components" :key="comp.stand_expense_id" class="card border-0 bg-light mb-3">
                                 <div class="card-body p-3">
-                                    <div class="row align-items-center">
+                                    <div class="row items-center">
                                         <div class="col-md-5">
-                                            <div class="fw-bold text-primary">{{ comp.name }}</div>
+                                            <div class="font-bold text-primary">{{ comp.name }}</div>
                                             <div class="small text-muted">Pembelian: {{ comp.qty }} {{ comp.unit }} × {{ formatIDR(comp.price) }}</div>
                                         </div>
                                         <div class="col-md-4">
@@ -3103,9 +3097,9 @@ watch(
                                                 <span class="input-group-text bg-white border-start-0">{{ comp.unit }}</span>
                                             </div>
                                         </div>
-                                        <div class="col-md-3 text-end">
+                                        <div class="col-md-3 text-right">
                                             <div class="small text-muted mb-0">Biaya per porsi:</div>
-                                            <div class="fw-bold">{{ formatIDR(comp.quantity_used * comp.price) }}</div>
+                                            <div class="font-bold">{{ formatIDR(comp.quantity_used * comp.price) }}</div>
                                         </div>
                                     </div>
                                 </div>
@@ -3113,19 +3107,19 @@ watch(
                         </div>
 
                         <!-- Modal Calculation Summary -->
-                        <div class="mt-4 p-3 bg-dark text-white rounded-3">
-                            <div class="row align-items-center">
+                        <div class="mt-4 p-3 bg-dark text-white rounded-lg">
+                            <div class="row items-center">
                                 <div class="col-sm-4">
                                     <div class="small opacity-75">HPP per porsi:</div>
-                                    <div class="fs-5 fw-bold">{{ formatIDR(form_attach_recipe.components.reduce((acc, curr) => acc + (curr.quantity_used * curr.price), 0)) }}</div>
+                                    <div class="fs-5 font-bold">{{ formatIDR(form_attach_recipe.components.reduce((acc, curr) => acc + (curr.quantity_used * curr.price), 0)) }}</div>
                                 </div>
-                                <div class="col-sm-4 border-start border-white border-opacity-25">
+                                <div class="col-sm-4 border-l border-white border-opacity-25">
                                     <div class="small opacity-75">Harga jual:</div>
-                                    <div class="fs-5 fw-bold">{{ formatIDR(selected_menu?.price || 0) }}</div>
+                                    <div class="fs-5 font-bold">{{ formatIDR(selected_menu?.price || 0) }}</div>
                                 </div>
-                                <div class="col-sm-4 border-start border-white border-opacity-25 text-warning">
+                                <div class="col-sm-4 border-l border-white border-opacity-25 text-warning">
                                     <div class="small opacity-75 text-warning">Estimasi keuntungan:</div>
-                                    <div class="fs-5 fw-bold text-warning">{{ formatIDR((selected_menu?.price || 0) - form_attach_recipe.components.reduce((acc, curr) => acc + (curr.quantity_used * curr.price), 0)) }}</div>
+                                    <div class="fs-5 font-bold text-warning">{{ formatIDR((selected_menu?.price || 0) - form_attach_recipe.components.reduce((acc, curr) => acc + (curr.quantity_used * curr.price), 0)) }}</div>
                                 </div>
                             </div>
                         </div>
@@ -3143,7 +3137,7 @@ watch(
     </div>
 
     <!-- Toast Notification -->
-    <ToastNotification ref="toastNotifRef" />
+    <Notif ref="toastNotifRef" />
 
     <!-- Production Staff Modal -->
     <div class="modal fade" id="prouctionStaffModal" tabindex="-1" aria-labelledby="productionStaffModalLabel" aria-hidden="true">
@@ -3160,14 +3154,14 @@ watch(
                         <p class="text-secondary small mb-3">Staff yang terdaftar sebagai Production dapat menambahkan expense dan mengatur resep menu.</p>
                         <!-- Current list -->
                         <div class="mb-3">
-                            <label class="form-label fw-medium small text-muted">CURRENT PRODUCTION STAFF</label>
-                            <div v-if="form_production_staff.staff_list.filter(s => !s.deleted_at).length === 0" class="text-secondary small fst-italic">Belum ada production staff.</div>
+                            <label class="form-label font-medium small text-muted">CURRENT PRODUCTION STAFF</label>
+                            <div v-if="form_production_staff.staff_list.filter(s => !s.deleted_at).length === 0" class="text-secondary small italic">Belum ada production staff.</div>
                             <ul class="list-group list-group-flush">
                                 <li
                                     v-for="(staff, index) in form_production_staff.staff_list"
                                     :key="staff.id"
                                     v-show="!staff.deleted_at"
-                                    class="list-group-item px-0 py-1 d-flex align-items-center"
+                                    class="list-group-item px-0 py-1 flex items-center"
                                 >
                                     <i class="bi bi-person-fill text-primary me-2"></i>
                                     <span class="me-auto">{{ staff.name }}</span>
@@ -3183,7 +3177,7 @@ watch(
                         </div>
                         <!-- Add staff -->
                         <div>
-                            <label class="form-label fw-medium small text-muted">ADD STAFF</label>
+                            <label class="form-label font-medium small text-muted">ADD STAFF</label>
                             <v-select
                                 :options="users.filter(u => !form_production_staff.staff_list.some(s => s.id === u.id && !s.deleted_at))"
                                 label="name"
@@ -3219,14 +3213,14 @@ watch(
                         <p class="text-secondary small mb-3">Staff yang terdaftar sebagai Cashier dapat mengakses panel kasir dan mencatat transaksi.</p>
                         <!-- Current list -->
                         <div class="mb-3">
-                            <label class="form-label fw-medium small text-muted">CURRENT CASHIER STAFF</label>
-                            <div v-if="form_cashier_staff.staff_list.filter(s => !s.deleted_at).length === 0" class="text-secondary small fst-italic">Belum ada cashier staff.</div>
+                            <label class="form-label font-medium small text-muted">CURRENT CASHIER STAFF</label>
+                            <div v-if="form_cashier_staff.staff_list.filter(s => !s.deleted_at).length === 0" class="text-secondary small italic">Belum ada cashier staff.</div>
                             <ul class="list-group list-group-flush">
                                 <li
                                     v-for="(staff, index) in form_cashier_staff.staff_list"
                                     :key="staff.id"
                                     v-show="!staff.deleted_at"
-                                    class="list-group-item px-0 py-1 d-flex align-items-center"
+                                    class="list-group-item px-0 py-1 flex items-center"
                                 >
                                     <i class="bi bi-person-badge text-primary me-2"></i>
                                     <span class="me-auto">{{ staff.name }}</span>
@@ -3242,7 +3236,7 @@ watch(
                         </div>
                         <!-- Add staff -->
                         <div>
-                            <label class="form-label fw-medium small text-muted">ADD STAFF</label>
+                            <label class="form-label font-medium small text-muted">ADD STAFF</label>
                             <v-select
                                 :options="users.filter(u => !form_cashier_staff.staff_list.some(s => s.id === u.id && !s.deleted_at))"
                                 label="name"

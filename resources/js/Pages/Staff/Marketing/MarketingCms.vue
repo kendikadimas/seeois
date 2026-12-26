@@ -7,14 +7,14 @@
             <Notif ref="notifRef" />
 
             <!-- Navigation Tabs -->
-            <ul class="nav nav-pills mb-4 bg-white p-2 rounded shadow-sm d-inline-flex border" id="pills-tab" role="tablist">
+            <ul class="nav nav-pills mb-4 bg-white p-2 rounded shadow-sm inline-flex border" id="pills-tab" role="tablist">
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link active fw-medium px-4" id="pills-articles-tab" data-bs-toggle="pill" data-bs-target="#pills-articles" type="button" role="tab">
+                    <button class="nav-link active font-medium px-4" id="pills-articles-tab" data-bs-toggle="pill" data-bs-target="#pills-articles" type="button" role="tab">
                         <i class="bi bi-newspaper me-2"></i>Berita & Kegiatan
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link fw-medium px-4" id="pills-members-tab" data-bs-toggle="pill" data-bs-target="#pills-members" type="button" role="tab">
+                    <button class="nav-link font-medium px-4" id="pills-members-tab" data-bs-toggle="pill" data-bs-target="#pills-members" type="button" role="tab">
                         <i class="bi bi-people me-2"></i>Struktur Organisasi
                     </button>
                 </li>
@@ -24,8 +24,8 @@
                 <!-- ARTICLES SECTION -->
                 <div class="tab-pane fade show active" id="pills-articles" role="tabpanel">
                     <div class="card shadow-sm border-0">
-                        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                            <h5 class="mb-0 fw-bold">Berita & Kegiatan Terbaru</h5>
+                        <div class="card-header bg-white py-3 flex justify-between items-center">
+                            <h5 class="mb-0 font-bold">Berita & Kegiatan Terbaru</h5>
                             <button type="button" class="btn btn-primary btn-sm px-3" @click="openModal('article')">
                                 <i class="bi bi-plus-lg me-1"></i> Tambah Berita
                             </button>
@@ -45,10 +45,10 @@
                                     <tr v-for="article in articles" :key="article.id">
                                         <td style="width: 80px;">
                                             <img v-if="article.image_url" :src="article.image_url" class="rounded shadow-sm" style="width: 60px; height: 40px; object-fit: cover;">
-                                            <div v-else class="rounded bg-light d-flex align-items-center justify-content-center text-muted" style="width: 60px; height: 40px;"><i class="bi bi-image"></i></div>
+                                            <div v-else class="rounded bg-light flex items-center justify-center text-muted" style="width: 60px; height: 40px;"><i class="bi bi-image"></i></div>
                                         </td>
                                         <td>
-                                            <div class="fw-bold">{{ article.title }}</div>
+                                            <div class="font-bold">{{ article.title }}</div>
                                             <div class="small text-muted">{{ article.slug }}</div>
                                         </td>
                                         <td><span class="badge bg-secondary-subtle text-secondary px-2 border">{{ article.category || 'Umum' }}</span></td>
@@ -75,8 +75,8 @@
                 <!-- MEMBERS SECTION -->
                 <div class="tab-pane fade" id="pills-members" role="tabpanel">
                     <div class="card shadow-sm border-0">
-                        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                            <h5 class="mb-0 fw-bold">Anggota Struktur Organisasi</h5>
+                        <div class="card-header bg-white py-3 flex justify-between items-center">
+                            <h5 class="mb-0 font-bold">Anggota Struktur Organisasi</h5>
                             <button type="button" class="btn btn-primary btn-sm px-3" @click="openModal('member')">
                                 <i class="bi bi-person-plus me-1"></i> Tambah Anggota
                             </button>
@@ -95,11 +95,11 @@
                                 <tbody>
                                     <tr v-for="member in members" :key="member.id">
                                         <td style="width: 80px;">
-                                            <img v-if="member.image_url" :src="member.image_url" class="rounded-circle shadow-sm" style="width: 45px; height: 45px; object-fit: cover;">
-                                            <div v-else class="rounded-circle bg-light d-flex align-items-center justify-content-center text-muted" style="width: 45px; height: 45px;"><i class="bi bi-person"></i></div>
+                                            <img v-if="member.image_url" :src="member.image_url" class="rounded-full shadow-sm" style="width: 45px; height: 45px; object-fit: cover;">
+                                            <div v-else class="rounded-full bg-light flex items-center justify-center text-muted" style="width: 45px; height: 45px;"><i class="bi bi-person"></i></div>
                                         </td>
                                         <td>
-                                            <div class="fw-bold">{{ member.name }}</div>
+                                            <div class="font-bold">{{ member.name }}</div>
                                             <div class="small text-muted">{{ member.role_title }}</div>
                                         </td>
                                         <td>{{ member.department_name }}</td>
@@ -127,7 +127,7 @@
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content border-0">
                     <div class="modal-header bg-primary text-white">
-                        <h5 class="modal-title fw-bold">
+                        <h5 class="modal-title font-bold">
                             <i :class="getModalIcon()" class="me-2"></i>
                             {{ isEdit ? 'Edit' : 'Tambah' }} {{ activeTabLabel }}
                         </h5>
@@ -138,48 +138,48 @@
                             <!-- ARTICLE FORM -->
                             <template v-if="activeType === 'article'">
                                 <div class="mb-3">
-                                    <label class="form-label fw-semibold small">Judul <span class="text-danger">*</span></label>
-                                    <input type="text" v-model="formArticle.title" class="form-control form-control-lg fw-bold" placeholder="Judul Artikel..." required>
+                                    <label class="form-label font-semibold small">Judul <span class="text-danger">*</span></label>
+                                    <input type="text" v-model="formArticle.title" class="form-control form-control-lg font-bold" placeholder="Judul Artikel..." required>
                                     <InputError :message="formArticle.errors.title" class="mt-1" />
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-6">
-                                        <label class="form-label fw-semibold small">Kategori</label>
+                                        <label class="form-label font-semibold small">Kategori</label>
                                         <input type="text" v-model="formArticle.category" class="form-control" placeholder="Contoh: Berita, Event">
                                         <InputError :message="formArticle.errors.category" class="mt-1" />
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label fw-semibold small">Tanggal</label>
+                                        <label class="form-label font-semibold small">Tanggal</label>
                                         <input type="date" v-model="formArticle.date" class="form-control">
                                         <InputError :message="formArticle.errors.date" class="mt-1" />
                                     </div>
                                 </div>
                                 <div class="mb-3">
-                                    <label class="form-label fw-semibold small">Isi / Deskripsi <span class="text-danger">*</span></label>
+                                    <label class="form-label font-semibold small">Isi / Deskripsi <span class="text-danger">*</span></label>
                                     <RichTextEditor v-model="formArticle.description" placeholder="Tulis konten artikel di sini..." />
                                     <InputError :message="formArticle.errors.description" class="mt-1" />
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-6">
-                                        <label class="form-label fw-semibold small">Gambar Sampul</label>
+                                        <label class="form-label font-semibold small">Gambar Sampul</label>
                                         <input type="file" accept="image/jpeg,image/png,image/webp" @input="formArticle.image_path = $event.target.files[0]" class="form-control">
                                         <div class="form-text">JPG, PNG, atau WEBP; maksimal 2 MB.</div>
                                         <InputError :message="formArticle.errors.image_path" class="mt-1" />
                                         <img v-if="isEdit && currentItem.image_url" :src="currentItem.image_url" alt="Gambar saat ini" class="mt-2 rounded border object-fit-cover" style="width: 100px; height: 70px;">
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label fw-semibold small">Galeri (maksimal 10 gambar)</label>
+                                        <label class="form-label font-semibold small">Galeri (maksimal 10 gambar)</label>
                                         <input type="file" accept="image/jpeg,image/png,image/webp" @input="formArticle.gallery = Array.from($event.target.files)" class="form-control" multiple>
                                         <div class="form-text">Masing-masing gambar maksimal 2 MB.</div>
                                         <InputError :message="formArticle.errors.gallery" class="mt-1" />
-                                        <div v-if="isEdit && currentItem.gallery_urls?.length" class="mt-2 d-flex gap-1 flex-wrap">
+                                        <div v-if="isEdit && currentItem.gallery_urls?.length" class="mt-2 flex gap-1 flex-wrap">
                                             <img v-for="url in currentItem.gallery_urls" :key="url" :src="url" class="rounded border" style="width: 30px; height: 30px; object-fit: cover;">
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-check form-switch mt-3">
                                     <input class="form-check-input" type="checkbox" v-model="formArticle.is_published" id="isPublished">
-                                    <label class="form-check-label fw-semibold" for="isPublished">Langsung tampilkan di halaman publik</label>
+                                    <label class="form-check-label font-semibold" for="isPublished">Langsung tampilkan di halaman publik</label>
                                 </div>
                             </template>
 
@@ -187,19 +187,19 @@
                             <template v-else-if="activeType === 'member'">
                                 <div class="row mb-3">
                                     <div class="col-md-6">
-                                        <label class="form-label fw-semibold small">Nama Lengkap <span class="text-danger">*</span></label>
+                                        <label class="form-label font-semibold small">Nama Lengkap <span class="text-danger">*</span></label>
                                         <input type="text" v-model="formMember.name" class="form-control" required>
                                         <InputError :message="formMember.errors.name" class="mt-1" />
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label fw-semibold small">Jabatan <span class="text-danger">*</span></label>
+                                        <label class="form-label font-semibold small">Jabatan <span class="text-danger">*</span></label>
                                         <input type="text" v-model="formMember.role_title" class="form-control" placeholder="Contoh: Manajer Marketing" required>
                                         <InputError :message="formMember.errors.role_title" class="mt-1" />
                                     </div>
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-6">
-                                        <label class="form-label fw-semibold small">Departemen</label>
+                                        <label class="form-label font-semibold small">Departemen</label>
                                         <select v-model="formMember.department_name" class="form-select">
                                             <option value="">Pilih Departemen</option>
                                             <option v-for="dept in departments" :key="dept.id" :value="dept.name">{{ dept.name }}</option>
@@ -208,21 +208,21 @@
                                         <InputError :message="formMember.errors.department_name" class="mt-1" />
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label fw-semibold small">Urutan Tampil</label>
+                                        <label class="form-label font-semibold small">Urutan Tampil</label>
                                         <input type="number" min="0" v-model.number="formMember.order_num" class="form-control">
                                         <div class="form-text">Angka kecil tampil lebih dahulu.</div>
                                         <InputError :message="formMember.errors.order_num" class="mt-1" />
                                     </div>
                                 </div>
                                 <div class="mb-3">
-                                    <label class="form-label fw-semibold small">Foto</label>
+                                    <label class="form-label font-semibold small">Foto</label>
                                     <input type="file" accept="image/jpeg,image/png,image/webp" @input="formMember.image_path = $event.target.files[0]" class="form-control">
                                     <div class="form-text">JPG, PNG, atau WEBP; maksimal 2 MB.</div>
                                     <InputError :message="formMember.errors.image_path" class="mt-1" />
                                 </div>
                                 <div class="form-check form-switch mt-3">
                                     <input class="form-check-input" type="checkbox" v-model="formMember.is_executive" id="isExecutive">
-                                    <label class="form-check-label fw-semibold" for="isExecutive">Anggota eksekutif / pimpinan</label>
+                                    <label class="form-check-label font-semibold" for="isExecutive">Anggota eksekutif / pimpinan</label>
                                 </div>
                             </template>
                         </div>
@@ -243,6 +243,7 @@
 </template>
 
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
 import Notif from '@/Components/Notif.vue';
 import InputError from '@/Components/InputError.vue';
@@ -298,8 +299,8 @@ const isLoading = computed(() => {
 });
 
 onMounted(() => {
-    if (typeof window.bootstrap !== 'undefined') {
-        bootstrapModal = new window.bootstrap.Modal(modalRef.value);
+    if (typeof document !== 'undefined') {
+        bootstrapModal = new Modal(modalRef.value);
     }
 
     if (props.notif) {

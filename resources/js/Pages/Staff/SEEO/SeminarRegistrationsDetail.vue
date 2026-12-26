@@ -36,7 +36,7 @@ function exportData() {
 
     <StaffLayout>
         <template #header>
-            <div class="d-flex align-items-center">
+            <div class="flex items-center">
                 <Link href="/seeo/staff/seminar/registrations" class="btn btn-sm btn-light me-3">
                     <i class="bi bi-arrow-left"></i>
                 </Link>
@@ -48,12 +48,12 @@ function exportData() {
             <Notif v-if="notif" :notif="notif" />
             <ModalConfirmation ref="modalConfirmationRef" />
 
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div class="flex flex-col flex-md-row justify-between align-items-md-center gap-3 mb-4">
                 <div>
                     <h4 class="mb-1">Total: {{ registrations.length }} Pendaftar</h4>
                     <p class="text-muted small mb-0">Manajemen pendaftaran individu dan ekspor data untuk event ini.</p>
                 </div>
-                <div class="d-flex flex-wrap gap-2">
+                <div class="flex flex-wrap gap-2">
                     <a :href="`/seminar/nasional/register/${event.slug}`" target="_blank" class="btn btn-outline-primary">
                         <i class="bi bi-box-arrow-up-right me-1"></i> Lihat Form Publik
                     </a>
@@ -83,7 +83,7 @@ function exportData() {
                         </thead>
                         <tbody>
                             <tr v-for="registration in registrations" :key="registration.id">
-                                <td class="fw-medium">{{ registration.full_name }}</td>
+                                <td class="font-medium">{{ registration.full_name }}</td>
                                 <td>{{ registration.email ?? '-' }}</td>
                                 <td>{{ registration.phone ?? '-' }}</td>
                                 <td>{{ registration.institution ?? '-' }}</td>
@@ -98,7 +98,7 @@ function exportData() {
                             </tr>
                             <tr v-if="registrations.length === 0">
                                 <td colspan="8" class="text-center py-5 text-muted">
-                                    <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                                    <i class="bi bi-inbox fs-2 block mb-2"></i>
                                     Belum ada pendaftaran untuk event ini.
                                 </td>
                             </tr>

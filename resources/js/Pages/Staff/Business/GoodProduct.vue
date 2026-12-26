@@ -54,38 +54,38 @@ function deleteProduct(product) {
         <div class="container-fluid py-3 py-lg-4">
             <Notif v-if="notif" :notif="notif" />
 
-            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
-                <div><h2 class="fw-bold mb-1">Katalog Merchandise</h2><p class="text-muted mb-0">Kelola produk, varian, stok, dan penanggung jawab dalam satu tempat.</p></div>
+            <div class="flex flex-col flex-lg-row justify-between align-items-lg-center gap-3 mb-4">
+                <div><h2 class="font-bold mb-1">Katalog Merchandise</h2><p class="text-muted mb-0">Kelola produk, varian, stok, dan penanggung jawab dalam satu tempat.</p></div>
                 <button v-if="canManage" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newProductModal"><i class="bi bi-plus-lg me-2"></i>Tambah produk</button>
             </div>
 
             <div class="row g-3 mb-4">
-                <div class="col-4"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="text-muted small">Produk</div><div class="fs-3 fw-bold">{{ product_list.length }}</div></div></div></div>
-                <div class="col-4"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="text-muted small">Varian</div><div class="fs-3 fw-bold">{{ totalVariants }}</div></div></div></div>
-                <div class="col-4"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="text-muted small">Total stok</div><div class="fs-3 fw-bold">{{ totalStock }}</div></div></div></div>
+                <div class="col-4"><div class="card border-0 shadow-sm h-full"><div class="card-body"><div class="text-muted small">Produk</div><div class="fs-3 font-bold">{{ product_list.length }}</div></div></div></div>
+                <div class="col-4"><div class="card border-0 shadow-sm h-full"><div class="card-body"><div class="text-muted small">Varian</div><div class="fs-3 font-bold">{{ totalVariants }}</div></div></div></div>
+                <div class="col-4"><div class="card border-0 shadow-sm h-full"><div class="card-body"><div class="text-muted small">Total stok</div><div class="fs-3 font-bold">{{ totalStock }}</div></div></div></div>
             </div>
 
             <form class="card border-0 shadow-sm mb-4" @submit.prevent="applyFilter">
-                <div class="card-body row g-2 align-items-center">
+                <div class="card-body row g-2 items-center">
                     <div class="col-12 col-lg-5"><input v-model="search" type="search" class="form-control" placeholder="Cari nama atau kategori produk..."></div>
                     <div class="col-6 col-lg-2"><select v-model="category" class="form-select"><option value="created_at">Tanggal dibuat</option><option value="name">Nama</option><option value="category">Kategori</option></select></div>
                     <div class="col-6 col-lg-2"><select v-model="order" class="form-select"><option value="desc">Menurun</option><option value="asc">Menaik</option></select></div>
-                    <div class="col-7 col-lg-auto"><button class="btn btn-outline-primary w-100"><i class="bi bi-search me-2"></i>Cari</button></div>
-                    <div class="col-5 col-lg-auto"><button type="button" class="btn btn-light w-100" @click="resetFilter">Reset</button></div>
+                    <div class="col-7 col-lg-auto"><button class="btn btn-outline-primary w-full"><i class="bi bi-search me-2"></i>Cari</button></div>
+                    <div class="col-5 col-lg-auto"><button type="button" class="btn btn-light w-full" @click="resetFilter">Reset</button></div>
                 </div>
             </form>
 
             <div v-if="product_list.length" class="row g-3">
                 <div v-for="product in product_list" :key="product.id" class="col-12 col-md-6 col-xl-4">
-                    <div class="card border-0 shadow-sm h-100 overflow-hidden">
-                        <div class="ratio ratio-16x9 bg-light d-flex align-items-center justify-content-center">
-                            <img v-if="imageUrl(product)" :src="imageUrl(product)" :alt="product.name" class="w-100 h-100 object-fit-cover">
-                            <div v-else class="d-flex flex-column align-items-center justify-content-center text-muted"><i class="bi bi-box-seam fs-1"></i><span class="small">Belum ada foto</span></div>
+                    <div class="card border-0 shadow-sm h-full overflow-hidden">
+                        <div class="ratio ratio-16x9 bg-light flex items-center justify-center">
+                            <img v-if="imageUrl(product)" :src="imageUrl(product)" :alt="product.name" class="w-full h-full object-fit-cover">
+                            <div v-else class="flex flex-col items-center justify-center text-muted"><i class="bi bi-box-seam fs-1"></i><span class="small">Belum ada foto</span></div>
                         </div>
-                        <div class="card-body d-flex flex-column">
-                            <div class="d-flex justify-content-between gap-2"><div><span class="badge text-bg-light mb-2">{{ product.category }}</span><h5 class="mb-1">{{ product.name }}</h5></div><button v-if="canManage" class="btn btn-sm btn-link text-danger align-self-start" title="Hapus produk" @click="deleteProduct(product)"><i class="bi bi-trash"></i></button></div>
+                        <div class="card-body flex flex-col">
+                            <div class="flex justify-between gap-2"><div><span class="badge text-bg-light mb-2">{{ product.category }}</span><h5 class="mb-1">{{ product.name }}</h5></div><button v-if="canManage" class="btn btn-sm btn-link text-danger self-start" title="Hapus produk" @click="deleteProduct(product)"><i class="bi bi-trash"></i></button></div>
                             <div class="text-muted small mb-3">PIC: {{ product.pic?.name ?? 'Belum ditentukan' }}</div>
-                            <div class="d-flex gap-3 small mb-3"><span><i class="bi bi-layers me-1"></i>{{ product.variant?.length ?? 0 }} varian</span><span><i class="bi bi-boxes me-1"></i>{{ (product.variant ?? []).reduce((sum, item) => sum + Number(item.stock || 0), 0) }} stok</span></div>
+                            <div class="flex gap-3 small mb-3"><span><i class="bi bi-layers me-1"></i>{{ product.variant?.length ?? 0 }} varian</span><span><i class="bi bi-boxes me-1"></i>{{ (product.variant ?? []).reduce((sum, item) => sum + Number(item.stock || 0), 0) }} stok</span></div>
                             <Link :href="route('good.product.detail', { id: product.id })" class="btn btn-outline-primary mt-auto">Lihat & kelola produk</Link>
                         </div>
                     </div>

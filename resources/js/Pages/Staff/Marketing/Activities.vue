@@ -1,4 +1,5 @@
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import { Head, useForm, usePage } from '@inertiajs/vue3';
 import { ref, onMounted, nextTick, onBeforeUnmount } from 'vue';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
@@ -180,8 +181,8 @@ function deleteActivity(id) {
 onMounted(async () => {
     await nextTick();
     const modalEl = document.getElementById('activityModal');
-    if (modalEl && typeof window.bootstrap !== 'undefined') {
-        modalInstance.value = new window.bootstrap.Modal(modalEl);
+    if (modalEl && typeof document !== 'undefined') {
+        modalInstance.value = new Modal(modalEl);
     }
     
     const pageProps = usePage().props;
@@ -199,10 +200,10 @@ onBeforeUnmount(clearImagePreview);
         <template #header> Manajemen Berita & Kegiatan (Marketing) </template>
         
         <div class="container-fluid p-4">
-            <div class="card shadow-sm border-0 rounded-4">
-                <div class="card-header bg-white border-bottom py-3 d-flex flex-wrap gap-3 justify-content-between align-items-center">
+            <div class="card shadow-sm border-0 rounded-xl">
+                <div class="card-header bg-white border-b py-3 flex flex-wrap gap-3 justify-between items-center">
                     <div>
-                        <h5 class="mb-1 fw-bold">Data Berita / Sorotan Program</h5>
+                        <h5 class="mb-1 font-bold">Data Berita / Sorotan Program</h5>
                         <small class="text-muted">Buat sebagai draft dulu atau langsung terbitkan ke halaman publik.</small>
                     </div>
                     <button type="button" class="btn btn-primary shadow-sm" @click="showModal(null)">
@@ -231,13 +232,13 @@ onBeforeUnmount(clearImagePreview);
                                         </span>
                                     </td>
                                     <td>
-                                        <span class="fw-medium d-block">{{ item.title }}</span>
-                                        <small class="text-muted text-truncate d-inline-block" style="max-width:250px;">{{ item.description }}</small>
+                                        <span class="font-medium block">{{ item.title }}</span>
+                                        <small class="text-muted truncate inline-block" style="max-width:250px;">{{ item.description }}</small>
                                     </td>
                                     <td>{{ item.category || '-' }}</td>
                                     <td>
                                         <img v-if="item.image_url" :src="item.image_url" class="rounded border object-fit-cover" style="width: 60px; height: 40px;" />
-                                        <span v-else class="text-muted small fst-italic">Tanpa gambar</span>
+                                        <span v-else class="text-muted small italic">Tanpa gambar</span>
                                     </td>
                                     <td>
                                         <button type="button" class="btn btn-sm btn-light border me-2" title="Edit berita" @click="showModal(item)">
@@ -271,7 +272,7 @@ onBeforeUnmount(clearImagePreview);
                             <div class="mb-3">
                                 <label class="form-label">Judul / Sorotan Utama <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" v-model.trim="form.title" maxlength="150" placeholder="Judul singkat, bukan bahan berita" required autofocus>
-                                <div class="form-text d-flex justify-content-between gap-3">
+                                <div class="form-text flex justify-between gap-3">
                                     <span>Maksimal 150 karakter. Masukkan fakta mentah pada kolom Bahan AI di bawah.</span>
                                     <span>{{ form.title.length }}/150</span>
                                 </div>
@@ -279,7 +280,7 @@ onBeforeUnmount(clearImagePreview);
                             </div>
                             
                             <div class="mb-3">
-                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
                                     <label class="form-label mb-0">Deskripsi Lengkap / Bahan AI <span class="text-danger">*</span></label>
                                     <button
                                         type="button"
@@ -314,13 +315,13 @@ onBeforeUnmount(clearImagePreview);
                             <div class="row mb-3">
                                 <div class="col-md-6">
                                     <label class="form-label">Gambar Thumbnail / Banner</label>
-                                    <img v-if="imagePreviewUrl || currentImageUrl" :src="imagePreviewUrl || currentImageUrl" alt="Pratinjau gambar" class="d-block rounded border object-fit-cover mb-2 w-100" style="height: 130px;">
+                                    <img v-if="imagePreviewUrl || currentImageUrl" :src="imagePreviewUrl || currentImageUrl" alt="Pratinjau gambar" class="block rounded border object-fit-cover mb-2 w-full" style="height: 130px;">
                                     <input :key="fileInputKey" type="file" class="form-control" @change="handleFileChange" accept="image/jpeg,image/png,image/webp">
                                     <InputError :message="form.errors.image_path" class="mt-1" />
                                     <div v-if="fileError" class="text-danger small mt-1">{{ fileError }}</div>
                                     <div class="form-text">JPG, PNG, atau WEBP; maksimal 2 MB. {{ isEdit ? 'Biarkan kosong untuk mempertahankan gambar.' : '' }}</div>
                                 </div>
-                                <div class="col-md-6 d-flex align-items-center">
+                                <div class="col-md-6 flex items-center">
                                     <div class="form-check form-switch mt-4">
                                         <input class="form-check-input" type="checkbox" id="isPub" v-model="form.is_published">
                                         <label class="form-check-label" for="isPub">Langsung tampilkan di halaman publik</label>

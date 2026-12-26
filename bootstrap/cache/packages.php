@@ -49,13 +49,6 @@
       0 => 'Laravel\\Sail\\SailServiceProvider',
     ),
   ),
-  'laravel/sanctum' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Laravel\\Sanctum\\SanctumServiceProvider',
-    ),
-  ),
   'laravel/socialite' => 
   array (
     'aliases' => 
@@ -100,17 +93,6 @@
     'providers' => 
     array (
       0 => 'Pest\\Laravel\\PestServiceProvider',
-    ),
-  ),
-  'spatie/laravel-image-optimizer' => 
-  array (
-    'aliases' => 
-    array (
-      'ImageOptimizer' => 'Spatie\\LaravelImageOptimizer\\Facades\\ImageOptimizer',
-    ),
-    'providers' => 
-    array (
-      0 => 'Spatie\\LaravelImageOptimizer\\ImageOptimizerServiceProvider',
     ),
   ),
   'tightenco/ziggy' => 

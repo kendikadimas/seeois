@@ -59,9 +59,9 @@ function submitWithdrawal() {
 
 <template>
     <div class="container-fluid py-3 py-lg-4">
-        <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 align-items-lg-center mb-4">
+        <div class="flex flex-col flex-lg-row justify-between gap-3 align-items-lg-center mb-4">
             <div>
-                <h2 class="fw-bold mb-1">{{ title }}</h2>
+                <h2 class="font-bold mb-1">{{ title }}</h2>
                 <p class="text-muted mb-0">{{ subtitle }}</p>
             </div>
             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#withdrawBalanceModal">
@@ -71,21 +71,21 @@ function submitWithdrawal() {
 
         <div class="row g-3 mb-4">
             <div class="col-12 col-md-4">
-                <div class="card border-0 shadow-sm h-100"><div class="card-body">
+                <div class="card border-0 shadow-sm h-full"><div class="card-body">
                     <div class="small text-muted">Saldo tercatat</div>
-                    <div class="fs-3 fw-bold" :class="calculatedBalance < 0 ? 'text-danger' : 'text-primary'">{{ money(calculatedBalance) }}</div>
+                    <div class="fs-3 font-bold" :class="calculatedBalance < 0 ? 'text-danger' : 'text-primary'">{{ money(calculatedBalance) }}</div>
                 </div></div>
             </div>
             <div class="col-6 col-md-4">
-                <div class="card border-0 shadow-sm h-100"><div class="card-body">
+                <div class="card border-0 shadow-sm h-full"><div class="card-body">
                     <div class="small text-muted">Total pemasukan</div>
-                    <div class="fs-4 fw-bold text-success">{{ money(totalIncome) }}</div>
+                    <div class="fs-4 font-bold text-success">{{ money(totalIncome) }}</div>
                 </div></div>
             </div>
             <div class="col-6 col-md-4">
-                <div class="card border-0 shadow-sm h-100"><div class="card-body">
+                <div class="card border-0 shadow-sm h-full"><div class="card-body">
                     <div class="small text-muted">Total pengeluaran</div>
-                    <div class="fs-4 fw-bold text-danger">{{ money(totalExpense) }}</div>
+                    <div class="fs-4 font-bold text-danger">{{ money(totalExpense) }}</div>
                 </div></div>
             </div>
         </div>
@@ -107,7 +107,7 @@ function submitWithdrawal() {
                     <div class="col-6 col-md-3">
                         <select v-model="incomeFilter.order" class="form-select"><option value="desc">Terbaru / terbesar</option><option value="asc">Terlama / terkecil</option></select>
                     </div>
-                    <div class="col-md-auto"><button class="btn btn-outline-primary w-100" :disabled="incomeFilter.processing">Terapkan</button></div>
+                    <div class="col-md-auto"><button class="btn btn-outline-primary w-full" :disabled="incomeFilter.processing">Terapkan</button></div>
                 </form>
                 <form v-else class="row g-2 mb-3" @submit.prevent="applyExpenseFilter">
                     <div class="col-6 col-md-3">
@@ -118,18 +118,18 @@ function submitWithdrawal() {
                     <div class="col-6 col-md-3">
                         <select v-model="expenseFilter.order" class="form-select"><option value="desc">Terbaru / terbesar</option><option value="asc">Terlama / terkecil</option></select>
                     </div>
-                    <div class="col-md-auto"><button class="btn btn-outline-primary w-100" :disabled="expenseFilter.processing">Terapkan</button></div>
+                    <div class="col-md-auto"><button class="btn btn-outline-primary w-full" :disabled="expenseFilter.processing">Terapkan</button></div>
                 </form>
 
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
-                        <thead><tr><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th class="text-end">Nominal</th></tr></thead>
+                        <thead><tr><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th class="text-right">Nominal</th></tr></thead>
                         <tbody>
                             <tr v-for="item in (activeTab === 1 ? income : expense)" :key="`${activeTab}-${item.id}`">
-                                <td class="text-nowrap">{{ date(item.created_at) }}</td>
-                                <td><span class="badge text-bg-light text-capitalize">{{ item.category?.replaceAll('_', ' ') }}</span></td>
+                                <td class="whitespace-nowrap">{{ date(item.created_at) }}</td>
+                                <td><span class="badge text-bg-light capitalize">{{ item.category?.replaceAll('_', ' ') }}</span></td>
                                 <td>{{ detail(item) }}</td>
-                                <td class="text-end fw-semibold" :class="activeTab === 1 ? 'text-success' : 'text-danger'">{{ money(item.price) }}</td>
+                                <td class="text-right font-semibold" :class="activeTab === 1 ? 'text-success' : 'text-danger'">{{ money(item.price) }}</td>
                             </tr>
                             <tr v-if="!(activeTab === 1 ? income : expense).length"><td colspan="4" class="text-center text-muted py-5">Belum ada transaksi pada bagian ini.</td></tr>
                         </tbody>
