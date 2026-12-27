@@ -33,7 +33,7 @@
                     </div>
 
                     <div class="flex overflow-x-auto gap-6 pb-8 px-6 snap-x snap-mandatory scrollbar-hide -mx-6">
-                        <div v-for="s in executives" :key="s.id" class="flex-shrink-0 w-[260px] md:w-[280px] snap-center">
+                        <div v-for="s in executives" :key="s.id" class="shrink-0 w-[260px] md:w-[280px] snap-center">
                             <div class="group relative bg-white rounded-3xl overflow-hidden shadow-2xl border border-gray-50 transition-all hover:-translate-y-2 h-full">
                                 <div class="aspect-[3/4] overflow-hidden">
                                     <img :src="s.image_url || (s.gender === 'f' ? '/images/assets/staff_f.png' : '/images/assets/staff_m.png')" :alt="s.name" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-110" />
@@ -55,7 +55,7 @@
                     </div>
 
                     <div class="flex overflow-x-auto gap-4 md:gap-6 pb-6 px-6 snap-x snap-mandatory scrollbar-hide -mx-6">
-                        <div v-for="s in members" :key="s.id" class="flex-shrink-0 w-[160px] md:w-[220px] snap-center">
+                        <div v-for="s in members" :key="s.id" class="shrink-0 w-[160px] md:w-[220px] snap-center">
                             <div class="group relative bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-50 transition-all hover:shadow-xl h-full">
                                 <div class="aspect-[3/4] overflow-hidden">
                                     <img :src="s.image_url || (s.gender === 'f' ? '/images/assets/staff_f.png' : '/images/assets/staff_m.png')" :alt="s.name" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />

@@ -1,4 +1,5 @@
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
 import InputError from '@/Components/InputError.vue';
 import { computed, ref } from 'vue';
@@ -73,7 +74,7 @@ function startEdit(item) {
     currentImageUrl.value = item.image_url;
 
     const modalEl = document.getElementById('editComproModal');
-    if (modalEl && window.bootstrap) window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    if (modalEl) Modal.getOrCreateInstance(modalEl)?.show();
 }
 
 function submitEdit() {
@@ -83,7 +84,7 @@ function submitEdit() {
         preserveScroll: true,
         onSuccess: () => {
             const modalEl = document.getElementById('editComproModal');
-            if (modalEl && window.bootstrap) window.bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+            if (modalEl) Modal.getOrCreateInstance(modalEl)?.hide();
         },
     });
 }
@@ -100,10 +101,10 @@ function remove(id) {
         <template #header>Konten Company Profile</template>
 
         <div class="container-fluid p-4">
-            <div class="card shadow-sm border-0 rounded-4">
-                <div class="card-header bg-white d-flex flex-wrap gap-3 justify-content-between align-items-center py-3">
+            <div class="card shadow-sm border-0 rounded-xl">
+                <div class="card-header bg-white flex flex-wrap gap-3 justify-between items-center py-3">
                     <div>
-                        <h5 class="mb-1 fw-bold">Konten Halaman Publik</h5>
+                        <h5 class="mb-1 font-bold">Konten Halaman Publik</h5>
                         <small class="text-muted">Kelola teks dan gambar yang digunakan pada company profile.</small>
                     </div>
                     <button type="button" class="btn btn-primary" @click="openAddForm">
@@ -112,8 +113,8 @@ function remove(id) {
                     </button>
                 </div>
                 <div class="card-body">
-                    <div v-if="showAdd" class="mb-4 p-3 p-md-4 border rounded-3 bg-light">
-                        <h6 class="fw-bold mb-3">Konten Baru</h6>
+                    <div v-if="showAdd" class="mb-4 p-3 p-md-4 border rounded-lg bg-light">
+                        <h6 class="font-bold mb-3">Konten Baru</h6>
                         <form @submit.prevent="submitAdd">
                             <div class="row g-3">
                                 <div class="col-md-8">
@@ -139,7 +140,7 @@ function remove(id) {
                                     <div v-if="addFileError" class="text-danger small mt-1">{{ addFileError }}</div>
                                     <InputError :message="form.errors.image" class="mt-1" />
                                 </div>
-                                <div class="col-12 text-end">
+                                <div class="col-12 text-right">
                                     <button type="button" class="btn btn-light border me-2" @click="openAddForm">Batal</button>
                                     <button type="submit" class="btn btn-success" :disabled="form.processing || !!addFileError">
                                         <span v-if="form.processing" class="spinner-border spinner-border-sm me-2"></span>
@@ -150,16 +151,16 @@ function remove(id) {
                         </form>
                     </div>
 
-                    <div v-if="items.length" class="list-group list-group-flush border rounded-3 overflow-hidden">
-                        <div v-for="item in items" :key="item.id" class="list-group-item p-3 d-flex flex-column flex-md-row gap-3 justify-content-between align-items-md-center">
-                            <div class="d-flex gap-3 align-items-center min-width-0">
-                                <img v-if="item.image_url" :src="item.image_url" alt="Gambar konten" class="rounded border object-fit-cover flex-shrink-0" style="width: 72px; height: 56px;" />
+                    <div v-if="items.length" class="list-group list-group-flush border rounded-lg overflow-hidden">
+                        <div v-for="item in items" :key="item.id" class="list-group-item p-3 flex flex-col flex-md-row gap-3 justify-between align-items-md-center">
+                            <div class="flex gap-3 items-center min-width-0">
+                                <img v-if="item.image_url" :src="item.image_url" alt="Gambar konten" class="rounded border object-fit-cover shrink-0" style="width: 72px; height: 56px;" />
                                 <div class="min-width-0">
-                                    <div class="fw-bold text-break">{{ item.key }} <small class="badge bg-light text-dark border ms-1">Urutan {{ item.order }}</small></div>
+                                    <div class="font-bold break-words">{{ item.key }} <small class="badge bg-light text-dark border ms-1">Urutan {{ item.order }}</small></div>
                                     <div class="text-muted small text-preview">{{ item.value || 'Belum ada isi teks.' }}</div>
                                 </div>
                             </div>
-                            <div class="d-flex gap-2 flex-shrink-0">
+                            <div class="flex gap-2 shrink-0">
                                 <a v-if="item.image_url" :href="item.image_url" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary">Lihat Gambar</a>
                                 <button type="button" class="btn btn-sm btn-outline-primary" @click="startEdit(item)">Edit</button>
                                 <button type="button" class="btn btn-sm btn-outline-danger" @click="remove(item.id)">Hapus</button>
@@ -167,7 +168,7 @@ function remove(id) {
                         </div>
                     </div>
                     <div v-else class="text-center text-muted py-5">
-                        <i class="bi bi-file-earmark-text fs-1 d-block mb-2"></i>
+                        <i class="bi bi-file-earmark-text fs-1 block mb-2"></i>
                         Belum ada konten company profile.
                     </div>
                 </div>
@@ -190,7 +191,7 @@ function remove(id) {
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Ganti Gambar</label>
-                                <img v-if="currentImageUrl" :src="currentImageUrl" alt="Gambar saat ini" class="d-block rounded border object-fit-cover mb-2" style="width: 140px; height: 90px;" />
+                                <img v-if="currentImageUrl" :src="currentImageUrl" alt="Gambar saat ini" class="block rounded border object-fit-cover mb-2" style="width: 140px; height: 90px;" />
                                 <input type="file" @change="onEditFile" class="form-control" accept="image/jpeg,image/png,image/webp" />
                                 <div class="form-text">Biarkan kosong untuk mempertahankan gambar saat ini. Maksimal 5 MB.</div>
                                 <div v-if="editFileError" class="text-danger small mt-1">{{ editFileError }}</div>

@@ -30,6 +30,7 @@
                 <Link href="/about" class="px-3 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all hover:text-[#FFD700]" :style="page.component === 'Public/About' ? 'color: #FFD700' : ''" :class="page.component !== 'Public/About' ? (!showScrollTopButton && page.component === 'Public/Homepage' ? 'text-white' : 'text-[#004182]') : ''">About</Link>
                 <Link href="/activity" class="px-3 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all hover:text-[#FFD700]" :style="page.component === 'Public/Activity' ? 'color: #FFD700' : ''" :class="page.component !== 'Public/Activity' ? (!showScrollTopButton && page.component === 'Public/Homepage' ? 'text-white' : 'text-[#004182]') : ''">Blog</Link>
                 <Link href="/structure" class="px-3 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all hover:text-[#FFD700]" :style="page.component === 'Public/Structure' ? 'color: #FFD700' : ''" :class="page.component !== 'Public/Structure' ? (!showScrollTopButton && page.component === 'Public/Homepage' ? 'text-white' : 'text-[#004182]') : ''">Structure</Link>
+                <Link href="/shop/home" class="px-3 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all hover:text-[#FFD700]" :style="isShopRoute ? 'color: #FFD700' : ''" :class="!isShopRoute ? (!showScrollTopButton && page.component === 'Public/Homepage' ? 'text-white' : 'text-[#004182]') : ''">Shop</Link>
                 <Link href="/contact" class="px-3 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all hover:text-[#FFD700]" :style="page.component === 'Public/Contact' ? 'color: #FFD700' : ''" :class="page.component !== 'Public/Contact' ? (!showScrollTopButton && page.component === 'Public/Homepage' ? 'text-white' : 'text-[#004182]') : ''">Contact</Link>
             </div>
             
@@ -72,6 +73,7 @@
                     <Link href="/about" class="block px-6 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all" :class="page.component === 'Public/About' ? 'bg-[#FFD700]/10 text-[#FFD700]' : 'text-gray-700 hover:bg-gray-50 hover:text-[#004182]'">About</Link>
                     <Link href="/activity" class="block px-6 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all" :class="page.component === 'Public/Activity' ? 'bg-[#FFD700]/10 text-[#FFD700]' : 'text-gray-700 hover:bg-gray-50 hover:text-[#004182]'">Blog</Link>
                     <Link href="/structure" class="block px-6 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all" :class="page.component === 'Public/Structure' ? 'bg-[#FFD700]/10 text-[#FFD700]' : 'text-gray-700 hover:bg-gray-50 hover:text-[#004182]'">Structure</Link>
+                    <Link href="/shop/home" class="block px-6 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all" :class="isShopRoute ? 'bg-[#FFD700]/10 text-[#FFD700]' : 'text-gray-700 hover:bg-gray-50 hover:text-[#004182]'">Shop</Link>
                     <Link href="/contact" class="block px-6 py-2.5 rounded-xl font-black uppercase text-[10px] tracking-widest transition-all" :class="page.component === 'Public/Contact' ? 'bg-[#FFD700]/10 text-[#FFD700]' : 'text-gray-700 hover:bg-gray-50 hover:text-[#004182]'">Contact</Link>
                     <div class="pt-3 border-t border-gray-100 flex flex-col gap-2">
                         <Link v-if="auth_user" :href="authenticatedHomeUrl" class="text-center py-2.5 font-black text-[#004182] uppercase tracking-widest text-[10px]">{{ authenticatedHomeLabel }}</Link>
@@ -124,6 +126,7 @@
                         <ul class="space-y-4 text-gray-400 text-sm">
                             <li><Link href="/activity" class="hover:text-yellow-400 transition-colors">Blog</Link></li>
                             <li><Link href="/structure" class="hover:text-yellow-400 transition-colors">Structure</Link></li>
+                            <li><Link href="/shop/home" class="hover:text-yellow-400 transition-colors">Shop</Link></li>
                             <li><Link href="/about" class="hover:text-yellow-400 transition-colors">About Us</Link></li>
                             <li><Link href="/contact" class="hover:text-yellow-400 transition-colors">Contact</Link></li>
                         </ul>
@@ -214,6 +217,7 @@ const auth_user = computed(() => page.props.auth?.user);
 const appVersion = computed(() => page.props.app?.version || '6.0');
 const currentYear = new Date().getFullYear();
 const isCustomer = computed(() => auth_user.value && auth_user.value.roles_id == null);
+const isShopRoute = computed(() => page.component?.startsWith('Public/Shop') || page.component?.startsWith('Public/Stand'));
 const authenticatedHomeUrl = computed(() => isCustomer.value ? route('shop') : route('dashboard'));
 const authenticatedHomeLabel = computed(() => isCustomer.value ? 'Shop' : 'Dashboard');
 const showScrollTopButton = ref(false);

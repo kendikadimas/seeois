@@ -16,13 +16,13 @@
 
     <div class="authentication-container">
         <div class="container-fluid">
-            <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="row justify-center items-center min-h-screen">
                 <div class="col-11 col-sm-8 col-md-6 col-lg-5 col-xl-4">
                     <div class="authentication-card">
                         <div class="text-center mb-4">
                             <Link
                                 href="/"
-                                class="text-decoration-none"
+                                class="no-underline"
                             >
                                 <img
                                     :src="$imageUrl('compro/logo.png')"
@@ -41,7 +41,7 @@
                         <div class="text-center mt-4">
                             <Link
                                 href="/"
-                                class="text-decoration-none text-muted small"
+                                class="no-underline text-muted small"
                             >
                                 ← Back to Homepage
                             </Link>
@@ -55,8 +55,6 @@
 
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
-// Bootstrap CSS kini di-load global via app.css (CSS layers)
-// Bootstrap JS sudah di-load via app.js (window.bootstrap)
 </script>
 
 <style scoped>

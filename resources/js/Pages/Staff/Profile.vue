@@ -1,4 +1,5 @@
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from "@/Layouts/StaffLayout.vue";
 import InputError from "@/Components/InputError.vue";
 import Notif from "@/Components/Notif.vue";
@@ -45,8 +46,8 @@ const isLogbookOpen = ref(false);
 
 function openLogbookImage(src) {
     selectedLogbookImage.value = src;
-    if (typeof bootstrap !== "undefined" && modalLogbookImageRef.value) {
-        const modal = bootstrap.Modal.getOrCreateInstance(modalLogbookImageRef.value);
+    if (typeof document !== "undefined" && modalLogbookImageRef.value) {
+        const modal = Modal.getOrCreateInstance(modalLogbookImageRef.value);
         modal.show();
     }
 }
@@ -143,7 +144,7 @@ const handleFileUploadContributionReceipt = (event) => {
 };
 
 function showUpdateProfileModal(is_true) {
-    modalUpdateProfile.value = bootstrap.Modal.getOrCreateInstance(
+    modalUpdateProfile.value = Modal.getOrCreateInstance(
         modalUpdateProfileRef.value
     );
     if (is_true) {
@@ -154,7 +155,7 @@ function showUpdateProfileModal(is_true) {
 }
 
 function showUpdatePasswordModal(is_true) {
-    modalUpdatePassword.value = bootstrap.Modal.getOrCreateInstance(
+    modalUpdatePassword.value = Modal.getOrCreateInstance(
         modalUpdatePasswordRef.value
     );
     if (is_true) {
@@ -215,13 +216,13 @@ watch(
                         v-if="section === 'profile'"
                         class="col-12 col-xl-9 mx-auto"
                     >
-                        <div id="profile-summary" class="card position-relative profile-summary-card">
+                        <div id="profile-summary" class="card relative profile-summary-card">
                             <div class="dropdown">
                                 <button
                                     v-if="auth_user.roles_id == 99 || auth_user.id == profile.id"
                                     data-bs-toggle="dropdown"
                                     aria-expanded="false"
-                                    class="btn btn-sm btn-outline-secondary inset-e-0 top-0 position-absolute mt-1 me-1 border-0"
+                                    class="btn btn-sm btn-outline-secondary inset-e-0 top-0 absolute mt-1 me-1 border-0"
                                 >
                                     <i class="bi bi-gear-fill"></i>
                                 </button>
@@ -230,10 +231,10 @@ watch(
                                 >
                                     <ul class="list-group list-group-flush">
                                         <li
-                                            class="list-group-item p-0 d-flex rounded-top"
+                                            class="list-group-item p-0 flex rounded-top"
                                         >
                                             <button
-                                                class="btn btn-sm border-0 w-100 card-bg-hover text-start"
+                                                class="btn btn-sm border-0 w-full card-bg-hover text-left"
                                                 @click="
                                                     showUpdateProfileModal(true)
                                                 "
@@ -245,7 +246,7 @@ watch(
                                             </button>
                                         </li>
                                         <li
-                                            class="list-group-item p-0 d-flex rounded-bottom"
+                                            class="list-group-item p-0 flex rounded-bottom"
                                         >
                                             <button
                                                 @click="
@@ -253,7 +254,7 @@ watch(
                                                         true
                                                     )
                                                 "
-                                                class="btn btn-sm border-0 w-100 card-bg-hover text-start"
+                                                class="btn btn-sm border-0 w-full card-bg-hover text-left"
                                             >
                                                 <i
                                                     class="bi bi-key text-secondary me-2"
@@ -281,7 +282,7 @@ watch(
                                                     class="modal-title fs-5 text-primary-emphasis"
                                                 >
                                                     <i
-                                                        class="bi bi-person-vcard border-secondary-subtle border-2 border-end pe-2"
+                                                        class="bi bi-person-vcard border-secondary-subtle border-2 border-r pe-2"
                                                     ></i>
                                                     {{ "Update Profile" }}
                                                 </span>
@@ -307,13 +308,13 @@ watch(
                                                     class="modal-body bg-light"
                                                 >
                                                     <div
-                                                        class="row justify-content-center"
+                                                        class="row justify-center"
                                                     >
                                                         <div
-                                                            class="col-4 col-lg-3 d-flex"
+                                                            class="col-4 col-lg-3 flex"
                                                         >
                                                             <label
-                                                                class="form-label d-inline-block my-auto"
+                                                                class="form-label inline-block my-auto"
                                                                 >{{
                                                                     "Email"
                                                                 }}</label
@@ -328,14 +329,14 @@ watch(
                                                         </div>
                                                     </div>
                                                     <div
-                                                        class="row justify-content-center mt-2"
+                                                        class="row justify-center mt-2"
                                                     >
                                                         <div
-                                                            class="col-4 col-lg-3 d-flex"
+                                                            class="col-4 col-lg-3 flex"
                                                         >
                                                             <label
                                                                 for="profile_name"
-                                                                class="form-label d-inline-block my-auto"
+                                                                class="form-label inline-block my-auto"
                                                                 >{{
                                                                     "Name"
                                                                 }}</label
@@ -347,7 +348,7 @@ watch(
                                                             <input
                                                                 id="profile_name"
                                                                 type="text"
-                                                                class="form-control form-control-sm d-inline-block"
+                                                                class="form-control form-control-sm inline-block"
                                                                 v-model="
                                                                     formUpdateProfile.name
                                                                 "
@@ -364,14 +365,14 @@ watch(
                                                     </div>
 
                                                     <div
-                                                        class="row justify-content-center mt-2"
+                                                        class="row justify-center mt-2"
                                                     >
                                                         <div
-                                                            class="col-4 col-lg-3 d-flex"
+                                                            class="col-4 col-lg-3 flex"
                                                         >
                                                             <label
                                                                 for="profile_phone"
-                                                                class="form-label d-inline-block my-auto"
+                                                                class="form-label inline-block my-auto"
                                                                 >{{
                                                                     "Phone"
                                                                 }}</label
@@ -383,7 +384,7 @@ watch(
                                                             <input
                                                                 id="profile_phone"
                                                                 type="tel"
-                                                                class="form-control form-control-sm d-inline-block"
+                                                                class="form-control form-control-sm inline-block"
                                                                 v-model="
                                                                     formUpdateProfile.phone
                                                                 "
@@ -400,14 +401,14 @@ watch(
                                                     </div>
 
                                                     <div
-                                                        class="row justify-content-center mt-2"
+                                                        class="row justify-center mt-2"
                                                     >
                                                         <div
-                                                            class="col-4 col-lg-3 d-flex"
+                                                            class="col-4 col-lg-3 flex"
                                                         >
                                                             <label
                                                                 for="profile_birth_date"
-                                                                class="form-label d-inline-block my-auto"
+                                                                class="form-label inline-block my-auto"
                                                                 >Birthday</label
                                                             >
                                                         </div>
@@ -417,7 +418,7 @@ watch(
                                                             <input
                                                                 id="profile_birth_date"
                                                                 type="date"
-                                                                class="form-control form-control-sm d-inline-block"
+                                                                class="form-control form-control-sm inline-block"
                                                                 v-model="
                                                                     formUpdateProfile.birth_date
                                                                 "
@@ -454,14 +455,14 @@ watch(
                                     aria-hidden="true"
                                 >
                                     <div class="modal-dialog modal-dialog-centered px-3 px-lg-0">
-                                        <div class="modal-content border-0 shadow-lg rounded-3 overflow-hidden">
-                                            <div class="modal-header bg-light border-bottom py-2.5 px-3">
-                                                <div class="d-flex align-items-center gap-2">
-                                                    <div class="rounded-circle bg-warning-subtle text-warning d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                                        <div class="modal-content border-0 shadow-lg rounded-lg overflow-hidden">
+                                            <div class="modal-header bg-light border-b py-2.5 px-3">
+                                                <div class="flex items-center gap-2">
+                                                    <div class="rounded-full bg-warning-subtle text-warning flex items-center justify-center" style="width: 32px; height: 32px;">
                                                         <i class="bi bi-key-fill"></i>
                                                     </div>
                                                     <div>
-                                                        <h6 class="modal-title fw-bold text-dark mb-0" id="modalUpdatePasswordTitle">
+                                                        <h6 class="modal-title font-bold text-dark mb-0" id="modalUpdatePasswordTitle">
                                                             Ganti Kata Sandi
                                                         </h6>
                                                         <small class="text-secondary" style="font-size: 0.75rem;">
@@ -481,14 +482,14 @@ watch(
                                                 @submit.prevent="handleSubmitUpdatePassword()"
                                             >
                                                 <div class="modal-body p-3 p-md-4">
-                                                    <div class="alert alert-info py-2 px-3 small d-flex align-items-start gap-2 mb-3 rounded-2">
+                                                    <div class="alert alert-info py-2 px-3 small flex items-start gap-2 mb-3 rounded-2">
                                                         <i class="bi bi-info-circle-fill text-info mt-0.5"></i>
                                                         <span>Pastikan kata sandi baru Anda minimal 8 karakter dan belum pernah digunakan sebelumnya.</span>
                                                     </div>
 
                                                     <!-- Old Password -->
                                                     <div class="mb-3">
-                                                        <label for="old_password" class="form-label small fw-semibold text-secondary mb-1">
+                                                        <label for="old_password" class="form-label small font-semibold text-secondary mb-1">
                                                             Kata Sandi Saat Ini <span class="text-danger">*</span>
                                                         </label>
                                                         <div class="input-group">
@@ -517,7 +518,7 @@ watch(
 
                                                     <!-- New Password -->
                                                     <div class="mb-3">
-                                                        <label for="password" class="form-label small fw-semibold text-secondary mb-1">
+                                                        <label for="password" class="form-label small font-semibold text-secondary mb-1">
                                                             Kata Sandi Baru <span class="text-danger">*</span>
                                                         </label>
                                                         <div class="input-group">
@@ -546,7 +547,7 @@ watch(
 
                                                     <!-- Confirm Password -->
                                                     <div class="mb-2">
-                                                        <label for="password_confirmation" class="form-label small fw-semibold text-secondary mb-1">
+                                                        <label for="password_confirmation" class="form-label small font-semibold text-secondary mb-1">
                                                             Konfirmasi Kata Sandi Baru <span class="text-danger">*</span>
                                                         </label>
                                                         <div class="input-group">
@@ -573,7 +574,7 @@ watch(
                                                         <InputError :message="formUpdatePassword.errors.password_confirmation" class="mt-1" />
                                                     </div>
                                                 </div>
-                                                <div class="modal-footer bg-light py-2 px-3 border-top d-flex justify-content-end gap-2">
+                                                <div class="modal-footer bg-light py-2 px-3 border-t flex justify-end gap-2">
                                                     <button
                                                         type="button"
                                                         class="btn btn-sm btn-outline-secondary px-3"
@@ -583,7 +584,7 @@ watch(
                                                     </button>
                                                     <button
                                                         type="submit"
-                                                        class="btn btn-sm btn-primary px-3 d-inline-flex align-items-center gap-1.5"
+                                                        class="btn btn-sm btn-primary px-3 inline-flex items-center gap-1.5"
                                                         :disabled="formUpdatePassword.processing"
                                                     >
                                                         <span
@@ -601,10 +602,10 @@ watch(
                                     </div>
                                 </div>
                             </div>
-                            <div class="row gx-3 justify-content-center">
-                                <div class="col-12 col-sm-5 col-lg-5 d-flex">
+                            <div class="row gx-3 justify-center">
+                                <div class="col-12 col-sm-5 col-lg-5 flex">
                                     <div
-                                        class="profile-photo-card position-relative mx-3 mt-3 mb-2 mx-sm-0 ms-sm-3 mb-sm-3 w-100"
+                                        class="profile-photo-card relative mx-3 mt-3 mb-2 mx-sm-0 ms-sm-3 mb-sm-3 w-full"
                                     >
                                         <img
                                             :src="
@@ -613,7 +614,7 @@ watch(
                                                     'example.png')
                                             "
                                             alt="image"
-                                            class="img-fluid w-100 h-100 object-fit-cover rounded border-secondary-subtle border shadow placeholder"
+                                            class="img-fluid w-full h-full object-fit-cover rounded border-secondary-subtle border shadow placeholder"
                                             @load="showImage"
                                             style="min-height: 200px"
                                         />
@@ -643,7 +644,7 @@ watch(
                                             @click="
                                                 triggerFileUploadProfileImage()
                                             "
-                                            class="btn btn-sm btn-primary border-0 shadow rounded-5 position-absolute inset-e-0 bottom-0 me-2 mb-2"
+                                            class="btn btn-sm btn-primary border-0 shadow rounded-2xl absolute inset-e-0 bottom-0 me-2 mb-2"
                                         >
                                             <i class="bi bi-camera"></i>
                                         </button>
@@ -651,7 +652,7 @@ watch(
                                         <input
                                             ref="inputProfileImageRef"
                                             type="file"
-                                            class="d-none"
+                                            class="hidden"
                                             @change="
                                                 handleFileUploadProfileImage
                                             "
@@ -659,9 +660,9 @@ watch(
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-7 col-lg-7 px-4 px-sm-3 pb-3 pb-sm-0">
-                                    <div class="d-flex">
+                                    <div class="flex">
                                         <i
-                                            class="bi bi-person text-secondary d-lg-none fs-5 me-3 mt-1"
+                                            class="bi bi-person text-secondary lg:hidden fs-5 me-3 mt-1"
                                         ></i>
                                         <div class="">
                                             <p
@@ -675,9 +676,9 @@ watch(
                                             </p>
                                         </div>
                                     </div>
-                                    <div class="d-flex">
+                                    <div class="flex">
                                         <i
-                                            class="bi bi-person-badge text-secondary d-lg-none fs-5 me-3 mt-1"
+                                            class="bi bi-person-badge text-secondary lg:hidden fs-5 me-3 mt-1"
                                         ></i>
                                         <div>
                                             <p
@@ -691,9 +692,9 @@ watch(
                                             </p>
                                         </div>
                                     </div>
-                                    <div class="d-flex">
+                                    <div class="flex">
                                         <i
-                                            class="bi bi-envelope-at text-secondary d-lg-none fs-5 me-3 mt-1"
+                                            class="bi bi-envelope-at text-secondary lg:hidden fs-5 me-3 mt-1"
                                         ></i>
                                         <div>
                                             <p
@@ -707,9 +708,9 @@ watch(
                                             </p>
                                         </div>
                                     </div>
-                                    <div class="d-flex">
+                                    <div class="flex">
                                         <i
-                                            class="bi bi-whatsapp text-secondary d-lg-none fs-5 me-3 mt-1"
+                                            class="bi bi-whatsapp text-secondary lg:hidden fs-5 me-3 mt-1"
                                         ></i>
                                         <div>
                                             <p
@@ -725,10 +726,10 @@ watch(
                                                         profile.phone.slice(1)
                                                     "
                                                     target="_blank"
-                                                    class="text-decoration-none text-primary"
+                                                    class="no-underline text-primary"
                                                 >
                                                     <i
-                                                        class="bi bi-whatsapp d-none d-lg-inline"
+                                                        class="bi bi-whatsapp hidden d-lg-inline"
                                                     ></i>
                                                     {{ profile.phone }}
                                                 </a>
@@ -736,10 +737,10 @@ watch(
                                             <p class="text-muted small" v-else>Belum diatur</p>
                                         </div>
                                     </div>
-                                    <div v-if="auth_user.roles_id == 99 || auth_user.id == profile.id" class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top">
+                                    <div v-if="auth_user.roles_id == 99 || auth_user.id == profile.id" class="flex flex-wrap gap-2 mt-4 pt-3 border-t">
                                         <button
                                             type="button"
-                                            class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1.5 px-3 py-1.5 rounded-2"
+                                            class="btn btn-sm btn-outline-primary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2"
                                             @click="showUpdateProfileModal(true)"
                                         >
                                             <i class="bi bi-pencil-square"></i>
@@ -747,7 +748,7 @@ watch(
                                         </button>
                                         <button
                                             type="button"
-                                            class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1.5 px-3 py-1.5 rounded-2"
+                                            class="btn btn-sm btn-outline-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2"
                                             @click="showUpdatePasswordModal(true)"
                                         >
                                             <i class="bi bi-key-fill text-warning"></i>
@@ -761,18 +762,18 @@ watch(
                         <!-- Card Keamanan Akun / Ganti Password -->
                         <div
                             v-if="auth_user.roles_id == 99 || auth_user.id == profile.id"
-                            class="card mt-3 border-0 shadow-sm rounded-3 p-3 p-md-4 bg-white"
+                            class="card mt-3 border-0 shadow-sm rounded-lg p-3 p-md-4 bg-white"
                         >
-                            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
-                                <h6 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b">
+                                <h6 class="font-bold text-dark mb-0 flex items-center gap-2">
                                     <i class="bi bi-shield-lock-fill text-primary"></i>
                                     Keamanan Akun & Kata Sandi
                                 </h6>
-                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2.5 py-1 small">
+                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-full px-2.5 py-1 small">
                                     Keamanan
                                 </span>
                             </div>
-                            <div class="row align-items-center g-3">
+                            <div class="row items-center g-3">
                                 <div class="col-12 col-md-8">
                                     <p class="small text-secondary mb-0">
                                         Ganti kata sandi secara berkala untuk menjaga akun Anda tetap aman. Kata sandi minimal 8 karakter dengan kombinasi huruf besar, huruf kecil, dan angka.
@@ -781,7 +782,7 @@ watch(
                                 <div class="col-12 col-md-4 text-md-end">
                                     <button
                                         type="button"
-                                        class="btn btn-primary btn-sm d-inline-flex align-items-center gap-2 px-3 py-2 rounded-2 fw-semibold shadow-2xs"
+                                        class="btn btn-primary btn-sm inline-flex items-center gap-2 px-3 py-2 rounded-2 font-semibold shadow-2xs"
                                         @click="showUpdatePasswordModal(true)"
                                     >
                                         <i class="bi bi-key-fill"></i>
@@ -809,10 +810,10 @@ watch(
                                     v-if="section === 'logbook'"
                                 >
                                     <div
-                                        class="d-flex "
+                                        class="flex"
                                     >
                                         <span
-                                            class="w-100 text-primary-emphasis h5"
+                                            class="w-full text-primary-emphasis h5"
                                         >
                                             <i
                                                 class="bi bi-journal-bookmark me-2 fs-6"
@@ -930,7 +931,7 @@ watch(
                                         <div class="mt-2">
                                             <div class="form-floating">
                                                 <textarea
-                                                    class="form-control border-0 border-bottom"
+                                                    class="form-control border-0 border-b"
                                                     id="logbook_description"
                                                     style="height: 84px"
                                                     v-model="
@@ -953,27 +954,27 @@ watch(
                                         <div class="mt-3">
                                             <button
                                                 type="submit"
-                                                class="btn btn-sm btn-primary w-100"
+                                                class="btn btn-sm btn-primary w-full"
                                             >
                                                 {{ "Add Logbook" }}
                                             </button>
                                         </div>
                                     </form>
-                                    <div class="mt-2 pt-2 border-top">
-                                        <div class="d-flex align-items-center justify-content-between">
+                                    <div class="mt-2 pt-2 border-t">
+                                        <div class="flex items-center justify-between">
                                             <button
                                                 type="button"
-                                                class="btn btn-sm border-0 text-primary text-decoration-none p-0 d-flex align-items-center gap-1"
+                                                class="btn btn-sm border-0 text-primary no-underline p-0 flex items-center gap-1"
                                                 style="font-size: 0.78rem"
                                                 @click="isLogbookOpen = !isLogbookOpen"
                                             >
                                                 <i class="bi bi-journal-text fs-6"></i>
-                                                <span class="fw-semibold">
+                                                <span class="font-semibold">
                                                     {{ auth_user.id == profile.id ? "check my logbook" : "check logbook" }}
                                                 </span>
                                                 <span
                                                     v-if="logbook_list && logbook_list.length > 0"
-                                                    class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle ms-1"
+                                                    class="badge rounded-full bg-primary-subtle text-primary border border-primary-subtle ms-1"
                                                     style="font-size: 0.68rem"
                                                 >
                                                     {{ logbook_list.length }}
@@ -997,13 +998,13 @@ watch(
                                         <transition name="fade">
                                             <div
                                                 v-show="isLogbookOpen"
-                                                class="mt-2 pt-2 border-top"
+                                                class="mt-2 pt-2 border-t"
                                             >
                                                 <!-- 1. Akses Halaman Logbook per Program -->
                                                 <div class="mb-3">
-                                                    <div class="d-flex align-items-center justify-content-between mb-1">
+                                                    <div class="flex items-center justify-between mb-1">
                                                         <span
-                                                            class="text-secondary fw-semibold"
+                                                            class="text-secondary font-semibold"
                                                             style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px;"
                                                         >
                                                             <i class="bi bi-folder2-open me-1"></i>Halaman Logbook Program
@@ -1011,34 +1012,34 @@ watch(
                                                     </div>
                                                     <div
                                                         v-if="program_list && program_list.length > 0"
-                                                        class="d-flex flex-column gap-1"
+                                                        class="flex flex-col gap-1"
                                                     >
                                                         <a
                                                             v-for="program in program_list"
                                                             :key="program.id"
                                                             :href="`/seeo/staff/program/${program.program_id}/logbook/${profile.id}`"
-                                                            class="d-flex align-items-center justify-content-between p-2 rounded-2 border bg-light text-decoration-none text-body"
+                                                            class="flex items-center justify-between p-2 rounded-2 border bg-light no-underline text-body"
                                                             style="font-size: 0.78rem;"
                                                         >
-                                                            <div class="d-flex align-items-center text-truncate me-2">
-                                                                <i class="bi bi-kanban text-primary me-2 flex-shrink-0"></i>
-                                                                <span class="fw-medium text-dark text-truncate">{{ program.program?.name ?? ('Program #' + program.program_id) }}</span>
-                                                                <span class="text-secondary mx-1 fw-light">as</span>
-                                                                <span class="text-primary fw-medium text-truncate">{{ program.title }}</span>
+                                                            <div class="flex items-center truncate me-2">
+                                                                <i class="bi bi-kanban text-primary me-2 shrink-0"></i>
+                                                                <span class="font-medium text-dark truncate">{{ program.program?.name ?? ('Program #' + program.program_id) }}</span>
+                                                                <span class="text-secondary mx-1 font-light">as</span>
+                                                                <span class="text-primary font-medium truncate">{{ program.title }}</span>
                                                             </div>
-                                                            <i class="bi bi-box-arrow-up-right text-primary flex-shrink-0" style="font-size: 0.72rem"></i>
+                                                            <i class="bi bi-box-arrow-up-right text-primary shrink-0" style="font-size: 0.72rem"></i>
                                                         </a>
                                                     </div>
-                                                    <div v-else class="text-muted fst-italic py-1" style="font-size: 0.75rem">
+                                                    <div v-else class="text-muted italic py-1" style="font-size: 0.75rem">
                                                         Belum terdaftar pada program apapun.
                                                     </div>
                                                 </div>
 
                                                 <!-- 2. Riwayat Logbook Terbaru -->
                                                 <div>
-                                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                                    <div class="flex items-center justify-between mb-2">
                                                         <span
-                                                            class="text-secondary fw-semibold"
+                                                            class="text-secondary font-semibold"
                                                             style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px;"
                                                         >
                                                             <i class="bi bi-clock-history me-1"></i>Riwayat Logbook
@@ -1054,7 +1055,7 @@ watch(
 
                                                     <div
                                                         v-if="logbook_list && logbook_list.length > 0"
-                                                        class="d-flex flex-column gap-2"
+                                                        class="flex flex-col gap-2"
                                                         style="max-height: 380px; overflow-y: auto;"
                                                     >
                                                         <div
@@ -1062,8 +1063,8 @@ watch(
                                                             :key="log.id"
                                                             class="card border border-light-subtle bg-white p-2 rounded-2 shadow-xs"
                                                         >
-                                                            <div class="d-flex justify-content-between align-items-start mb-1">
-                                                                <div class="d-flex align-items-center gap-1 flex-wrap">
+                                                            <div class="flex justify-between items-start mb-1">
+                                                                <div class="flex items-center gap-1 flex-wrap">
                                                                     <span
                                                                         class="badge bg-primary-subtle text-primary border border-primary-subtle"
                                                                         style="font-size: 0.68rem"
@@ -1085,14 +1086,14 @@ watch(
                                                                         <i class="bi bi-clock me-1"></i>Pending
                                                                     </span>
                                                                 </div>
-                                                                <small class="text-muted flex-shrink-0 ms-1" style="font-size: 0.7rem">
+                                                                <small class="text-muted shrink-0 ms-1" style="font-size: 0.7rem">
                                                                     <i class="bi bi-calendar3 me-1"></i>{{ formatDateOnly(log.date_time) }}
                                                                 </small>
                                                             </div>
 
-                                                            <div class="d-flex gap-2 align-items-start mt-1">
+                                                            <div class="flex gap-2 items-start mt-1">
                                                                 <!-- Thumbnail with click to preview modal -->
-                                                                <div v-if="log.image" class="flex-shrink-0">
+                                                                <div v-if="log.image" class="shrink-0">
                                                                     <img
                                                                         :src="`/storage/images/log/${log.program_id}/${log.image}`"
                                                                         alt="Foto Logbook"
@@ -1102,17 +1103,17 @@ watch(
                                                                         title="Klik untuk melihat foto lebih besar"
                                                                     />
                                                                 </div>
-                                                                <div class="flex-grow-1 text-wrap" style="min-width: 0;">
+                                                                <div class="grow text-wrap" style="min-width: 0;">
                                                                     <p class="mb-1 text-dark" style="font-size: 0.78rem; line-height: 1.35; white-space: pre-line">
                                                                         {{ log.title || '(Tanpa keterangan kegiatan)' }}
                                                                     </p>
                                                                 </div>
                                                             </div>
 
-                                                            <div class="d-flex justify-content-end mt-1 pt-1 border-top border-light">
+                                                            <div class="flex justify-end mt-1 pt-1 border-t border-light">
                                                                 <a
                                                                     :href="`/seeo/staff/program/${log.program_id}/logbook/${profile.id}`"
-                                                                    class="text-primary text-decoration-none fw-medium d-inline-flex align-items-center"
+                                                                    class="text-primary no-underline font-medium inline-flex items-center"
                                                                     style="font-size: 0.7rem"
                                                                 >
                                                                     <span>Buka halaman program</span>
@@ -1123,7 +1124,7 @@ watch(
                                                     </div>
 
                                                     <div v-else class="alert alert-light border text-center py-3 my-1 rounded-2">
-                                                        <i class="bi bi-journal-x text-muted fs-3 d-block mb-1"></i>
+                                                        <i class="bi bi-journal-x text-muted fs-3 block mb-1"></i>
                                                         <p class="mb-0 text-muted" style="font-size: 0.78rem">
                                                             Belum ada catatan logbook yang diunggah.
                                                         </p>
@@ -1146,10 +1147,10 @@ watch(
                                     v-if="section === 'iwp'"
                                 >
                                     <div
-                                        class="d-flex "
+                                        class="flex"
                                     >
                                         <span
-                                            class="w-100 text-primary-emphasis h5"
+                                            class="w-full text-primary-emphasis h5"
                                         >
                                             <i
                                                 class="bi bi-journal-text me-2 fs-6"
@@ -1204,7 +1205,7 @@ watch(
                                             </span>
                                         </div>
                                     </div>
-                                    <div class="mt-2 d-flex">
+                                    <div class="mt-2 flex">
                                         <span
                                             class="text-secondary me-2"
                                             style="font-size: 0.8rem"
@@ -1245,7 +1246,7 @@ watch(
                                         "
                                     >
                                         <div
-                                            class="mt-3 border-top border-primary"
+                                            class="mt-3 border-t border-primary"
                                         >
                                             <div class="form-floating">
                                                 <select
@@ -1275,7 +1276,7 @@ watch(
                                                             ? contribution?.months
                                                             : 0)"
                                                         :value="month"
-                                                        class="position-relative"
+                                                        class="relative"
                                                     >
                                                         {{
                                                             month +
@@ -1326,7 +1327,7 @@ watch(
                                                 "
                                             />
                                         </div>
-                                        <div class="mt-2 d-flex">
+                                        <div class="mt-2 flex">
                                             <span
                                                 class="ms-auto text-secondary"
                                                 >{{ "Price : " }}</span
@@ -1341,7 +1342,7 @@ watch(
                                         <div class="mt-3">
                                             <button
                                                 type="submit"
-                                                class="btn btn-sm btn-primary w-100"
+                                                class="btn btn-sm btn-primary w-full"
                                             >
                                                 {{ "Add Contribution" }}
                                             </button>
@@ -1364,7 +1365,7 @@ watch(
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content shadow border-0">
                 <div class="modal-header py-2 ps-3 pe-2 bg-light">
-                    <span class="modal-title fs-6 fw-semibold text-primary-emphasis">
+                    <span class="modal-title fs-6 font-semibold text-primary-emphasis">
                         <i class="bi bi-image me-2 text-primary"></i>Foto Dokumentasi Logbook
                     </span>
                     <button
@@ -1384,7 +1385,7 @@ watch(
                         alt="Foto Logbook"
                     />
                 </div>
-                <div class="modal-footer py-2 px-3 d-flex justify-content-between">
+                <div class="modal-footer py-2 px-3 flex justify-between">
                     <a
                         v-if="selectedLogbookImage"
                         :href="selectedLogbookImage"

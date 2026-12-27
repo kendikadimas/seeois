@@ -101,7 +101,6 @@ class UserController extends Controller
             'errors' => session('errors') ? session('errors')->getBag('default')->getMessages() : [],
         ];
         return Inertia::render('Staff/SEEO/Employee', $data);
-        // return view('pages.staff.roles', $data);
     }
 
     /**

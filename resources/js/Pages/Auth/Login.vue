@@ -3,34 +3,34 @@
     <Head title="Login - SEEO" />
 
     <div class="container-fluid g-0 auth-shell">
-        <div class="row g-0 vh-100">
-            <div class="col-lg-6 d-none d-lg-flex flex-column justify-content-center align-items-center bg-primary bg-gradient text-white p-5">
+        <div class="row g-0 h-screen">
+            <div class="col-lg-6 hidden lg:flex flex-col justify-center items-center bg-primary bg-gradient text-white p-5">
                 <div class="text-center" style="max-width: 450px;">
-                    <div class="mb-4 d-flex ">
-                        <div class="mx-auto d-flex align-items-center justify-content-center bg-white bg-opacity-25 rounded-circle shadow-lg" style="width: 130px; height: 130px;">
-                            <img :src="$imageUrl('compro/logo.png')" alt="SEEO Logo" class="rounded-circle" style="width: 90px; height: 90px;">
+                    <div class="mb-4 flex">
+                        <div class="mx-auto flex items-center justify-center bg-white bg-opacity-25 rounded-full shadow-lg" style="width: 130px; height: 130px;">
+                            <img :src="$imageUrl('compro/logo.png')" alt="SEEO Logo" class="rounded-full" style="width: 90px; height: 90px;">
                         </div>
                     </div>
                     
-                    <h1 class="display-4 fw-bolder mb-3">SIS v{{ $page.props.app?.version || '6.0' }}</h1>
-                    <h2 class="h3 fw-light mb-4">SEEO INFORMATION SYSTEM</h2>
+                    <h1 class="display-4 font-extrabold mb-3">SIS v{{ $page.props.app?.version || '6.0' }}</h1>
+                    <h2 class="h3 font-light mb-4">SEEO INFORMATION SYSTEM</h2>
                 </div>
             </div>
 
-            <div class="col-lg-6 d-flex flex-column justify-content-center align-items-center bg-light p-4 p-lg-5">
+            <div class="col-lg-6 flex flex-col justify-center items-center bg-light p-4 p-lg-5">
                 
-                <div class="card shadow-lg border-0 rounded-4" style="width: 100%; max-width: 450px;">
+                <div class="card shadow-lg border-0 rounded-xl" style="width: 100%; max-width: 450px;">
                     <div class="card-body p-4 p-lg-5">
                         
                         <div class="text-center mb-4">
-                            <div class="d-lg-none mb-4">
+                            <div class="lg:hidden mb-4">
                                 <img :src="$imageUrl('compro/logo.png')" alt="SEEO Logo" style="width: 70px; height: 70px;">
                             </div>
-                            <h2 class="h3 fw-bold mb-2">Masuk ke Akun</h2>
+                            <h2 class="h3 font-bold mb-2">Masuk ke Akun</h2>
                             <p class="text-muted">Selamat datang kembali!</p>
                         </div>
 
-                        <div v-if="props.notif || props.status" class="alert alert-success d-flex align-items-center gap-2 mb-3 shadow-sm rounded-3 py-2 px-3 small">
+                        <div v-if="props.notif || props.status" class="alert alert-success flex items-center gap-2 mb-3 shadow-sm rounded-lg py-2 px-3 small">
                             <i class="bi bi-check-circle-fill text-success fs-5"></i>
                             <div>{{ props.notif?.message || props.status }}</div>
                         </div>
@@ -50,7 +50,7 @@
                                 <InputError :message="form_login.errors.email" class="mt-1" />
                             </div>
 
-                            <div class="mb-3 form-floating position-relative">
+                            <div class="mb-3 form-floating relative">
                                 <input
                                     id="password"
                                     :type="showPassword ? 'text' : 'password'"
@@ -64,7 +64,7 @@
                                 <button
                                     type="button"
                                     @click="togglePasswordVisibility"
-                                    class="btn btn-outline-secondary position-absolute top-50 end-0 translate-middle-y me-2 border-0"
+                                    class="btn btn-outline-secondary absolute top-50 end-0 translate-middle-y me-2 border-0"
                                     style="z-index:2;"
                                 >
                                     <svg v-if="!showPassword" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/></svg>
@@ -73,7 +73,7 @@
                                 <InputError :message="form_login.errors.password" class="mt-1" />
                             </div>
                             
-                            <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="flex justify-between items-center mb-4">
                                 <div class="form-check">
                                     <Checkbox
                                         id="remember_me"
@@ -86,13 +86,13 @@
                                 </div>
                                 <a 
                                     href="/forgot-password" 
-                                    class="text-primary text-decoration-none"
+                                    class="text-primary no-underline"
                                 >
                                     Lupa kata sandi?
                                 </a>
                             </div>
 
-                            <div class="d-grid mb-3">
+                            <div class="grid mb-3">
                                 <button
                                     type="submit"
                                     :disabled="form_login.processing"
@@ -105,17 +105,17 @@
                             </div>
                         </form>
                         
-                        <div class="d-flex align-items-center my-3">
-                            <hr class="flex-grow-1">
+                        <div class="flex items-center my-3">
+                            <hr class="grow">
                             <span class="mx-2 text-muted small">Atau</span>
-                            <hr class="flex-grow-1">
+                            <hr class="grow">
                         </div>
                         
-                        <div class="d-grid mb-3">
+                        <div class="grid mb-3">
                             <button 
                                 type="button"
                                 @click="handleGoogleLogin"
-                                class="btn btn-outline-dark btn-lg d-flex justify-content-center align-items-center"
+                                class="btn btn-outline-dark btn-lg flex justify-center items-center"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-google me-2" viewBox="0 0 16 16">
                                     <path d="M15.545 6.558a9.42 9.42 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.689 7.689 0 0 1 5.352 2.082l-2.284 2.284A4.347 4.347 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.792 4.792 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.702 3.702 0 0 0 1.599-2.431H8v-3.08h7.545z"/>
@@ -128,16 +128,16 @@
                             Belum punya akun?
                             <a 
                                 href="/register" 
-                                class="fw-bold text-primary text-decoration-none"
+                                class="font-bold text-primary no-underline"
                             >
                                 Daftar sekarang
                             </a>
                         </div>
                         
-                        <!-- <div class="text-center border-top pt-3">
+                        <!-- <div class="text-center border-t pt-3">
                             <Link 
                                 href="/" 
-                                class="text-muted text-decoration-none"
+                                class="text-muted no-underline"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left me-1" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>

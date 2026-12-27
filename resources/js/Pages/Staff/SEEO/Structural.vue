@@ -1,4 +1,5 @@
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from "@/Layouts/StaffLayout.vue";
 import InputError from "@/Components/InputError.vue";
 import Notif from "@/Components/Notif.vue";
@@ -86,8 +87,6 @@ function handleNewDepartment() {
 }
 
 function handleUpdateDepartment() {
-    console.log(form_update_department);
-
     form_update_department.post(
         `/seeo/staff/department/update/${active_department.value.id}`,
         {
@@ -124,7 +123,7 @@ function handleDeleteDepartment() {
 function showNewDepartmentModal(is_show) {
     if (modalNewDepartment.value == null) {
         const modal = document.getElementById("newDepartmentModal");
-        modalNewDepartment.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalNewDepartment.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalNewDepartment.value.show();
@@ -137,7 +136,7 @@ function showUpdateDepartmentModal(is_show) {
     if (modalUpdateDepartmentRef.value == null) {
         const modal = document.getElementById("updateDepartmentModal");
         modalUpdateDepartmentRef.value =
-            bootstrap.Modal.getOrCreateInstance(modal);
+            Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalUpdateDepartmentRef.value.show();
@@ -150,7 +149,7 @@ function showDeleteDepartmentModal(is_show) {
     if (modalDeleteDepartmentRef.value == null) {
         const modal = document.getElementById("deleteDepartmentModal");
         modalDeleteDepartmentRef.value =
-            bootstrap.Modal.getOrCreateInstance(modal);
+            Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalDeleteDepartmentRef.value.show();
@@ -246,14 +245,14 @@ watch(
             <div class="row mt-4">
                 <div class="col-12">
                     <div class="card shadow-sm p-lg-3 p-2">
-                        <div class="d-flex">
+                        <div class="flex">
                             <span
                                 class="text-primary pe-3 me-3 my-auto"
                                 >{{ "Filter" }}</span
                             >
                             <button
                                 @click="handleSubmitFilter('name')"
-                                class="btn text-nowrap btn-sm btn-outline-secondary border-1 rounded-2 border-secondary-subtle py-0"
+                                class="btn whitespace-nowrap btn-sm btn-outline-secondary border-1 rounded-2 border-secondary-subtle py-0"
                             >
                                 {{ "Name" }}
                                 <i
@@ -289,7 +288,7 @@ watch(
                             <!-- New Department -->
                             <button
                                 v-if="canManageOrganization"
-                                class="ms-2 btn btn-sm btn-primary rounded-pill px-3 text-nowrap"
+                                class="ms-2 btn btn-sm btn-primary rounded-full px-3 whitespace-nowrap"
                                 @click="showNewDepartmentModal(true)"
                             >
                                 <i class="bi bi-plus-lg me-1"></i>
@@ -307,18 +306,18 @@ watch(
                         style="cursor: pointer;"
                         @click="$inertia.visit(`/seeo/staff/department/${item.id}`)"
                     >
-                        <div class="d-flex">
+                        <div class="flex">
                             <div class="" style="font-size: 0.8rem">
-                                <span class="text-secondary d-block mb-1">
+                                <span class="text-secondary block mb-1">
                                     <i class="bi bi-person-badge me-1"></i>
                                     {{ item.manager?.name || 'Manajer belum ditentukan' }}
                                 </span>
-                                <span class="h5 text-primary-emphasis d-block card-title">
+                                <span class="h5 text-primary-emphasis block card-title">
                                     <i class="bi bi-building me-2"></i>
                                     {{ "Department " + item.name }}
                                 </span>
                             </div>
-                            <div class="ms-auto mb-auto d-flex" style="z-index: 10; position: relative;">
+                            <div class="ms-auto mb-auto flex" style="z-index: 10; position: relative;">
                                 <button
                                     class="border-0 btn btn-sm btn-outline-secondary"
                                     v-if="canManageOrganization"
@@ -335,7 +334,7 @@ watch(
                                     <i class="bi bi-pencil"></i>
                                 </button>
                                 <div
-                                    class="border-start border-secondary border-2 mx-1 my-1"
+                                    class="border-l border-secondary border-2 mx-1 my-1"
                                     v-if="canManageOrganization"
                                 ></div>
                                 <button
@@ -356,12 +355,12 @@ watch(
                     </div>
                 </div>
                 <div v-if="!department_list?.length" class="col-12">
-                    <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card border-0 shadow-sm rounded-xl">
                         <div class="card-body text-center py-5">
                             <i class="bi bi-building display-5 text-primary opacity-50"></i>
-                            <h5 class="fw-bold mt-3">Belum ada departemen</h5>
+                            <h5 class="font-bold mt-3">Belum ada departemen</h5>
                             <p class="text-muted">Tambahkan departemen agar staf dan program kerja dapat dikelompokkan dengan jelas.</p>
-                            <button v-if="canManageOrganization" type="button" class="btn btn-primary rounded-pill px-4" @click="showNewDepartmentModal(true)">
+                            <button v-if="canManageOrganization" type="button" class="btn btn-primary rounded-full px-4" @click="showNewDepartmentModal(true)">
                                 <i class="bi bi-plus-circle me-2"></i>Tambah Departemen Pertama
                             </button>
                         </div>
@@ -396,11 +395,11 @@ watch(
                 </div>
                 <form @submit.prevent="handleNewDepartment()">
                     <div class="modal-body bg-light">
-                        <div class="row justify-content-center">
+                        <div class="row justify-center">
                             <div class="col-4 col-lg-3">
                                 <label
                                     for="department_name"
-                                    class="form-label d-inline-block"
+                                    class="form-label inline-block"
                                     >{{ "Name" }}</label
                                 >
                             </div>
@@ -427,17 +426,17 @@ watch(
                                 />
                             </div>
                         </div>
-                        <div class="row justify-content-center mt-2">
+                        <div class="row justify-center mt-2">
                             <div class="col-4 col-lg-3">
                                 <label
                                     for="stand_pic"
-                                    class="form-label d-inline-block"
+                                    class="form-label inline-block"
                                     >{{ "Manager" }}</label
                                 >
                             </div>
                             <div class="col-8 col-lg-7">
                                 <VueSelect
-                                    class="bg-white text-nowrap"
+                                    class="bg-white whitespace-nowrap"
                                     :options="staff_list"
                                     label="name"
                                     :reduce="(staff) => staff.id"
@@ -480,7 +479,7 @@ watch(
                     >
                         <i class="bi bi-building-gear me-2"></i>
                         {{ "Update " + active_department?.name }}
-                        <span class="d-none d-lg-inline">{{
+                        <span class="hidden d-lg-inline">{{
                             "Department"
                         }}</span>
                     </span>
@@ -495,7 +494,7 @@ watch(
                 </div>
                 <form @submit.prevent="handleUpdateDepartment()">
                     <div class="modal-body bg-light">
-                        <div class="row justify-content-center mt-0">
+                        <div class="row justify-center mt-0">
                             <div class="col-4 col-lg-3">
                                 <label
                                     for="edit_department_name"
@@ -519,17 +518,17 @@ watch(
                                 />
                             </div>
                         </div>
-                        <div class="row justify-content-center mt-2">
+                        <div class="row justify-center mt-2">
                             <div class="col-4 col-lg-3">
                                 <label
                                     for="edit_department_manager"
-                                    class="form-label d-inline-block"
+                                    class="form-label inline-block"
                                     >Manager</label
                                 >
                             </div>
                             <div class="col-8 col-lg-7">
                                 <VueSelect
-                                    class="bg-white text-nowrap"
+                                    class="bg-white whitespace-nowrap"
                                     :options="staff_list"
                                     label="name"
                                     :reduce="(staff) => staff.id"
@@ -575,7 +574,7 @@ watch(
                     >
                         <i class="bi bi-building-exclamation me-2"></i>
                         {{ "Delete " + active_department?.name }}
-                        <span class="d-none d-lg-inline">Department</span>
+                        <span class="hidden d-lg-inline">Department</span>
                     </span>
                     <button
                         type="button"
@@ -588,7 +587,7 @@ watch(
                 </div>
                 <form @submit.prevent="handleDeleteDepartment()">
                     <div class="modal-body bg-light">
-                        <div class="row justify-content-center">
+                        <div class="row justify-center">
                             <div class="col-12 col-lg-10">
                                 <p class="m-0" style="text-align: justify">
                                     {{
@@ -599,20 +598,20 @@ watch(
                                 </p>
                             </div>
                         </div>
-                        <div class="row justify-content-center mt-2">
-                            <div class="col-lg-10 col-11 border-bottom">
-                                <span class="d-block text-center">
+                        <div class="row justify-center mt-2">
+                            <div class="col-lg-10 col-11 border-b">
+                                <span class="block text-center">
                                     <label for="password"
                                         >Password Needed to Authorize</label
                                     >
                                 </span>
                             </div>
                         </div>
-                        <div class="row justify-content-center mt-2">
+                        <div class="row justify-center mt-2">
                             <div class="col-3 col-lg-3">
                                 <label
                                     for="pic"
-                                    class="form-label d-inline-block"
+                                    class="form-label inline-block"
                                     >Password</label
                                 >
                             </div>

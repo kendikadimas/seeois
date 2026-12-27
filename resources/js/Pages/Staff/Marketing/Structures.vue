@@ -1,4 +1,5 @@
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import { Head, useForm, usePage } from '@inertiajs/vue3';
 import { ref, onMounted, nextTick, onBeforeUnmount } from 'vue';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
@@ -127,8 +128,8 @@ function deleteStructure(id) {
 onMounted(async () => {
     await nextTick();
     const modalEl = document.getElementById('structureModal');
-    if (modalEl && typeof window.bootstrap !== 'undefined') {
-        modalInstance.value = new window.bootstrap.Modal(modalEl);
+    if (modalEl && typeof document !== 'undefined') {
+        modalInstance.value = new Modal(modalEl);
     }
     
     const pageProps = usePage().props;
@@ -146,10 +147,10 @@ onBeforeUnmount(clearPhotoPreview);
         <template #header> Manajemen Struktur (Marketing) </template>
         
         <div class="container-fluid p-4">
-            <div class="card shadow-sm border-0 rounded-4">
-                <div class="card-header bg-white border-bottom py-3 d-flex flex-wrap gap-3 justify-content-between align-items-center">
+            <div class="card shadow-sm border-0 rounded-xl">
+                <div class="card-header bg-white border-b py-3 flex flex-wrap gap-3 justify-between items-center">
                     <div>
-                        <h5 class="mb-1 fw-bold">Data Struktur Organisasi</h5>
+                        <h5 class="mb-1 font-bold">Data Struktur Organisasi</h5>
                         <small class="text-muted">Atur nama, jabatan, urutan tampil, dan foto anggota.</small>
                     </div>
                     <button type="button" class="btn btn-primary shadow-sm" @click="showModal(null)">
@@ -178,12 +179,12 @@ onBeforeUnmount(clearPhotoPreview);
                                         </span>
                                     </td>
                                     <td>
-                                        <div class="d-flex align-items-center">
-                                            <img v-if="item.image_url" :src="item.image_url" class="rounded-circle me-2 object-fit-cover" style="width: 40px; height: 40px;" />
-                                            <div v-else class="rounded-circle bg-light me-2 d-flex justify-content-center align-items-center" style="width: 40px; height: 40px;">
+                                        <div class="flex items-center">
+                                            <img v-if="item.image_url" :src="item.image_url" class="rounded-full me-2 object-fit-cover" style="width: 40px; height: 40px;" />
+                                            <div v-else class="rounded-full bg-light me-2 flex justify-center items-center" style="width: 40px; height: 40px;">
                                                 <i class="bi bi-person text-secondary"></i>
                                             </div>
-                                            <span class="fw-medium">{{ item.name }}</span>
+                                            <span class="font-medium">{{ item.name }}</span>
                                         </div>
                                     </td>
                                     <td>{{ item.role_title }}</td>
@@ -241,7 +242,7 @@ onBeforeUnmount(clearPhotoPreview);
                                     <div class="form-text">Angka kecil tampil lebih dahulu.</div>
                                     <InputError :message="form.errors.order_num" class="mt-1" />
                                 </div>
-                                <div class="col-md-6 d-flex align-items-end">
+                                <div class="col-md-6 flex items-end">
                                     <div class="form-check form-switch pb-2">
                                         <input class="form-check-input" type="checkbox" id="isExec" v-model="form.is_executive">
                                         <label class="form-check-label" for="isExec">Executive (Pimpinan)?</label>
@@ -251,8 +252,8 @@ onBeforeUnmount(clearPhotoPreview);
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Foto Profil <span class="text-muted">(opsional)</span></label>
-                                <div v-if="photoPreviewUrl || currentImageUrl" class="mb-2 d-flex align-items-center gap-3">
-                                    <img :src="photoPreviewUrl || currentImageUrl" alt="Pratinjau foto" class="rounded-circle border object-fit-cover" style="width: 72px; height: 72px;">
+                                <div v-if="photoPreviewUrl || currentImageUrl" class="mb-2 flex items-center gap-3">
+                                    <img :src="photoPreviewUrl || currentImageUrl" alt="Pratinjau foto" class="rounded-full border object-fit-cover" style="width: 72px; height: 72px;">
                                     <small class="text-muted">{{ photoPreviewUrl ? 'Pratinjau foto baru' : 'Foto saat ini' }}</small>
                                 </div>
                                 <input :key="fileInputKey" type="file" class="form-control" @change="handleFileChange" accept="image/jpeg,image/png,image/webp">

@@ -37,6 +37,7 @@ class ShopController extends Controller
         if (Auth::user()) {
             $user = User::find(Auth::user()->id);
             $data += [
+                'customer_points' => (int) ($user->point ?? 0),
                 'customer_voucher' => $user->voucher()->wherePivot('use_date', null)->where('end_date', '>=', Carbon::parse(now())->toDateString())->get() ?? collect([]),
                 'active_order_list' => StandSales::where('customer_id', '=', Auth::user()->id)->where('cashier_id', '=', 0)->orderBy('updated_at', 'desc')->with(['order' => ['menu'], 'stand'])->get(),
                 'finished_order_list' => StandSales::where('customer_id', '=', Auth::user()->id)->where('cashier_id', '>', 0)->orderBy('updated_at', 'desc')->with(['order' => ['menu'], 'stand'])->get(),

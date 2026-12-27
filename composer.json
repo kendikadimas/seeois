@@ -14,11 +14,8 @@
         "intervention/image": "^3.11",
         "intervention/image-laravel": "^1.5",
         "laravel/framework": "^12.0",
-        "laravel/sanctum": "^4.0",
         "laravel/socialite": "^5.16",
         "laravel/tinker": "^2.9",
-        "spatie/image": "^3.8",
-        "spatie/laravel-image-optimizer": "^1.8",
         "tightenco/ziggy": "^2.0",
         "yaza/laravel-google-drive-storage": "^4.1"
     },
@@ -76,7 +73,7 @@
         }
     },
     "config": {
-        "optimize-autoloader": true,
+        "optimize-autoloader": false,
         "preferred-install": "dist",
         "sort-packages": true,
         "allow-plugins": {

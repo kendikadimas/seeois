@@ -1,11 +1,12 @@
 <script setup>
+import { Carousel, Modal } from '@/utils/uiRuntime';
 import StaffLayout from "@/Layouts/StaffLayout.vue";
 import InputError from "@/Components/InputError.vue";
 import Notif from "@/Components/Notif.vue";
 import ModalConfirmation from "@/Components/ModalConfirmation.vue";
 import RoleWorkflowGuideModal from "@/Components/RoleWorkflowGuideModal.vue";
 import { getRoleWorkflow } from "@/utils/roleWorkflows";
-import { Head, useForm, usePage } from "@inertiajs/vue3";
+import { Head, Link, useForm, usePage } from "@inertiajs/vue3";
 import { ref, computed, watch, onMounted, nextTick } from "vue";
 
 const props = defineProps({
@@ -197,17 +198,17 @@ watch(() => props.errors, (newErrors) => {
 
 onMounted(async () => {
     await nextTick();
-    if (typeof window.bootstrap !== 'undefined') {
+    if (typeof document !== 'undefined') {
         const carouselElement = document.getElementById('billboardCarousel');
         if (carouselElement && props.billboard_list?.length > 0) {
-            try { window.bootstrap.Carousel.getOrCreateInstance(carouselElement); } catch(e) { console.error("Carousel Err:", e); }
+            try { Carousel.getOrCreateInstance(carouselElement); } catch(e) { console.error("Carousel Err:", e); }
         }
         const bbModalEl = document.getElementById("setBillboardModal");
-        if (bbModalEl) try { modal_billboard_instance.value = window.bootstrap.Modal.getOrCreateInstance(bbModalEl); } catch(e) {}
+        if (bbModalEl) try { modal_billboard_instance.value = Modal.getOrCreateInstance(bbModalEl); } catch(e) {}
         const attModalEl = document.getElementById("addAttachmentModal");
-        if (attModalEl) try { modal_attachment_instance.value = window.bootstrap.Modal.getOrCreateInstance(attModalEl); } catch(e) {}
+        if (attModalEl) try { modal_attachment_instance.value = Modal.getOrCreateInstance(attModalEl); } catch(e) {}
         const postModalEl = document.getElementById("addPostModal");
-        if (postModalEl) try { modal_post_instance.value = window.bootstrap.Modal.getOrCreateInstance(postModalEl); } catch(e) {}
+        if (postModalEl) try { modal_post_instance.value = Modal.getOrCreateInstance(postModalEl); } catch(e) {}
     }
 });
 </script>
@@ -222,26 +223,26 @@ onMounted(async () => {
         <div class="dashboard-command-center py-2">
             <!-- Ringkasan peran -->
             <section class="hero-role-card card mb-4 overflow-hidden">
-                <div class="card-body p-3 p-md-4 position-relative">
-                    <div class="row align-items-center g-3">
+                <div class="card-body p-3 p-md-4 relative">
+                    <div class="row items-center g-3">
                         <div class="col-12 col-lg-8">
-                            <div class="hero-eyebrow d-flex align-items-center gap-2 mb-2 flex-wrap">
+                            <div class="hero-eyebrow flex items-center gap-2 mb-2 flex-wrap">
                                 <i :class="['bi', currentWorkflow.icon || 'bi-person-check']" aria-hidden="true"></i>
                                 <span>{{ currentWorkflow.title }}</span>
                                 <span aria-hidden="true">·</span>
                                 <span>Periode {{ selectedYear }}</span>
                             </div>
-                            <h2 class="hero-title fw-bold mb-2">
+                            <h2 class="hero-title font-bold mb-2">
                                 Selamat bekerja, {{ auth_user.name }}
                             </h2>
                             <p class="hero-mission text-secondary mb-0 small lh-base" style="max-width: 680px;">
                                 {{ currentWorkflow.mission }}
                             </p>
                         </div>
-                        <div class="col-12 col-lg-4 d-flex justify-content-lg-end">
+                        <div class="col-12 col-lg-4 flex justify-content-lg-end">
                             <button
                                 type="button"
-                                class="btn btn-outline-primary px-3 d-inline-flex align-items-center gap-2"
+                                class="btn btn-outline-primary px-3 inline-flex items-center gap-2"
                                 @click="openGuide"
                             >
                                 <i class="bi bi-book"></i>
@@ -257,7 +258,7 @@ onMounted(async () => {
             <!-- ================= ATTENTION / MONITORING METRICS (IF ANY) ================= -->
             <div v-if="Object.keys(monitoring).length" class="monitoring-section mb-4">
                 <div class="mb-2">
-                    <h6 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                    <h6 class="font-bold text-dark mb-0 flex items-center gap-2">
                         <i class="bi bi-bell-fill text-danger"></i>
                         Perhatian & Tugas Tertunda
                     </h6>
@@ -269,21 +270,21 @@ onMounted(async () => {
                         :key="label"
                         class="col-6 col-md-3"
                     >
-                        <a
+                        <Link
                             :href="getMonitoringLink(label)"
-                            class="card border-0 shadow-sm rounded-3 text-decoration-none transition-all hover-lift"
+                            class="card border-0 shadow-sm rounded-lg no-underline transition-all hover-lift"
                             :class="count > 0 ? 'border-start border-4 border-warning bg-white' : 'bg-light text-muted'"
                         >
-                            <div class="card-body p-3 d-flex justify-content-between align-items-center">
+                            <div class="card-body p-3 flex justify-between items-center">
                                 <div>
-                                    <div class="small text-secondary text-truncate" style="max-width: 150px;">{{ label }}</div>
-                                    <div class="fs-4 fw-bold" :class="count > 0 ? 'text-danger' : 'text-muted'">{{ count }}</div>
+                                    <div class="small text-secondary truncate" style="max-width: 150px;">{{ label }}</div>
+                                    <div class="fs-4 font-bold" :class="count > 0 ? 'text-danger' : 'text-muted'">{{ count }}</div>
                                 </div>
-                                <div class="rounded-circle p-2 bg-light text-secondary">
+                                <div class="rounded-full p-2 bg-light text-secondary">
                                     <i class="bi bi-arrow-up-right-square"></i>
                                 </div>
                             </div>
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </div>
@@ -291,7 +292,7 @@ onMounted(async () => {
             <!-- ================= QUICK SHORTCUTS GRID ================= -->
             <div class="quick-shortcuts-section mb-4">
                 <div class="mb-2">
-                    <h6 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                    <h6 class="font-bold text-dark mb-0 flex items-center gap-2">
                         <i class="bi bi-grid-fill text-primary"></i>
                         Akses cepat
                     </h6>
@@ -302,15 +303,15 @@ onMounted(async () => {
                         :key="idx"
                         class="col-6 col-sm-4 col-md-3 col-xl-2"
                     >
-                        <a
+                        <Link
                             :href="route(qa.route) + (qa.hash || '')"
-                            class="quick-action-card card p-3 text-center text-decoration-none bg-white h-100 d-flex flex-column align-items-center justify-content-center"
+                            class="quick-action-card card p-3 text-center no-underline bg-white h-full flex flex-col items-center justify-center"
                         >
-                            <div class="qa-icon-wrapper rounded-circle p-3 mb-2 shadow-2xs" :class="'bg-' + (qa.color || 'primary') + '-subtle text-' + (qa.color || 'primary')">
+                            <div class="qa-icon-wrapper rounded-full p-3 mb-2 shadow-2xs" :class="'bg-' + (qa.color || 'primary') + '-subtle text-' + (qa.color || 'primary')">
                                 <i :class="['bi', qa.icon, 'fs-4']"></i>
                             </div>
-                            <span class="small fw-bold text-dark lh-sm text-truncate w-100">{{ qa.title }}</span>
-                        </a>
+                            <span class="small font-bold text-dark lh-sm truncate w-full">{{ qa.title }}</span>
+                        </Link>
                     </div>
                 </div>
             </div>
@@ -318,24 +319,24 @@ onMounted(async () => {
             <!-- ================= BOTTOM TWO-COLUMN GRID (BILLBOARDS, ATTACHMENTS, POSTS) ================= -->
             <div class="row g-3">
                 <!-- Left Column (8 cols): Billboard & Attachments -->
-                <div class="col-12 col-lg-8 d-flex flex-column gap-3">
+                <div class="col-12 col-lg-8 flex flex-col gap-3">
                     <!-- Billboard Carousel Card -->
-                    <div class="card shadow-sm border-0 rounded-4 overflow-hidden bg-white">
-                        <div class="card-header bg-white border-0 py-3 px-4 d-flex justify-content-between align-items-center">
-                            <h6 class="mb-0 fw-bold text-dark d-flex align-items-center gap-2">
+                    <div class="card shadow-sm border-0 rounded-xl overflow-hidden bg-white">
+                        <div class="card-header bg-white border-0 py-3 px-4 flex justify-between items-center">
+                            <h6 class="mb-0 font-bold text-dark flex items-center gap-2">
                                 <i class="bi bi-megaphone-fill text-warning"></i>
                                 Papan Pengumuman (Billboard)
                             </h6>
                             <button
                                 v-if="auth_user.roles_id === 1 || auth_user.roles_id === 99"
-                                class="btn btn-sm btn-primary rounded-pill px-3 shadow-2xs"
+                                class="btn btn-sm btn-primary rounded-full px-3 shadow-2xs"
                                 @click="showModalBillboard"
                             >
                                 <i class="bi bi-plus-lg me-1"></i> Tambah Banner
                             </button>
                         </div>
-                        <div class="card-body p-0 position-relative">
-                            <div v-if="!billboard_list || billboard_list.length === 0" class="empty-billboard d-flex flex-column align-items-center justify-content-center p-5 text-center bg-light">
+                        <div class="card-body p-0 relative">
+                            <div v-if="!billboard_list || billboard_list.length === 0" class="empty-billboard flex flex-col items-center justify-center p-5 text-center bg-light">
                                 <i class="bi bi-images display-5 text-muted opacity-50 mb-2"></i>
                                 <h6 class="text-secondary mb-1">Belum Ada Banner Pengumuman</h6>
                                 <p class="small text-muted mb-0">Informasi dan agenda penting kepengurusan akan ditampilkan di sini.</p>
@@ -347,10 +348,10 @@ onMounted(async () => {
                                         :key="billboard.id"
                                         :class="['carousel-item', index === 0 ? 'active' : '']"
                                     >
-                                        <div class="billboard-wrapper position-relative">
+                                        <div class="billboard-wrapper relative">
                                             <button
                                                 v-if="auth_user.roles_id == 1 || auth_user.roles_id === 99"
-                                                class="btn btn-danger btn-sm rounded-circle p-0 lh-1 position-absolute m-3 shadow"
+                                                class="btn btn-danger btn-sm rounded-full p-0 lh-1 absolute m-3 shadow"
                                                 style="z-index: 15; width: 32px; height: 32px; top: 0; right: 0;"
                                                 @click="confirmation(`/seeo/staff/billboard/delete/${billboard.id}`, `Hapus billboard '${billboard.title}'?`)"
                                                 title="Hapus Banner"
@@ -361,12 +362,12 @@ onMounted(async () => {
                                                 v-if="billboard.image && billboard.full_image_url"
                                                 :src="billboard.full_image_url"
                                                 alt="Billboard"
-                                                class="w-100 object-fit-cover"
+                                                class="w-full object-fit-cover"
                                                 style="max-height: 280px;"
                                                 @error="$event.target.style.display='none'"
                                             />
-                                            <div v-else class="d-flex flex-column justify-content-center align-items-center text-center p-4 bg-light w-100">
-                                                <h5 class="fw-bold text-dark mb-2">{{ billboard.title }}</h5>
+                                            <div v-else class="flex flex-col justify-center items-center text-center p-4 bg-light w-full">
+                                                <h5 class="font-bold text-dark mb-2">{{ billboard.title }}</h5>
                                                 <p class="text-secondary mb-0 small" style="max-width: 500px;">{{ billboard.text }}</p>
                                             </div>
                                         </div>
@@ -374,26 +375,26 @@ onMounted(async () => {
                                 </div>
                                 <button v-if="billboard_list.length > 1" class="carousel-control-prev" type="button" data-bs-target="#billboardCarousel" data-bs-slide="prev">
                                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                    <span class="visually-hidden">Previous</span>
+                                    <span class="sr-only">Previous</span>
                                 </button>
                                 <button v-if="billboard_list.length > 1" class="carousel-control-next" type="button" data-bs-target="#billboardCarousel" data-bs-slide="next">
                                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                    <span class="visually-hidden">Next</span>
+                                    <span class="sr-only">Next</span>
                                 </button>
                             </div>
                         </div>
                     </div>
 
                     <!-- Attachments (Documents & Links) -->
-                    <div class="card shadow-sm border-0 rounded-4 bg-white grow">
-                        <div class="card-header bg-white border-0 py-3 px-4 d-flex justify-content-between align-items-center">
-                            <h6 class="mb-0 fw-bold text-dark d-flex align-items-center gap-2">
+                    <div class="card shadow-sm border-0 rounded-xl bg-white grow">
+                        <div class="card-header bg-white border-0 py-3 px-4 flex justify-between items-center">
+                            <h6 class="mb-0 font-bold text-dark flex items-center gap-2">
                                 <i class="bi bi-paperclip text-primary"></i>
                                 Berkas & Tautan Penting Organisasi
                             </h6>
                             <button
                                 v-if="auth_user.roles_id === 1 || auth_user.roles_id === 8 || auth_user.roles_id === 99"
-                                class="btn btn-sm btn-outline-primary rounded-pill px-3 shadow-2xs"
+                                class="btn btn-sm btn-outline-primary rounded-full px-3 shadow-2xs"
                                 @click="showModalAttachment"
                             >
                                 <i class="bi bi-plus-lg me-1"></i> Tambah Berkas
@@ -403,22 +404,22 @@ onMounted(async () => {
                             <div class="row g-3">
                                 <!-- Documents Column -->
                                 <div class="col-12 col-md-6">
-                                    <div class="p-3 rounded-3 bg-light h-100">
-                                        <h6 class="small fw-bold text-secondary text-uppercase tracking-wider mb-2">
+                                    <div class="p-3 rounded-lg bg-light h-full">
+                                        <h6 class="small font-bold text-secondary uppercase tracking-wider mb-2">
                                             <i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i> Dokumen Resmi
                                         </h6>
                                         <div v-if="document_list.length === 0" class="text-center py-4 text-muted small">
                                             Belum ada dokumen yang diunggah.
                                         </div>
-                                        <div v-else class="d-flex flex-column gap-2">
+                                        <div v-else class="flex flex-col gap-2">
                                             <div
                                                 v-for="doc in document_list"
                                                 :key="doc.id"
-                                                class="d-flex justify-content-between align-items-center p-2 rounded-2 bg-white border shadow-2xs"
+                                                class="flex justify-between items-center p-2 rounded-2 bg-white border shadow-2xs"
                                             >
                                                 <a
                                                     :href="`/storage/document/attachment/${doc.document}`"
-                                                    class="text-decoration-none text-dark fw-medium small text-truncate me-2"
+                                                    class="no-underline text-dark font-medium small truncate me-2"
                                                     download
                                                     :title="doc.title"
                                                 >
@@ -440,24 +441,24 @@ onMounted(async () => {
 
                                 <!-- External Links Column -->
                                 <div class="col-12 col-md-6">
-                                    <div class="p-3 rounded-3 bg-light h-100">
-                                        <h6 class="small fw-bold text-secondary text-uppercase tracking-wider mb-2">
+                                    <div class="p-3 rounded-lg bg-light h-full">
+                                        <h6 class="small font-bold text-secondary uppercase tracking-wider mb-2">
                                             <i class="bi bi-link-45deg text-primary me-1"></i> Tautan Cepat
                                         </h6>
                                         <div v-if="link_list.length === 0" class="text-center py-4 text-muted small">
                                             Belum ada link eksternal.
                                         </div>
-                                        <div v-else class="d-flex flex-column gap-2">
+                                        <div v-else class="flex flex-col gap-2">
                                             <div
                                                 v-for="lnk in link_list"
                                                 :key="lnk.id"
-                                                class="d-flex justify-content-between align-items-center p-2 rounded-2 bg-white border shadow-2xs"
+                                                class="flex justify-between items-center p-2 rounded-2 bg-white border shadow-2xs"
                                             >
                                                 <a
                                                     :href="lnk.link"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    class="text-decoration-none text-primary fw-medium small text-truncate me-2"
+                                                    class="no-underline text-primary font-medium small truncate me-2"
                                                     :title="lnk.title"
                                                 >
                                                     <i class="bi bi-box-arrow-up-right me-1"></i>
@@ -482,43 +483,43 @@ onMounted(async () => {
 
                 <!-- Right Column (4 cols): SEEO Post Feed -->
                 <div class="col-12 col-lg-4">
-                    <div class="card shadow-sm border-0 rounded-4 h-100 bg-white d-flex flex-column overflow-hidden">
-                        <div class="card-header bg-primary text-white py-3 px-3 d-flex justify-content-between align-items-center">
-                            <h6 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                    <div class="card shadow-sm border-0 rounded-xl h-full bg-white flex flex-col overflow-hidden">
+                        <div class="card-header bg-primary text-white py-3 px-3 flex justify-between items-center">
+                            <h6 class="mb-0 font-bold flex items-center gap-2">
                                 <i class="bi bi-chat-quote-fill text-warning"></i>
                                 SEEO Post (Feed)
                             </h6>
                             <button
-                                class="btn btn-sm btn-light rounded-circle shadow-2xs p-0 d-flex align-items-center justify-content-center"
+                                class="btn btn-sm btn-light rounded-full shadow-2xs p-0 flex items-center justify-center"
                                 style="width: 32px; height: 32px;"
                                 @click="showModalPost"
                                 title="Buat Postingan Baru"
                             >
-                                <i class="bi bi-plus-lg text-primary fw-bold"></i>
+                                <i class="bi bi-plus-lg text-primary font-bold"></i>
                             </button>
                         </div>
                         <div class="card-body p-3 grow overflow-auto" style="max-height: 600px;">
                             <div v-if="!post_list || post_list.length === 0" class="text-center py-5 text-muted small">
-                                <i class="bi bi-chat-dots display-6 opacity-50 d-block mb-2"></i>
+                                <i class="bi bi-chat-dots display-6 opacity-50 block mb-2"></i>
                                 Belum ada postingan. Jadilah yang pertama berbagi!
                             </div>
-                            <div v-else class="d-flex flex-column gap-2">
+                            <div v-else class="flex flex-col gap-2">
                                 <div
                                     v-for="post in post_list"
                                     :key="post.id"
-                                    class="post-bubble p-3 rounded-3 bg-light border shadow-2xs transition-all"
+                                    class="post-bubble p-3 rounded-lg bg-light border shadow-2xs transition-all"
                                 >
-                                    <div class="d-flex justify-content-between align-items-center mb-2">
-                                        <div class="d-flex align-items-center gap-2 text-truncate">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <div class="flex items-center gap-2 truncate">
                                             <img
                                                 :src="post.full_profile_image_url || getProfileImage(post.user)"
                                                 alt="Avatar"
-                                                class="rounded-circle shadow-2xs"
+                                                class="rounded-full shadow-2xs"
                                                 style="width: 28px; height: 28px; object-fit: cover;"
                                                 @error="$event.target.src='/storage/images/profile/example.png'"
                                             />
-                                            <div class="lh-1 text-truncate">
-                                                <div class="fw-bold small text-dark text-truncate" style="max-width: 140px;">
+                                            <div class="lh-1 truncate">
+                                                <div class="font-bold small text-dark truncate" style="max-width: 140px;">
                                                     {{ post.anonymus ? 'Anonymous' : post.user?.name }}
                                                 </div>
                                                 <small class="text-muted text-3xs">{{ new Date(post.created_at).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short'}) }}</small>
@@ -546,21 +547,21 @@ onMounted(async () => {
         <!-- Add Billboard Modal -->
         <div class="modal fade" id="setBillboardModal" tabindex="-1" aria-labelledby="setBillboardModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-lg modal-dialog-centered">
-                <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-content rounded-xl border-0 shadow">
                     <form @submit.prevent="handleSubmitBillboard">
                         <div class="modal-header">
-                            <h5 class="modal-title fw-bold" id="setBillboardModalLabel">Tambah Banner Billboard Baru</h5>
+                            <h5 class="modal-title font-bold" id="setBillboardModalLabel">Tambah Banner Billboard Baru</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body p-4">
                             <div class="mb-3">
-                                <label for="billboard_title_modal" class="form-label fw-semibold">Judul Pengumuman <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control rounded-3" id="billboard_title_modal" v-model="form_billboard.billboard_title" required placeholder="Contoh: Rapat Pleno Tahunan">
+                                <label for="billboard_title_modal" class="form-label font-semibold">Judul Pengumuman <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control rounded-lg" id="billboard_title_modal" v-model="form_billboard.billboard_title" required placeholder="Contoh: Rapat Pleno Tahunan">
                                 <InputError :message="errors.billboard_title || form_billboard.errors.billboard_title" class="mt-1" />
                             </div>
                             <div class="mb-3">
-                                <label class="form-label fw-semibold">Format Konten <span class="text-danger">*</span></label>
-                                <div class="d-flex gap-3">
+                                <label class="form-label font-semibold">Format Konten <span class="text-danger">*</span></label>
+                                <div class="flex gap-3">
                                     <div class="form-check">
                                         <input class="form-check-input" type="checkbox" v-model="form_billboard.billboard_typeText" id="billboard_typeText_modal">
                                         <label class="form-check-label" for="billboard_typeText_modal">Teks Pesan</label>
@@ -572,20 +573,20 @@ onMounted(async () => {
                                 </div>
                             </div>
                             <div class="mb-3" v-if="form_billboard.billboard_typeText">
-                                <label for="billboard_text_modal" class="form-label fw-semibold">Isi Teks Pengumuman <span class="text-danger">*</span></label>
-                                <textarea class="form-control rounded-3" id="billboard_text_modal" rows="3" v-model="form_billboard.billboard_text" :required="form_billboard.billboard_typeText" placeholder="Tuliskan pesan lengkap..."></textarea>
+                                <label for="billboard_text_modal" class="form-label font-semibold">Isi Teks Pengumuman <span class="text-danger">*</span></label>
+                                <textarea class="form-control rounded-lg" id="billboard_text_modal" rows="3" v-model="form_billboard.billboard_text" :required="form_billboard.billboard_typeText" placeholder="Tuliskan pesan lengkap..."></textarea>
                                 <InputError :message="errors.billboard_text || form_billboard.errors.billboard_text" class="mt-1" />
                             </div>
                             <div class="mb-3" v-if="form_billboard.billboard_typeImage">
-                                <label for="billboard_image_modal" class="form-label fw-semibold">File Gambar Poster <span class="text-danger">*</span></label>
-                                <input class="form-control rounded-3" type="file" id="billboard_image_modal" @input="handleFileBillboard" accept="image/jpeg,image/png,image/heic" :required="form_billboard.billboard_typeImage">
+                                <label for="billboard_image_modal" class="form-label font-semibold">File Gambar Poster <span class="text-danger">*</span></label>
+                                <input class="form-control rounded-lg" type="file" id="billboard_image_modal" @input="handleFileBillboard" accept="image/jpeg,image/png,image/heic" :required="form_billboard.billboard_typeImage">
                                 <div class="form-text small">Format JPG, PNG. Maks: 2MB.</div>
                                 <InputError :message="errors.billboard_image || form_billboard.errors.billboard_image" class="mt-1" />
                             </div>
                         </div>
-                        <div class="modal-footer bg-light border-top p-3">
-                            <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
-                            <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold" :disabled="form_billboard.processing">
+                        <div class="modal-footer bg-light border-t p-3">
+                            <button type="button" class="btn btn-secondary rounded-full px-4" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-primary rounded-full px-4 font-semibold" :disabled="form_billboard.processing">
                                 <span v-if="form_billboard.processing" class="spinner-border spinner-border-sm me-1"></span> Simpan Billboard
                             </button>
                         </div>
@@ -597,40 +598,40 @@ onMounted(async () => {
         <!-- Add Attachment Modal -->
         <div class="modal fade" id="addAttachmentModal" tabindex="-1" aria-labelledby="addAttachmentModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-content rounded-xl border-0 shadow">
                     <form @submit.prevent="handleSubmitAttachment">
                         <div class="modal-header">
-                            <h5 class="modal-title fw-bold" id="addAttachmentModalLabel">Tambah Lampiran Berkas / Tautan</h5>
+                            <h5 class="modal-title font-bold" id="addAttachmentModalLabel">Tambah Lampiran Berkas / Tautan</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body p-4">
                             <div class="mb-3">
-                                <label for="attachment_title_modal" class="form-label fw-semibold">Nama Berkas / Judul <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control rounded-3" id="attachment_title_modal" v-model="form_attachment.attachment_title" required placeholder="Contoh: AD/ART Organisasi 2026">
+                                <label for="attachment_title_modal" class="form-label font-semibold">Nama Berkas / Judul <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control rounded-lg" id="attachment_title_modal" v-model="form_attachment.attachment_title" required placeholder="Contoh: AD/ART Organisasi 2026">
                                 <InputError :message="errors.attachment_title || form_attachment.errors.attachment_title" class="mt-1" />
                             </div>
                             <div class="mb-3">
-                                <label for="attachment_type_modal" class="form-label fw-semibold">Tipe Lampiran <span class="text-danger">*</span></label>
-                                <select class="form-select rounded-3" id="attachment_type_modal" v-model="form_attachment.attachment_type" required>
+                                <label for="attachment_type_modal" class="form-label font-semibold">Tipe Lampiran <span class="text-danger">*</span></label>
+                                <select class="form-select rounded-lg" id="attachment_type_modal" v-model="form_attachment.attachment_type" required>
                                     <option value="document">Dokumen File (PDF / Word / Gambar)</option>
                                     <option value="link">Tautan Eksternal (Google Drive / Form / Website)</option>
                                 </select>
                             </div>
                             <div class="mb-3" v-if="form_attachment.attachment_type === 'document'">
-                                <label for="attachment_document_modal" class="form-label fw-semibold">Pilih Berkas File <span class="text-danger">*</span></label>
-                                <input class="form-control rounded-3" type="file" id="attachment_document_modal" @input="handleFileAttachment" accept=".pdf,.doc,.docx,.png,.jpeg,.jpg,.heic" :required="form_attachment.attachment_type === 'document'">
+                                <label for="attachment_document_modal" class="form-label font-semibold">Pilih Berkas File <span class="text-danger">*</span></label>
+                                <input class="form-control rounded-lg" type="file" id="attachment_document_modal" @input="handleFileAttachment" accept=".pdf,.doc,.docx,.png,.jpeg,.jpg,.heic" :required="form_attachment.attachment_type === 'document'">
                                 <div class="form-text small">PDF, DOCX, PNG, JPG. Maksimal 2MB.</div>
                                 <InputError :message="errors.attachment_document || form_attachment.errors.attachment_document" class="mt-1" />
                             </div>
                             <div class="mb-3" v-if="form_attachment.attachment_type === 'link'">
-                                <label for="attachment_link_modal" class="form-label fw-semibold">URL Alamat Tautan <span class="text-danger">*</span></label>
-                                <input type="url" class="form-control rounded-3" id="attachment_link_modal" v-model="form_attachment.attachment_link" placeholder="https://..." :required="form_attachment.attachment_type === 'link'">
+                                <label for="attachment_link_modal" class="form-label font-semibold">URL Alamat Tautan <span class="text-danger">*</span></label>
+                                <input type="url" class="form-control rounded-lg" id="attachment_link_modal" v-model="form_attachment.attachment_link" placeholder="https://..." :required="form_attachment.attachment_type === 'link'">
                                 <InputError :message="errors.attachment_link || form_attachment.errors.attachment_link" class="mt-1" />
                             </div>
                         </div>
-                        <div class="modal-footer bg-light border-top p-3">
-                            <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
-                            <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold" :disabled="form_attachment.processing">
+                        <div class="modal-footer bg-light border-t p-3">
+                            <button type="button" class="btn btn-secondary rounded-full px-4" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-primary rounded-full px-4 font-semibold" :disabled="form_attachment.processing">
                                 <span v-if="form_attachment.processing" class="spinner-border spinner-border-sm me-1"></span> Simpan Lampiran
                             </button>
                         </div>
@@ -642,17 +643,17 @@ onMounted(async () => {
         <!-- Add Post Modal -->
         <div class="modal fade" id="addPostModal" tabindex="-1" aria-labelledby="addPostModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-content rounded-xl border-0 shadow">
                     <form @submit.prevent="handleSubmitPost">
                         <div class="modal-header">
-                            <h5 class="modal-title fw-bold" id="addPostModalLabel">Buat Postingan Baru di Feed SEEO</h5>
+                            <h5 class="modal-title font-bold" id="addPostModalLabel">Buat Postingan Baru di Feed SEEO</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body p-4">
                             <div class="mb-3">
-                                <label for="post_text_modal" class="form-label fw-semibold">Tulis Pesan <span class="text-danger">*</span></label>
-                                <textarea class="form-control rounded-3" id="post_text_modal" rows="4" v-model="form_post.post_text" required maxlength="255" placeholder="Bagikan informasi atau kabar ke seluruh staf..."></textarea>
-                                <div class="form-text text-end small">{{ form_post.post_text?.length || 0 }}/255 karakter</div>
+                                <label for="post_text_modal" class="form-label font-semibold">Tulis Pesan <span class="text-danger">*</span></label>
+                                <textarea class="form-control rounded-lg" id="post_text_modal" rows="4" v-model="form_post.post_text" required maxlength="255" placeholder="Bagikan informasi atau kabar ke seluruh staf..."></textarea>
+                                <div class="form-text text-right small">{{ form_post.post_text?.length || 0 }}/255 karakter</div>
                                 <InputError :message="errors.post_text || form_post.errors.post_text" class="mt-1" />
                             </div>
                             <div class="form-check">
@@ -660,9 +661,9 @@ onMounted(async () => {
                                 <label class="form-check-label" for="post_username_modal">Kirim sebagai Anonymous (Nama Disamarkan)</label>
                             </div>
                         </div>
-                        <div class="modal-footer bg-light border-top p-3">
-                            <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
-                            <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold" :disabled="form_post.processing">
+                        <div class="modal-footer bg-light border-t p-3">
+                            <button type="button" class="btn btn-secondary rounded-full px-4" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-primary rounded-full px-4 font-semibold" :disabled="form_post.processing">
                                 <span v-if="form_post.processing" class="spinner-border spinner-border-sm me-1"></span> Terbitkan Post
                             </button>
                         </div>
@@ -683,16 +684,16 @@ onMounted(async () => {
 /* Hero Card */
 .hero-role-card {
     position: relative;
-    border-left: 4px solid #4f46e5 !important;
-    background: #ffffff;
+    border-left: 4px solid #004182 !important;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f6fc 100%);
 }
 .hero-title {
-    color: #172033;
+    color: #071e3d;
     font-size: 1.35rem;
     letter-spacing: -0.02em;
 }
 .hero-eyebrow {
-    color: #4f46e5;
+    color: #004182;
     font-size: 0.73rem;
     font-weight: 700;
     letter-spacing: 0.035em;
@@ -709,9 +710,14 @@ onMounted(async () => {
     align-items: center;
     justify-content: center;
 }
+.quick-action-card {
+    transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
 .quick-action-card:hover {
-    border-color: #a5b4fc !important;
-    background: #fafaff !important;
+    border-color: #93c5fd !important;
+    background: #f4f8fd !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 65, 130, 0.08);
 }
 
 /* Post bubble */
@@ -727,10 +733,10 @@ onMounted(async () => {
     font-size: 0.68rem;
 }
 .hover-lift:hover {
-    border-color: #a5b4fc !important;
+    border-color: #93c5fd !important;
 }
 .hover-scale:hover {
-    border-color: #a5b4fc !important;
+    border-color: #93c5fd !important;
 }
 
 @media (max-width: 575.98px) {

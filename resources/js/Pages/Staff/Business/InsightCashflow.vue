@@ -153,9 +153,9 @@ watch(
         <template #header>
             <a
                 :href="`/seeo/staff/blaterian/insight`"
-                class="bg-opacity-0 text-decoration-none text-primary-emphasis"
+                class="bg-opacity-0 no-underline text-primary-emphasis"
             >
-                <span class="fw-light">{{ "Business Insight" }}</span>
+                <span class="font-light">{{ "Business Insight" }}</span>
             </a>
             <span class="ms-2">{{ "/" }}</span>
             {{ title }}
@@ -168,13 +168,13 @@ watch(
                     <!-- Foods -->
                     <div class="card bg-white p-3">
                         <div
-                            class=" pb-1 d-flex"
+                            class="pb-1 flex"
                         >
                             <span class="text-primary-emphasis h5">{{
                                 "Foods"
                             }}</span>
                             <button
-                                class="btn-sm border-0 ms-auto p-0 bg-white d-lg-none"
+                                class="btn-sm border-0 ms-auto p-0 bg-white lg:hidden"
                                 style="font-size: 0.8rem"
                                 @click="
                                     () => {
@@ -203,62 +203,62 @@ watch(
                             </button>
                         </div>
                         <div class="row gx-2">
-                            <div class="col-6 col-lg-2 d-flex mt-2">
+                            <div class="col-6 col-lg-2 flex mt-2">
                                 <i
                                     class="bi bi-wallet2 fs-5 my-auto text-primary"
                                 ></i>
                                 <div class="ms-3">
                                     <span
-                                        class="d-block text-secondary"
+                                        class="block text-secondary"
                                         :style="'font-size:0.8rem;'"
                                         >{{ "Balance" }}</span
                                     >
-                                    <span class="d-block">{{
+                                    <span class="block">{{
                                         formatIDR(foods.balance.balance)
                                     }}</span>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-2 d-flex mt-2">
+                            <div class="col-6 col-lg-2 flex mt-2">
                                 <i
                                     class="bi bi-box-arrow-in-down fs-5 my-auto text-primary"
                                 ></i>
                                 <div class="ms-3">
                                     <span
-                                        class="d-block text-secondary"
+                                        class="block text-secondary"
                                         :style="'font-size:0.8rem;'"
                                         >{{ "Cash In" }}</span
                                     >
-                                    <span class="d-block">{{
+                                    <span class="block">{{
                                         formatIDR(foods.balance.income)
                                     }}</span>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-2 d-flex mt-2">
+                            <div class="col-6 col-lg-2 flex mt-2">
                                 <i
                                     class="bi bi-box-arrow-up fs-5 my-auto text-primary"
                                 ></i>
                                 <div class="ms-3">
                                     <span
-                                        class="d-block text-secondary"
+                                        class="block text-secondary"
                                         :style="'font-size:0.8rem;'"
                                         >{{ "Cash Out" }}</span
                                     >
-                                    <span class="d-block">{{
+                                    <span class="block">{{
                                         formatIDR(foods.balance.expense)
                                     }}</span>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-2 d-flex mt-2">
+                            <div class="col-6 col-lg-2 flex mt-2">
                                 <i
                                     class="bi bi-cash-stack fs-5 my-auto text-primary"
                                 ></i>
                                 <div class="ms-3">
                                     <span
-                                        class="d-block text-secondary"
+                                        class="block text-secondary"
                                         :style="'font-size:0.8rem;'"
                                         >{{ "Profit" }}</span
                                     >
-                                    <span class="d-block">{{
+                                    <span class="block">{{
                                         formatIDR(
                                             foods.total_income -
                                                 foods.total_expense
@@ -266,32 +266,32 @@ watch(
                                     }}</span>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-2 d-flex mt-2">
+                            <div class="col-6 col-lg-2 flex mt-2">
                                 <i
                                     class="bi bi-graph-up fs-5 my-auto text-primary"
                                 ></i>
                                 <div class="ms-3">
                                     <span
-                                        class="d-block text-secondary"
+                                        class="block text-secondary"
                                         :style="'font-size:0.8rem;'"
                                         >{{ "Income" }}</span
                                     >
-                                    <span class="d-block">{{
+                                    <span class="block">{{
                                         formatIDR(foods.total_income)
                                     }}</span>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-2 d-flex mt-2">
+                            <div class="col-6 col-lg-2 flex mt-2">
                                 <i
                                     class="bi bi-graph-down fs-5 my-auto text-primary"
                                 ></i>
                                 <div class="ms-3">
                                     <span
-                                        class="d-block text-secondary"
+                                        class="block text-secondary"
                                         :style="'font-size:0.8rem;'"
                                         >{{ "Expense" }}</span
                                     >
-                                    <span class="d-block">{{
+                                    <span class="block">{{
                                         formatIDR(foods.total_expense)
                                     }}</span>
                                 </div>
@@ -301,13 +301,13 @@ watch(
                     <!-- Goods -->
                     <div class="card bg-white p-3 mt-4">
                         <div
-                            class=" pb-1 d-flex"
+                            class="pb-1 flex"
                         >
                             <span class="text-primary-emphasis h5">{{
                                 "Goods"
                             }}</span>
                             <button
-                                class="ms-auto p-0 btn-sm border-0 bg-white d-lg-none"
+                                class="ms-auto p-0 btn-sm border-0 bg-white lg:hidden"
                                 style="font-size: 0.8rem"
                                 @click="
                                     () => {
@@ -336,62 +336,62 @@ watch(
                             </button>
                         </div>
                         <div class="row gx-2">
-                            <div class="col-6 col-lg-2 d-flex mt-2">
+                            <div class="col-6 col-lg-2 flex mt-2">
                                 <i
                                     class="bi bi-wallet2 fs-5 my-auto text-primary"
                                 ></i>
                                 <div class="ms-3">
                                     <span
-                                        class="d-block text-secondary"
+                                        class="block text-secondary"
                                         :style="'font-size:0.8rem;'"
                                         >{{ "Balance" }}</span
                                     >
-                                    <span class="d-block">{{
+                                    <span class="block">{{
                                         formatIDR(goods.balance.balance)
                                     }}</span>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-2 d-flex mt-2">
+                            <div class="col-6 col-lg-2 flex mt-2">
                                 <i
                                     class="bi bi-box-arrow-in-down fs-5 my-auto text-primary"
                                 ></i>
                                 <div class="ms-3">
                                     <span
-                                        class="d-block text-secondary"
+                                        class="block text-secondary"
                                         :style="'font-size:0.8rem;'"
                                         >{{ "Cash In" }}</span
                                     >
-                                    <span class="d-block">{{
+                                    <span class="block">{{
                                         formatIDR(goods.balance.income)
                                     }}</span>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-2 d-flex mt-2">
+                            <div class="col-6 col-lg-2 flex mt-2">
                                 <i
                                     class="bi bi-box-arrow-up fs-5 my-auto text-primary"
                                 ></i>
                                 <div class="ms-3">
                                     <span
-                                        class="d-block text-secondary"
+                                        class="block text-secondary"
                                         :style="'font-size:0.8rem;'"
                                         >{{ "Cash Out" }}</span
                                     >
-                                    <span class="d-block">{{
+                                    <span class="block">{{
                                         formatIDR(goods.balance.expense)
                                     }}</span>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-2 d-flex mt-2">
+                            <div class="col-6 col-lg-2 flex mt-2">
                                 <i
                                     class="bi bi-cash-stack fs-5 my-auto text-primary"
                                 ></i>
                                 <div class="ms-3">
                                     <span
-                                        class="d-block text-secondary"
+                                        class="block text-secondary"
                                         :style="'font-size:0.8rem;'"
                                         >{{ "Profit" }}</span
                                     >
-                                    <span class="d-block">{{
+                                    <span class="block">{{
                                         formatIDR(
                                             goods.total_income -
                                                 goods.total_expense
@@ -399,32 +399,32 @@ watch(
                                     }}</span>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-2 d-flex mt-2">
+                            <div class="col-6 col-lg-2 flex mt-2">
                                 <i
                                     class="bi bi-graph-up fs-5 my-auto text-primary"
                                 ></i>
                                 <div class="ms-3">
                                     <span
-                                        class="d-block text-secondary"
+                                        class="block text-secondary"
                                         :style="'font-size:0.8rem;'"
                                         >{{ "Income" }}</span
                                     >
-                                    <span class="d-block">{{
+                                    <span class="block">{{
                                         formatIDR(goods.total_income)
                                     }}</span>
                                 </div>
                             </div>
-                            <div class="col-6 col-lg-2 d-flex mt-2">
+                            <div class="col-6 col-lg-2 flex mt-2">
                                 <i
                                     class="bi bi-graph-down fs-5 my-auto text-primary"
                                 ></i>
                                 <div class="ms-3">
                                     <span
-                                        class="d-block text-secondary"
+                                        class="block text-secondary"
                                         :style="'font-size:0.8rem;'"
                                         >{{ "Expense" }}</span
                                     >
-                                    <span class="d-block">{{
+                                    <span class="block">{{
                                         formatIDR(goods.total_expense)
                                     }}</span>
                                 </div>
@@ -444,13 +444,13 @@ watch(
                         <div class="card p-2">
                             <!-- Header -->
                             <div class="card bg-white p-1">
-                                <div class="d-flex">
+                                <div class="flex">
                                     <span
-                                        class="h6 text-primary-emphasis ms-1 me-2 my-auto text-nowrap"
+                                        class="h6 text-primary-emphasis ms-1 me-2 my-auto whitespace-nowrap"
                                     >
                                         {{ "Foods List" }}
                                     </span>
-                                    <div class="d-flex w-100">
+                                    <div class="flex w-full">
                                         <button
                                             @click="setFoodsActiveTab(1)"
                                             :class="
@@ -533,7 +533,7 @@ watch(
                                     </div>
                                 </div>
                             </div>
-                            <div class="d-flex mt-2 ms-2">
+                            <div class="flex mt-2 ms-2">
                                 <span
                                     class="text-primary pe-3 me-3 my-auto h6"
                                     >{{ "Filter" }}</span
@@ -596,9 +596,9 @@ watch(
                                                     : '')
                                             "
                                         >
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <span
-                                                    class="text-primary fw-light me-2"
+                                                    class="text-primary font-light me-2"
                                                     style="font-size: 0.8rem"
                                                     >{{
                                                         formatDate(
@@ -612,10 +612,10 @@ watch(
                                                     >{{ item.category }}</span
                                                 >
                                             </div>
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <div class="scroll-x-hidden">
                                                     <span
-                                                        class="text-primary-emphasis text-nowrap"
+                                                        class="text-primary-emphasis whitespace-nowrap"
                                                         >{{
                                                             item.category ==
                                                             "stand income"
@@ -661,9 +661,9 @@ watch(
                                                     : '')
                                             "
                                         >
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <span
-                                                    class="text-primary fw-light me-2"
+                                                    class="text-primary font-light me-2"
                                                     style="font-size: 0.8rem"
                                                     >{{
                                                         formatDate(
@@ -677,10 +677,10 @@ watch(
                                                     >{{ item.category }}</span
                                                 >
                                             </div>
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <div class="scroll-x-hidden">
                                                     <span
-                                                        class="text-primary-emphasis text-nowrap"
+                                                        class="text-primary-emphasis whitespace-nowrap"
                                                         >{{
                                                             item.category ==
                                                             "stand expense"
@@ -727,9 +727,9 @@ watch(
                                                     : '')
                                             "
                                         >
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <span
-                                                    class="text-primary fw-light me-2"
+                                                    class="text-primary font-light me-2"
                                                     style="font-size: 0.8rem"
                                                     >{{
                                                         formatDate(
@@ -738,10 +738,10 @@ watch(
                                                     }}</span
                                                 >
                                             </div>
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <div class="scroll-x-hidden">
                                                     <span
-                                                        class="text-primary-emphasis text-nowrap"
+                                                        class="text-primary-emphasis whitespace-nowrap"
                                                         >{{
                                                             item.stand.name
                                                         }}</span
@@ -778,9 +778,9 @@ watch(
                                                     : '')
                                             "
                                         >
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <span
-                                                    class="text-primary fw-light me-2"
+                                                    class="text-primary font-light me-2"
                                                     style="font-size: 0.8rem"
                                                     >{{
                                                         formatDate(
@@ -789,10 +789,10 @@ watch(
                                                     }}</span
                                                 >
                                             </div>
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <div class="scroll-x-hidden">
                                                     <span
-                                                        class="text-primary-emphasis text-nowrap"
+                                                        class="text-primary-emphasis whitespace-nowrap"
                                                         >{{
                                                             item.stand.name
                                                         }}</span
@@ -817,13 +817,13 @@ watch(
                         <div class="card p-2">
                             <!-- Header -->
                             <div class="card bg-white p-1">
-                                <div class="d-flex">
+                                <div class="flex">
                                     <span
-                                        class="h6 text-primary-emphasis mx-2 my-auto text-nowrap"
+                                        class="h6 text-primary-emphasis mx-2 my-auto whitespace-nowrap"
                                     >
                                         {{ "Goods List" }}
                                     </span>
-                                    <div class="d-flex w-100">
+                                    <div class="flex w-full">
                                         <button
                                             @click="setGoodsActiveTab(1)"
                                             :class="
@@ -906,7 +906,7 @@ watch(
                                     </div>
                                 </div>
                             </div>
-                            <div class="d-flex mt-2 ms-2">
+                            <div class="flex mt-2 ms-2">
                                 <span
                                     class="text-primary pe-3 me-3 my-auto h6"
                                     >{{ "Filter" }}</span
@@ -969,9 +969,9 @@ watch(
                                                     : '')
                                             "
                                         >
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <span
-                                                    class="text-primary fw-light me-2"
+                                                    class="text-primary font-light me-2"
                                                     style="font-size: 0.8rem"
                                                     >{{
                                                         formatDate(
@@ -985,10 +985,10 @@ watch(
                                                     >{{ item.category }}</span
                                                 >
                                             </div>
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <div class="scroll-x-hidden">
                                                     <span
-                                                        class="text-primary-emphasis text-nowrap"
+                                                        class="text-primary-emphasis whitespace-nowrap"
                                                         >{{
                                                             item.category ==
                                                             "goods income"
@@ -1034,9 +1034,9 @@ watch(
                                                     : '')
                                             "
                                         >
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <span
-                                                    class="text-primary fw-light me-2"
+                                                    class="text-primary font-light me-2"
                                                     style="font-size: 0.8rem"
                                                     >{{
                                                         formatDate(
@@ -1050,10 +1050,10 @@ watch(
                                                     >{{ item.category }}</span
                                                 >
                                             </div>
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <div class="scroll-x-hidden">
                                                     <span
-                                                        class="text-primary-emphasis text-nowrap"
+                                                        class="text-primary-emphasis whitespace-nowrap"
                                                         >{{
                                                             item.category ==
                                                             "goods expense"
@@ -1100,9 +1100,9 @@ watch(
                                                     : '')
                                             "
                                         >
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <span
-                                                    class="text-primary fw-light me-2"
+                                                    class="text-primary font-light me-2"
                                                     style="font-size: 0.8rem"
                                                     >{{
                                                         formatDate(
@@ -1111,10 +1111,10 @@ watch(
                                                     }}</span
                                                 >
                                             </div>
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <div class="scroll-x-hidden">
                                                     <span
-                                                        class="text-primary-emphasis text-nowrap"
+                                                        class="text-primary-emphasis whitespace-nowrap"
                                                         >{{
                                                             item.sales.customer
                                                         }}</span
@@ -1151,9 +1151,9 @@ watch(
                                                     : '')
                                             "
                                         >
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <span
-                                                    class="text-primary fw-light me-2"
+                                                    class="text-primary font-light me-2"
                                                     style="font-size: 0.8rem"
                                                     >{{
                                                         formatDate(
@@ -1162,10 +1162,10 @@ watch(
                                                     }}</span
                                                 >
                                             </div>
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <div class="scroll-x-hidden">
                                                     <span
-                                                        class="text-primary-emphasis text-nowrap"
+                                                        class="text-primary-emphasis whitespace-nowrap"
                                                         >{{
                                                             item.capital.name
                                                         }}</span

@@ -163,7 +163,7 @@ watch(
                     <div class="row mb-4">
                         <div class="col-12">
                             <div class="card shadow-sm border-light border-4">
-                                <div class="d-flex">
+                                <div class="flex">
                                     <button
                                         :class="
                                             'btn btn-sm btn-outline-primary border-0 w-50 text-center me-1 ' +
@@ -198,14 +198,14 @@ watch(
                                     <div class="row">
                                         <div class="col-12">
                                             <div
-                                                class="card border-0  rounded-0 rounded-top d-flex"
+                                                class="card border-0 rounded-none rounded-top flex"
                                             >
-                                                <div class="d-flex mb-1">
+                                                <div class="flex mb-1">
                                                     <div
                                                         class="scroll-x-hidden mx-auto"
                                                     >
                                                         <span
-                                                            class="h5 text-primary-emphasis text-nowrap"
+                                                            class="h5 text-primary-emphasis whitespace-nowrap"
                                                         >
                                                             <i
                                                                 class="bi bi-person-vcard me-2"
@@ -224,7 +224,7 @@ watch(
                                     <div class="row g-2 mt-2">
                                         <div class="col-12 col-lg-6">
                                             <span
-                                                class="text-secondary d-block"
+                                                class="text-secondary block"
                                                 style="font-size: 0.8rem"
                                             >
                                                 {{ "Name" }}
@@ -235,9 +235,9 @@ watch(
                                                         ? `/seeo/staff/profile/${selected_employee.id}`
                                                         : ''
                                                 "
-                                                class="text-dark scroll-x-hidden d-block text-decoration-none"
+                                                class="text-dark scroll-x-hidden block no-underline"
                                             >
-                                                <span class="text-nowrap">
+                                                <span class="whitespace-nowrap">
                                                     {{ selected_employee.name }}
                                                 </span>
                                                 <i
@@ -251,15 +251,15 @@ watch(
                                         </div>
                                         <div class="col-12 col-lg-6">
                                             <span
-                                                class="text-secondary d-block"
+                                                class="text-secondary block"
                                                 style="font-size: 0.8rem"
                                             >
                                                 {{ "Email" }}
                                             </span>
                                             <span
-                                                class="text-dark scroll-x-hidden d-block"
+                                                class="text-dark scroll-x-hidden block"
                                             >
-                                                <span class="text-nowrap">
+                                                <span class="whitespace-nowrap">
                                                     {{
                                                         selected_employee.email
                                                     }}
@@ -268,7 +268,7 @@ watch(
                                         </div>
                                         <div class="col-12 col-lg-6">
                                             <span
-                                                class="text-secondary d-block"
+                                                class="text-secondary block"
                                                 style="font-size: 0.8rem"
                                             >
                                                 {{ "Phone" }}
@@ -279,22 +279,22 @@ watch(
                                         </div>
                                         <div class="col-12 col-lg-6">
                                             <span
-                                                class="text-secondary d-block"
+                                                class="text-secondary block"
                                                 style="font-size: 0.8rem"
                                             >
                                                 {{ "Role" }}
                                             </span>
                                             <div
-                                                class="d-flex align-items-center mt-1"
+                                                class="flex items-center mt-1"
                                                 v-if="selected_employee?.id > 0"
                                             >
-                                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-bold">
+                                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-full font-bold">
                                                     {{ selected_employee.roles?.name || '-' }}
                                                 </span>
                                                 <a 
                                                     v-if="auth_user.roles_id == 1 || auth_user.roles_id == 99"
                                                     :href="'/seeo/staff/ceo/panel'" 
-                                                    class="btn btn-sm btn-link text-decoration-none ms-auto"
+                                                    class="btn btn-sm btn-link no-underline ms-auto"
                                                     title="Manage in CEO Panel"
                                                 >
                                                     <i class="bi bi-gear-fill me-1"></i>
@@ -304,7 +304,7 @@ watch(
                                         </div>
                                     </div>
                                     <div
-                                        class="d-flex mt-2"
+                                        class="flex mt-2"
                                         v-if="
                                             (auth_user.roles_id == 1 || auth_user.roles_id == 99) &&
                                             selected_employee.id > 0
@@ -319,7 +319,7 @@ watch(
                                                         ' from SEEO Staff?'
                                                 )
                                             "
-                                            class="btn btn-sm btn-secondary w-100 text-decoration-none"
+                                            class="btn btn-sm btn-secondary w-full no-underline"
                                         >
                                             {{ "Remove" }}
                                         </button>
@@ -339,10 +339,10 @@ watch(
                                     <div class="row">
                                         <div class="col-12">
                                             <div
-                                                class="card border-0  rounded-0 rounded-top d-flex"
+                                                class="card border-0 rounded-none rounded-top flex"
                                             >
                                                 <span
-                                                    class="h5 text-primary-emphasis fw-bold mx-auto"
+                                                    class="h5 text-primary-emphasis font-bold mx-auto"
                                                 >
                                                     <i
                                                         class="bi bi-person-vcard me-2"
@@ -357,30 +357,30 @@ watch(
                                     <div class="row g-2 mt-2">
                                         <div class="col-12 col-lg-6">
                                             <span
-                                                class="text-secondary d-block"
+                                                class="text-secondary block"
                                                 style="font-size: 0.8rem"
                                             >
                                                 {{ "Name" }}
                                             </span>
                                             <span
-                                                class="text-dark scroll-x-hidden d-block text-decoration-none"
+                                                class="text-dark scroll-x-hidden block no-underline"
                                             >
-                                                <span class="text-nowrap">
+                                                <span class="whitespace-nowrap">
                                                     {{ selected_customer.name }}
                                                 </span>
                                             </span>
                                         </div>
                                         <div class="col-12 col-lg-6">
                                             <span
-                                                class="text-secondary d-block"
+                                                class="text-secondary block"
                                                 style="font-size: 0.8rem"
                                             >
                                                 {{ "Email" }}
                                             </span>
                                             <span
-                                                class="text-dark scroll-x-hidden d-block"
+                                                class="text-dark scroll-x-hidden block"
                                             >
-                                                <span class="text-nowrap">
+                                                <span class="whitespace-nowrap">
                                                     {{
                                                         selected_customer.email
                                                     }}
@@ -389,7 +389,7 @@ watch(
                                         </div>
                                         <div class="col-12 col-lg-6">
                                             <span
-                                                class="text-secondary d-block"
+                                                class="text-secondary block"
                                                 style="font-size: 0.8rem"
                                             >
                                                 {{ "Phone" }}
@@ -401,7 +401,7 @@ watch(
                                     </div>
                                     <div 
                                         v-if="(auth_user.roles_id == 1 || auth_user.roles_id == 99) && selected_customer?.id > 0"
-                                        class="alert alert-info mt-3 mb-0 py-2 border-0 shadow-none d-flex align-items-center"
+                                        class="alert alert-info mt-3 mb-0 py-2 border-0 shadow-none flex items-center"
                                     >
                                         <i class="bi bi-info-circle-fill me-2"></i>
                                         <small>Gunakan <b>CEO Panel</b> untuk merekrut staff baru.</small>
@@ -427,7 +427,7 @@ watch(
                                     <div class="row">
                                         <div class="col-12">
                                             <div
-                                                class="d-flex  pb-2"
+                                                class="flex pb-2"
                                             >
                                                 <span
                                                     class="text-primary-emphasis me-auto my-auto h6"
@@ -440,7 +440,7 @@ watch(
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="d-flex mt-2">
+                                    <div class="flex mt-2">
                                         <span
                                             class="text-primary pe-3 me-3 my-auto"
                                             >{{ "Filter" }}</span
@@ -449,7 +449,7 @@ watch(
                                             @click="
                                                 handleEmployeeFilter('name')
                                             "
-                                            class="btn text-nowrap btn-sm btn-outline-secondary border rounded-2 border-secondary-subtle py-0"
+                                            class="btn whitespace-nowrap btn-sm btn-outline-secondary border rounded-2 border-secondary-subtle py-0"
                                         >
                                             {{ "Name" }}
                                             <i
@@ -469,7 +469,7 @@ watch(
                                             @click="
                                                 handleEmployeeFilter('roles_id')
                                             "
-                                            class="btn text-nowrap btn-sm btn-outline-secondary border rounded-2 border-secondary-subtle py-0 ms-2"
+                                            class="btn whitespace-nowrap btn-sm btn-outline-secondary border rounded-2 border-secondary-subtle py-0 ms-2"
                                         >
                                             {{ "Role" }}
                                             <i
@@ -538,7 +538,7 @@ watch(
                                                 :key="employees.id"
                                             >
                                                 <span
-                                                    class="d-flex"
+                                                    class="flex"
                                                     @click="
                                                         setSelectedEmployee(
                                                             employee
@@ -546,7 +546,7 @@ watch(
                                                     "
                                                 >
                                                     <span
-                                                        class="me-2 text-secondary fw-normal pe-2"
+                                                        class="me-2 text-secondary font-normal pe-2"
                                                         >{{
                                                             employees.indexOf(
                                                                 employee
@@ -563,7 +563,7 @@ watch(
                                                         "
                                                     >
                                                         <span
-                                                            class="text-nowrap"
+                                                            class="whitespace-nowrap"
                                                             >{{
                                                                 employee.name
                                                             }}</span
@@ -573,7 +573,7 @@ watch(
                                                         class="ms-auto text-secondary scroll-x-hidden"
                                                     >
                                                         <span
-                                                            class="text-nowrap"
+                                                            class="whitespace-nowrap"
                                                             >{{
                                                                 employee.roles?.name || ""
                                                             }}</span
@@ -599,7 +599,7 @@ watch(
                                     <div class="row">
                                         <div class="col-12">
                                             <div
-                                                class="d-flex  pb-2"
+                                                class="flex pb-2"
                                             >
                                                 <span
                                                     class="text-primary-emphasis me-auto my-auto h6"
@@ -608,7 +608,7 @@ watch(
                                                         class="bi bi-people me-1"
                                                     ></i>
                                                     <span
-                                                        class="d-none d-lg-inline"
+                                                        class="hidden d-lg-inline"
                                                         >{{ "Employee " }}</span
                                                     >
                                                     {{ "List" }}
@@ -616,7 +616,7 @@ watch(
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="d-flex mt-2">
+                                    <div class="flex mt-2">
                                         <span
                                             class="text-primary pe-3 me-3 my-auto"
                                             >{{ "Filter" }}</span
@@ -625,7 +625,7 @@ watch(
                                             @click="
                                                 handleCustomerFilter('name')
                                             "
-                                            class="btn text-nowrap btn-sm btn-outline-secondary border rounded-2 border-secondary-subtle py-0"
+                                            class="btn whitespace-nowrap btn-sm btn-outline-secondary border rounded-2 border-secondary-subtle py-0"
                                         >
                                             {{ "Name" }}
                                             <i
@@ -673,7 +673,7 @@ watch(
                                                 v-if="unemployees.length == 0"
                                             >
                                                 <span
-                                                    class="text-secondary fst-italic"
+                                                    class="text-secondary italic"
                                                     >{{
                                                         "No employee found."
                                                     }}</span
@@ -696,7 +696,7 @@ watch(
                                                     }
                                                 "
                                             >
-                                                <span class="d-flex">
+                                                <span class="flex">
                                                     <span
                                                         class="mx-2 text-secondary pe-2"
                                                         >{{

@@ -1,79 +1,71 @@
-<template>
-  <Head>
-    <!-- Bootstrap Icons (CSS global via app.css, Icons via CDN) -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
-  </Head>
-  <div class="internship-layout">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-      <div class="container-fluid">
-        <Link href="/" class="navbar-brand fw-bold">
-          <i class="bi bi-mortarboard"></i> SEEO Internship
-        </Link>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-              <Link href="/internship/certificates" class="nav-link">
-                <i class="bi bi-file-pdf"></i> Sertifikat
-              </Link>
-            </li>
-            <li class="nav-item">
-              <Link :href="route('profile.edit')" class="nav-link">
-                <i class="bi bi-person"></i> Profil
-              </Link>
-            </li>
-            <li class="nav-item">
-              <Link :href="route('logout')" method="post" as="button" class="nav-link btn">
-                <i class="bi bi-box-arrow-right"></i> Keluar
-              </Link>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-
-    <main class="py-4">
-      <slot />
-    </main>
-
-    <footer class="bg-light text-center py-3 mt-4 border-top">
-      <p class="text-muted mb-0">&copy; 2024 SEEO Platform. All rights reserved.</p>
-    </footer>
-  </div>
-</template>
-
 <script setup>
-import { Head, Link } from '@inertiajs/vue3'
-import { route } from 'ziggy-js'
+import { ref } from 'vue';
+import { Link } from '@inertiajs/vue3';
+
+const mobileMenuOpen = ref(false);
+const route = (name, params = {}) => window.route(name, params);
 </script>
 
-<style scoped>
-.internship-layout {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
+<template>
+    <div class="flex min-h-screen flex-col bg-slate-50">
+        <nav class="bg-slate-900 text-white shadow-sm">
+            <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+                <Link href="/" class="inline-flex items-center gap-2 text-lg font-bold tracking-wide text-white no-underline">
+                    <i class="bi bi-mortarboard text-amber-400"></i>
+                    <span>SEEO Internship</span>
+                </Link>
 
-main {
-  flex: 1;
-}
+                <button
+                    type="button"
+                    class="inline-flex items-center justify-center rounded-lg border border-slate-700 p-2 text-slate-200 hover:bg-slate-800 lg:hidden"
+                    @click="mobileMenuOpen = !mobileMenuOpen"
+                    aria-label="Toggle navigation"
+                >
+                    <i class="bi text-xl" :class="mobileMenuOpen ? 'bi-x-lg' : 'bi-list'"></i>
+                </button>
 
-.navbar-brand {
-  font-size: 1.3rem;
-  letter-spacing: 0.5px;
-}
+                <div
+                    class="w-full lg:flex lg:w-auto lg:items-center"
+                    :class="mobileMenuOpen ? 'mt-3 block border-t border-slate-800 pt-3' : 'hidden'"
+                >
+                    <ul class="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-4">
+                        <li>
+                            <Link
+                                :href="route('certificate.index')"
+                                class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 no-underline transition hover:bg-slate-800 hover:text-amber-400"
+                            >
+                                <i class="bi bi-file-pdf"></i> Sertifikat
+                            </Link>
+                        </li>
+                        <li>
+                            <Link
+                                :href="route('profile.edit')"
+                                class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 no-underline transition hover:bg-slate-800 hover:text-amber-400"
+                            >
+                                <i class="bi bi-person"></i> Profil
+                            </Link>
+                        </li>
+                        <li>
+                            <Link
+                                :href="route('logout')"
+                                method="post"
+                                as="button"
+                                class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-red-600/90 hover:text-white"
+                            >
+                                <i class="bi bi-box-arrow-right"></i> Keluar
+                            </Link>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
 
-.nav-link {
-  transition: all 0.3s ease;
-}
+        <main class="flex-1 py-6">
+            <slot />
+        </main>
 
-.nav-link:hover {
-  color: #ffc107 !important;
-}
-
-footer {
-  margin-top: auto;
-}
-</style>
+        <footer class="mt-auto border-t border-slate-200 bg-white py-4 text-center">
+            <p class="m-0 text-xs text-slate-500">&copy; {{ new Date().getFullYear() }} SEEO Platform. All rights reserved.</p>
+        </footer>
+    </div>
+</template>

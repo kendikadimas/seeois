@@ -52,7 +52,7 @@ const printReceipt = async () => {
         <div class="container">
             <div class="row mt-5">
                 <div class="col-12">
-                    <div class="d-flex w-100">
+                    <div class="flex w-full">
                         <span class="mx-auto h1 text-primary-emphasis">{{
                             "Bingo"
                         }}</span>
@@ -71,9 +71,9 @@ const printReceipt = async () => {
                     />
                 </div>
                 <div class="col">
-                    <div class="d-flex">
+                    <div class="flex">
                         <div class="card p-3">
-                            <div class="d-flex">
+                            <div class="flex">
                                 <button
                                     @click="shuffleNumber"
                                     class="btn btn-sm btn-outline-primary border-secondary-subtle"
@@ -93,9 +93,9 @@ const printReceipt = async () => {
             </div>
             <div class="row mt-4">
                 <div class="col-12">
-                    <div class="w-100 d-flex">
+                    <div class="w-full flex">
                         <div class="card p-3" ref="receiptContentRef">
-                            <div class="d-flex mb-3">
+                            <div class="flex mb-3">
                                 <span
                                     class="h4 text-primary-emphasis my-auto me-3"
                                 >
@@ -110,11 +110,11 @@ const printReceipt = async () => {
                                 }}</span>
                             </div>
                             <div
-                                class="w-100 d-flex"
+                                class="w-full flex"
                                 v-for="row in bingo_dimesnion"
                             >
                                 <div
-                                    class="border d-flex"
+                                    class="border flex"
                                     v-for="col in bingo_dimesnion"
                                     style="width: 40px; height: 40px"
                                 >

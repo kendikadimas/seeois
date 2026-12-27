@@ -8,34 +8,34 @@
                 <div class="col-md-3">
                     <div class="card shadow-sm p-3 border-0 bg-white">
                         <div class="text-muted small mb-1">Pending Contribution</div>
-                        <div class="fs-3 fw-bold text-primary">{{ pendingContributionReceipts.length }}</div>
+                        <div class="fs-3 font-bold text-primary">{{ pendingContributionReceipts.length }}</div>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="card shadow-sm p-3 border-0 bg-white">
                         <div class="text-muted small mb-1">Pending Expense</div>
-                        <div class="fs-3 fw-bold text-primary">{{ pendingExpenseItems.length }}</div>
+                        <div class="fs-3 font-bold text-primary">{{ pendingExpenseItems.length }}</div>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="card shadow-sm p-3 border-0 bg-white">
                         <div class="text-muted small mb-1">Pending Disbursement</div>
-                        <div class="fs-3 fw-bold text-primary">{{ pendingDisbursementItems.length }}</div>
+                        <div class="fs-3 font-bold text-primary">{{ pendingDisbursementItems.length }}</div>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="card shadow-sm p-3 border-0 bg-white">
                         <div class="text-muted small mb-1">Pending Letters</div>
-                        <div class="fs-3 fw-bold text-primary">{{ pendingDisbursementLetters.length }}</div>
+                        <div class="fs-3 font-bold text-primary">{{ pendingDisbursementLetters.length }}</div>
                     </div>
                 </div>
             </div>
 
             <!-- Contribution Receipts -->
             <div class="card shadow-sm mb-4 border-0">
-                <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center py-3">
+                <div class="card-header bg-white font-bold flex justify-between items-center py-3">
                     <span>Pending Contribution Receipts</span>
-                    <span class="badge bg-primary rounded-pill">{{ pendingContributionReceipts.length }}</span>
+                    <span class="badge bg-primary rounded-full">{{ pendingContributionReceipts.length }}</span>
                 </div>
                 <div class="table-responsive">
                     <table class="table align-middle mb-0">
@@ -50,13 +50,13 @@
                         <tbody>
                             <tr v-for="item in pendingContributionReceipts" :key="item.id">
                                 <td>
-                                    <div class="fw-medium">{{ item.contribution?.employee?.name || '-' }}</div>
+                                    <div class="font-medium">{{ item.contribution?.employee?.name || '-' }}</div>
                                     <div class="small text-muted">{{ item.contribution?.employee?.role_name }}</div>
                                 </td>
                                 <td><span class="badge bg-info-subtle text-info px-2">{{ item.months }} Bulan</span></td>
                                 <td class="small text-muted">{{ new Date(item.created_at).toLocaleString('id-ID') }}</td>
                                 <td class="text-center">
-                                    <div class="d-flex justify-content-center gap-2">
+                                    <div class="flex justify-center gap-2">
                                         <button @click="previewDoc(`/storage/images/receipt/contribution/${item.receipt}`, `/seeo/staff/contribution/validation/${item.id}`, 'Validasi bukti iuran ini?')" class="btn btn-sm btn-light" title="Preview">
                                             <i class="bi bi-eye text-primary"></i>
                                         </button>
@@ -76,9 +76,9 @@
 
             <!-- Expense Items -->
             <div class="card shadow-sm mb-4 border-0">
-                <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center py-3">
+                <div class="card-header bg-white font-bold flex justify-between items-center py-3">
                     <span>Pending Expense Items (Belanja)</span>
-                    <span class="badge bg-primary rounded-pill">{{ pendingExpenseItems.length }}</span>
+                    <span class="badge bg-primary rounded-full">{{ pendingExpenseItems.length }}</span>
                 </div>
                 <div class="table-responsive">
                     <table class="table align-middle mb-0">
@@ -93,13 +93,13 @@
                         <tbody>
                             <tr v-for="item in pendingExpenseItems" :key="item.id">
                                 <td>
-                                    <div class="fw-medium">{{ item.program?.name || '-' }}</div>
+                                    <div class="font-medium">{{ item.program?.name || '-' }}</div>
                                     <div class="small text-muted">{{ item.program?.department?.name }}</div>
                                 </td>
                                 <td>{{ item.name }}</td>
-                                <td class="fw-bold">Rp {{ item.total_price?.toLocaleString('id-ID') }}</td>
+                                <td class="font-bold">Rp {{ item.total_price?.toLocaleString('id-ID') }}</td>
                                 <td class="text-center">
-                                    <div class="d-flex justify-content-center gap-2">
+                                    <div class="flex justify-center gap-2">
                                         <button @click="previewDoc(`/storage/images/receipt/expense/${item.receipt}`, `/seeo/staff/program/expense/validate/${item.id}`, 'Validasi bukti belanja ini?')" class="btn btn-sm btn-light" title="Preview">
                                             <i class="bi bi-eye text-primary"></i>
                                         </button>
@@ -119,9 +119,9 @@
 
             <!-- Disbursement Items -->
             <div class="card shadow-sm mb-4 border-0">
-                <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center py-3">
+                <div class="card-header bg-white font-bold flex justify-between items-center py-3">
                     <span>Pending Disbursement Items (Pencairan)</span>
-                    <span class="badge bg-primary rounded-pill">{{ pendingDisbursementItems.length }}</span>
+                    <span class="badge bg-primary rounded-full">{{ pendingDisbursementItems.length }}</span>
                 </div>
                 <div class="table-responsive">
                     <table class="table align-middle mb-0">
@@ -137,7 +137,7 @@
                             <tr v-for="item in pendingDisbursementItems" :key="item.id">
                                 <td>{{ item.program?.name || '-' }}</td>
                                 <td>{{ item.name }}</td>
-                                <td class="fw-bold">Rp {{ item.price?.toLocaleString('id-ID') }}</td>
+                                <td class="font-bold">Rp {{ item.price?.toLocaleString('id-ID') }}</td>
                                 <td class="text-center">
                                     <button @click="previewDoc(`/storage/images/receipt/disbursement/${item.reciept}`)" class="btn btn-sm btn-light" title="Preview">
                                         <i class="bi bi-eye text-primary"></i>
@@ -154,9 +154,9 @@
 
             <!-- Disbursement Letters -->
             <div class="card shadow-sm border-0">
-                <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center py-3">
+                <div class="card-header bg-white font-bold flex justify-between items-center py-3">
                     <span>Pending Disbursement Letters (Surat Pencairan)</span>
-                    <span class="badge bg-primary rounded-pill">{{ pendingDisbursementLetters.length }}</span>
+                    <span class="badge bg-primary rounded-full">{{ pendingDisbursementLetters.length }}</span>
                 </div>
                 <div class="table-responsive">
                     <table class="table align-middle mb-0">
@@ -171,13 +171,13 @@
                         <tbody>
                             <tr v-for="item in pendingDisbursementLetters" :key="item.id">
                                 <td>
-                                    <div class="fw-medium text-truncate" style="max-width: 250px;">{{ item.program?.name || '-' }}</div>
+                                    <div class="font-medium truncate" style="max-width: 250px;">{{ item.program?.name || '-' }}</div>
                                     <div class="small text-muted">{{ item.program?.department?.name }}</div>
                                 </td>
                                 <td>{{ item.program?.pic?.name }}</td>
                                 <td class="small text-muted">{{ new Date(item.created_at).toLocaleString('id-ID') }}</td>
                                 <td class="text-center">
-                                    <div class="d-flex justify-content-center gap-2">
+                                    <div class="flex justify-center gap-2">
                                         <button @click="previewDoc(`/storage/document/letter/disbursement/${item.letter}`)" class="btn btn-sm btn-light" title="Preview PDF">
                                             <i class="bi bi-file-earmark-pdf text-danger"></i>
                                         </button>
@@ -204,13 +204,13 @@
             <div class="modal-dialog modal-xl modal-dialog-centered">
                 <div class="modal-content border-0 shadow-lg">
                     <div class="modal-header bg-light">
-                        <h5 class="modal-title fw-bold">Document Preview</h5>
+                        <h5 class="modal-title font-bold">Document Preview</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <div class="modal-body p-0 bg-secondary bg-opacity-10 d-flex justify-content-center align-items-center" style="min-height: 400px; max-height: 85vh; overflow: auto;">
+                    <div class="modal-body p-0 bg-secondary bg-opacity-10 flex justify-center items-center" style="min-height: 400px; max-height: 85vh; overflow: auto;">
                         <template v-if="previewUrl">
                             <img v-if="isImage(previewUrl)" :src="previewUrl" class="img-fluid shadow-sm" alt="Preview">
-                            <iframe v-else :src="previewUrl" class="w-100" style="height: 75vh;" frameborder="0"></iframe>
+                            <iframe v-else :src="previewUrl" class="w-full" style="height: 75vh;" frameborder="0"></iframe>
                         </template>
                         <div v-else class="text-muted">Loading...</div>
                     </div>
@@ -230,6 +230,7 @@
 </template>
 
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from '@/Layouts/StaffLayout.vue';
 import ModalConfirmation from "@/Components/ModalConfirmation.vue";
 import { Head, Link } from '@inertiajs/vue3';
@@ -250,8 +251,8 @@ const currentValidateMessage = ref(null);
 let bootstrapModal = null;
 
 onMounted(() => {
-    if (typeof window.bootstrap !== 'undefined') {
-        bootstrapModal = new window.bootstrap.Modal(previewModalRef.value);
+    if (typeof document !== 'undefined') {
+        bootstrapModal = new Modal(previewModalRef.value);
     }
 });
 

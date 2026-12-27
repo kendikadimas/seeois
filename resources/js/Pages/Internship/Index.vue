@@ -745,6 +745,7 @@
 </template>
 
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from "@/Layouts/StaffLayout.vue";
 import { Head, useForm } from "@inertiajs/vue3";
 import { ref, computed, watch } from 'vue';
@@ -954,7 +955,7 @@ watch(totalPages, (newTotalPages) => {
 
 // Methods
 const showDivisionStatsModal = () => {
-    const modal = new bootstrap.Modal(divisionStatsModal.value);
+    const modal = new Modal(divisionStatsModal.value);
     modal.show();
 };
 
@@ -973,7 +974,7 @@ const sendDecision = async (status) => {
         preserveScroll: true,
         onSuccess: () => {
             reviewForm.reset();
-            const modal = bootstrap.Modal.getOrCreateInstance(detailModal.value);
+            const modal = Modal.getOrCreateInstance(detailModal.value);
             modal.hide();
         },
     });
@@ -1008,13 +1009,13 @@ const trackWhatsAppClick = (name) => {
 
 const showDetailModal = (app) => {
     selectedApp.value = app;
-    const modal = new bootstrap.Modal(detailModal.value);
+    const modal = new Modal(detailModal.value);
     modal.show();
 };
 
 const viewKRS = (app) => {
     selectedKRSApp.value = app;
-    const modal = new bootstrap.Modal(krsModal.value);
+    const modal = new Modal(krsModal.value);
     modal.show();
     
     // Log aksi untuk tracking

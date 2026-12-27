@@ -84,26 +84,26 @@ function toggleValidation(logId) {
                 <div class="col-12">
                     <div class="row g-3 mb-3">
                         <div class="col-4">
-                            <div class="card border-0 shadow-sm h-100">
+                            <div class="card border-0 shadow-sm h-full">
                                 <div class="card-body p-2 p-md-3">
                                     <div class="text-muted small">Total Logbook</div>
-                                    <div class="fs-3 fw-bold">{{ totalLogs }}</div>
+                                    <div class="fs-3 font-bold">{{ totalLogs }}</div>
                                 </div>
                             </div>
                         </div>
                         <div class="col-4">
-                            <div class="card border-0 shadow-sm h-100">
+                            <div class="card border-0 shadow-sm h-full">
                                 <div class="card-body p-2 p-md-3">
                                     <div class="text-muted small">Sudah Valid</div>
-                                    <div class="fs-3 fw-bold">{{ validatedLogs }}</div>
+                                    <div class="fs-3 font-bold">{{ validatedLogs }}</div>
                                 </div>
                             </div>
                         </div>
                         <div class="col-4">
-                            <div class="card border-0 shadow-sm h-100">
+                            <div class="card border-0 shadow-sm h-full">
                                 <div class="card-body p-2 p-md-3">
                                     <div class="text-muted small">Menunggu Validasi</div>
-                                    <div class="fs-3 fw-bold">{{ pendingLogs }}</div>
+                                    <div class="fs-3 font-bold">{{ pendingLogs }}</div>
                                 </div>
                             </div>
                         </div>
@@ -118,14 +118,14 @@ function toggleValidation(logId) {
                 </div>
 
                 <div class="col-12 col-xl-4">
-                    <div class="card border-0 shadow-sm h-100">
+                    <div class="card border-0 shadow-sm h-full">
                         <div class="card-header bg-transparent border-0 pt-4 pb-0">
                             <h5 class="mb-0">Ringkasan Staff</h5>
                         </div>
                         <div class="card-body">
-                            <div v-for="staff in staffSummary" :key="staff.id" class="d-flex justify-content-between py-2 border-bottom">
+                            <div v-for="staff in staffSummary" :key="staff.id" class="flex justify-between py-2 border-b">
                                 <div>
-                                    <div class="fw-semibold">{{ staff.name }}</div>
+                                    <div class="font-semibold">{{ staff.name }}</div>
                                     <div class="text-muted small">Role {{ staff.roles_id }}</div>
                                 </div>
                                 <span class="badge bg-primary">{{ staff.logbooks_count }}</span>
@@ -153,10 +153,10 @@ function toggleValidation(logId) {
                                     </select>
                                 </div>
                                 <div class="col-md-3 text-md-end">
-                                    <button class="btn btn-outline-secondary w-100" @click="logSearch = ''; validationFilter = 'all'">Reset Filter</button>
+                                    <button class="btn btn-outline-secondary w-full" @click="logSearch = ''; validationFilter = 'all'">Reset Filter</button>
                                 </div>
                             </div>
-                            <div class="table-responsive d-none d-md-block">
+                            <div class="table-responsive hidden md:block">
                                 <table class="table align-middle mb-0">
                                     <thead>
                                         <tr>
@@ -173,14 +173,14 @@ function toggleValidation(logId) {
                                             <td>{{ log.employee?.name ?? '-' }}</td>
                                             <td>{{ log.program?.name ?? '-' }}</td>
                                             <td class="logbook-title-cell">{{ log.title }}</td>
-                                            <td class="text-nowrap">{{ formatDateOnly(log.date_time) }} {{ formatTime(log.date_time) }}</td>
+                                            <td class="whitespace-nowrap">{{ formatDateOnly(log.date_time) }} {{ formatTime(log.date_time) }}</td>
                                             <td>
                                                 <span class="badge" :class="log.validated ? 'bg-success' : 'bg-warning text-dark'">
                                                     {{ log.validated ? 'Valid' : 'Menunggu' }}
                                                 </span>
                                             </td>
-                                            <td class="text-end">
-                                                <button class="btn btn-outline-primary btn-sm text-nowrap" @click="toggleValidation(log.id)">
+                                            <td class="text-right">
+                                                <button class="btn btn-outline-primary btn-sm whitespace-nowrap" @click="toggleValidation(log.id)">
                                                     {{ log.validated ? 'Batal Validasi' : 'Validasi' }}
                                                 </button>
                                             </td>
@@ -189,27 +189,27 @@ function toggleValidation(logId) {
                                 </table>
                             </div>
 
-                            <div class="d-md-none logbook-mobile-list">
+                            <div class="md:hidden logbook-mobile-list">
                                 <article
                                     v-for="log in filteredLogs"
                                     :key="`mobile-${log.id}`"
                                     class="logbook-mobile-card"
                                 >
-                                    <div class="d-flex align-items-start gap-2">
-                                        <div class="min-w-0 flex-grow-1">
-                                            <div class="fw-semibold text-dark text-break">
+                                    <div class="flex items-start gap-2">
+                                        <div class="min-w-0 grow">
+                                            <div class="font-semibold text-dark break-words">
                                                 {{ log.employee?.name ?? '-' }}
                                             </div>
-                                            <div class="small text-primary text-break">
+                                            <div class="small text-primary break-words">
                                                 {{ log.program?.name ?? '-' }}
                                             </div>
                                         </div>
-                                        <span class="badge flex-shrink-0" :class="log.validated ? 'bg-success' : 'bg-warning text-dark'">
+                                        <span class="badge shrink-0" :class="log.validated ? 'bg-success' : 'bg-warning text-dark'">
                                             {{ log.validated ? 'Valid' : 'Menunggu' }}
                                         </span>
                                     </div>
                                     <p class="logbook-mobile-title mb-2 mt-2">{{ log.title }}</p>
-                                    <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
+                                    <div class="flex flex-col flex-sm-row align-items-sm-center gap-2">
                                         <small class="text-muted me-sm-auto">
                                             <i class="bi bi-calendar3 me-1"></i>
                                             {{ formatDateOnly(log.date_time) }} {{ formatTime(log.date_time) }}

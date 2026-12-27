@@ -1,4 +1,5 @@
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from "@/Layouts/StaffLayout.vue";
 import InputError from "@/Components/InputError.vue";
 import Notif from "@/Components/Notif.vue";
@@ -75,7 +76,7 @@ function handleSubmitFilter(category) {
 function showNewStandModal(is_show) {
     if (modalNewStand.value == null) {
         const modal = document.getElementById("newStandModal");
-        modalNewStand.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalNewStand.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         form_new_stand.clearErrors();
@@ -171,35 +172,35 @@ watch(
         </template>
 
         <div class="container-fluid py-3 py-md-4">
-            <section class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 stand-hero">
-                <div class="card-body p-4 p-lg-5 d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+            <section class="card border-0 shadow-sm rounded-xl overflow-hidden mb-4 stand-hero">
+                <div class="card-body p-4 p-lg-5 flex flex-col flex-lg-row justify-between align-items-lg-center gap-3">
                     <div>
-                        <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle mb-2">
+                        <span class="badge rounded-full bg-primary-subtle text-primary border border-primary-subtle mb-2">
                             <i class="bi bi-shop me-1"></i> Operasional Penjualan
                         </span>
-                        <h2 class="fw-bold mb-1">Manajemen Stand</h2>
+                        <h2 class="font-bold mb-1">Manajemen Stand</h2>
                         <p class="text-muted mb-0">Buat stand, tentukan penanggung jawab, lalu kelola menu, bahan, kasir, dan penjualannya.</p>
                     </div>
                     <button
                         v-if="canManageStands"
                         type="button"
-                        class="btn btn-primary btn-lg rounded-pill px-4 align-self-start align-self-lg-center"
+                        class="btn btn-primary btn-lg rounded-full px-4 self-start align-self-lg-center"
                         @click="showNewStandModal(true)"
                     >
                         <i class="bi bi-plus-circle-fill me-2"></i>Tambah Stand Baru
                     </button>
-                    <div v-else class="alert alert-light border mb-0 py-2 px-3 small align-self-start align-self-lg-center">
+                    <div v-else class="alert alert-light border mb-0 py-2 px-3 small self-start align-self-lg-center">
                         <i class="bi bi-lock me-1 text-primary"></i>Pembuatan stand hanya tersedia untuk COO dan Super Admin.
                     </div>
                 </div>
             </section>
 
-            <section class="card border-0 shadow-sm rounded-4 mb-4">
+            <section class="card border-0 shadow-sm rounded-xl mb-4">
                 <div class="card-body p-3 p-md-4">
-                    <div class="d-flex flex-column flex-xl-row justify-content-between gap-3">
+                    <div class="flex flex-col flex-xl-row justify-between gap-3">
                         <div>
-                            <label class="form-label small fw-bold text-secondary mb-2">Periode kepengurusan</label>
-                            <div class="d-flex flex-wrap gap-2">
+                            <label class="form-label small font-bold text-secondary mb-2">Periode kepengurusan</label>
+                            <div class="flex flex-wrap gap-2">
                                 <a
                                     v-for="year in governance_years"
                                     :key="year.id"
@@ -207,25 +208,25 @@ watch(
                                     :class="['btn btn-sm rounded-pill px-3', selected_year_id === year.id ? 'btn-primary' : 'btn-outline-secondary']"
                                 >
                                     {{ year.year }}
-                                    <span v-if="year.is_active" class="badge rounded-pill bg-info text-dark ms-1">Aktif</span>
+                                    <span v-if="year.is_active" class="badge rounded-full bg-info text-dark ms-1">Aktif</span>
                                 </a>
                             </div>
                         </div>
 
                         <div>
-                            <label class="form-label small fw-bold text-secondary mb-2">Urutkan dan tampilkan</label>
-                            <div class="d-flex flex-wrap gap-2">
-                                <button type="button" @click="handleSubmitFilter('name')" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                            <label class="form-label small font-bold text-secondary mb-2">Urutkan dan tampilkan</label>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" @click="handleSubmitFilter('name')" class="btn btn-sm btn-outline-secondary rounded-full px-3">
                                     <i class="bi bi-sort-alpha-down me-1"></i>Nama
                                     <i v-if="filter.category === 'name'" :class="filter.order === 'asc' ? 'bi bi-arrow-up' : 'bi bi-arrow-down'"></i>
                                 </button>
-                                <button type="button" @click="handleSubmitFilter('date')" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                                <button type="button" @click="handleSubmitFilter('date')" class="btn btn-sm btn-outline-secondary rounded-full px-3">
                                     <i class="bi bi-calendar3 me-1"></i>Tanggal
                                     <i v-if="filter.category === 'date'" :class="filter.order === 'asc' ? 'bi bi-arrow-up' : 'bi bi-arrow-down'"></i>
                                 </button>
                                 <button
                                     type="button"
-                                    class="btn btn-sm rounded-pill px-3"
+                                    class="btn btn-sm rounded-full px-3"
                                     :class="filter.active ? 'btn-success' : 'btn-outline-success'"
                                     @click="form_filter.active = !filter.active; handleSubmitFilter()"
                                 >
@@ -242,28 +243,28 @@ watch(
                     <a
                         :href="route('food.stand.detail', { id: stand.id })"
                         @click="debugOpenStandDetail(stand)"
-                        class="text-decoration-none"
+                        class="no-underline"
                     >
-                        <article class="card stand-card border-0 shadow-sm h-100 rounded-4">
+                        <article class="card stand-card border-0 shadow-sm h-full rounded-xl">
                             <div class="card-body p-4">
-                                <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                                <div class="flex justify-between items-start gap-3 mb-3">
                                     <div class="stand-icon"><i class="bi bi-shop-window"></i></div>
                                     <span
-                                        class="badge rounded-pill"
+                                        class="badge rounded-full"
                                         :class="(stand?.menu_lock || 0) > 0 && (stand?.sale_validation || 0) == 0 ? 'text-bg-success' : 'text-bg-secondary'"
                                     >
                                         {{ (stand?.menu_lock || 0) > 0 && (stand?.sale_validation || 0) == 0 ? 'Aktif' : 'Belum aktif' }}
                                     </span>
                                 </div>
-                                <h5 class="fw-bold text-dark mb-2">{{ stand?.name || 'Stand tanpa nama' }}</h5>
-                                <div class="d-grid gap-2 small text-muted">
+                                <h5 class="font-bold text-dark mb-2">{{ stand?.name || 'Stand tanpa nama' }}</h5>
+                                <div class="grid gap-2 small text-muted">
                                     <span><i class="bi bi-geo-alt me-2 text-primary"></i>{{ stand?.place || 'Lokasi belum diisi' }}</span>
                                     <span><i class="bi bi-person-badge me-2 text-primary"></i>PIC: {{ stand?.pic?.name || 'Belum ditentukan' }}</span>
                                     <span><i class="bi bi-calendar-event me-2 text-primary"></i>{{ stand?.date ? formatDateOnly(stand.date) : 'Tanggal belum diisi' }}</span>
                                     <span><i class="bi bi-bag-check me-2 text-primary"></i>{{ standTypeLabel(stand?.type) }}</span>
                                 </div>
                             </div>
-                            <div class="card-footer bg-transparent border-top px-4 py-3 d-flex justify-content-between align-items-center text-primary fw-semibold small">
+                            <div class="card-footer bg-transparent border-t px-4 py-3 flex justify-between items-center text-primary font-semibold small">
                                 <span>Buka dan kelola stand</span><i class="bi bi-arrow-right"></i>
                             </div>
                         </article>
@@ -271,17 +272,17 @@ watch(
                 </div>
             </div>
 
-            <section v-else class="card border-0 shadow-sm rounded-4">
+            <section v-else class="card border-0 shadow-sm rounded-xl">
                 <div class="card-body text-center py-5 px-3">
                     <div class="empty-icon mx-auto mb-3"><i class="bi bi-shop"></i></div>
-                    <h4 class="fw-bold">Belum ada stand pada periode ini</h4>
+                    <h4 class="font-bold">Belum ada stand pada periode ini</h4>
                     <p class="text-muted mx-auto" style="max-width: 520px;">
                         Stand adalah tempat utama untuk mengelola menu, bahan belanja, tim produksi, kasir, stok, dan transaksi.
                     </p>
-                    <button v-if="canManageStands" type="button" class="btn btn-primary rounded-pill px-4" @click="showNewStandModal(true)">
+                    <button v-if="canManageStands" type="button" class="btn btn-primary rounded-full px-4" @click="showNewStandModal(true)">
                         <i class="bi bi-plus-circle me-2"></i>Buat Stand Pertama
                     </button>
-                    <div v-else class="alert alert-light border d-inline-flex align-items-center gap-2 mb-0 text-start">
+                    <div v-else class="alert alert-light border inline-flex items-center gap-2 mb-0 text-left">
                         <i class="bi bi-info-circle text-primary"></i>
                         <span>Hanya COO atau Super Admin yang dapat membuat stand. Hubungi pengelola jika stand yang dibutuhkan belum tersedia.</span>
                     </div>
@@ -301,10 +302,10 @@ watch(
         aria-hidden="true"
     >
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg mx-3 rounded-4 overflow-hidden">
+            <div class="modal-content border-0 shadow-lg mx-3 rounded-xl overflow-hidden">
                 <div class="modal-header border-0 bg-primary text-white p-4">
                     <div>
-                        <h5 id="newStandModalLabel" class="modal-title fw-bold"><i class="bi bi-shop-window me-2"></i>Tambah Stand Baru</h5>
+                        <h5 id="newStandModalLabel" class="modal-title font-bold"><i class="bi bi-shop-window me-2"></i>Tambah Stand Baru</h5>
                         <small class="text-white text-opacity-75">Lengkapi identitas dasar. Menu dan anggota tim dapat ditambahkan setelah stand dibuat.</small>
                     </div>
                     <button
@@ -317,7 +318,7 @@ watch(
                 <form @submit.prevent="handleNewStand()">
                     <div class="modal-body p-4">
                         <div class="mb-3">
-                                <label for="stand_name" class="form-label fw-semibold">Nama stand <span class="text-danger">*</span></label>
+                                <label for="stand_name" class="form-label font-semibold">Nama stand <span class="text-danger">*</span></label>
                                 <input
                                     type="text"
                                     class="form-control"
@@ -330,7 +331,7 @@ watch(
                                 <InputError :message="form_new_stand.errors.name" class="mt-2" />
                         </div>
                         <div class="mb-3">
-                                <label for="stand_place" class="form-label fw-semibold">Lokasi <span class="text-danger">*</span></label>
+                                <label for="stand_place" class="form-label font-semibold">Lokasi <span class="text-danger">*</span></label>
                                 <input
                                     type="text"
                                     class="form-control"
@@ -344,7 +345,7 @@ watch(
                         </div>
                         <div class="row g-3 mb-3">
                             <div class="col-sm-6">
-                                <label for="stand_date" class="form-label fw-semibold">Tanggal mulai <span class="text-danger">*</span></label>
+                                <label for="stand_date" class="form-label font-semibold">Tanggal mulai <span class="text-danger">*</span></label>
                                 <input
                                     type="date"
                                     class="form-control"
@@ -356,7 +357,7 @@ watch(
                                 <InputError :message="form_new_stand.errors.date" class="mt-2" />
                             </div>
                             <div class="col-sm-6">
-                                <label for="stand_type" class="form-label fw-semibold">Sistem penjualan <span class="text-danger">*</span></label>
+                                <label for="stand_type" class="form-label font-semibold">Sistem penjualan <span class="text-danger">*</span></label>
                                 <select
                                     id="stand_type"
                                     class="form-select"
@@ -381,9 +382,9 @@ watch(
                             </div>
                         </div>
                         <div>
-                                <label for="stand_pic" class="form-label fw-semibold">Penanggung jawab (PIC) <span class="text-danger">*</span></label>
+                                <label for="stand_pic" class="form-label font-semibold">Penanggung jawab (PIC) <span class="text-danger">*</span></label>
                                 <v-select
-                                    class="bg-white text-nowrap"
+                                    class="bg-white whitespace-nowrap"
                                     :options="staff_list"
                                     :getOptionLabel="safeNameLabel"
                                     label="name"

@@ -168,11 +168,11 @@ watch(
         <Notif ref="toastNotifRef" />
         <!-- Header -->
         <div
-            class="card rounded-0 bg-warning bg-opacity-50 position-fixed start-50 translate-middle-x z-3"
+            class="card rounded-none bg-warning bg-opacity-50 fixed start-50 translate-middle-x z-3"
             :style="headerStyle"
         >
             <div class="card shadow-lg mx-auto px-3 py-3">
-                <div class="d-flex text-primary-emphasis">
+                <div class="flex text-primary-emphasis">
                     <button
                         class="btn btn-sm btn-light text-primary"
                         @click="
@@ -182,15 +182,15 @@ watch(
                         "
                     >
                         <i class="bi bi-chevron-left"></i>
-                        <span class="d-none d-lg-inline ms-2">{{
+                        <span class="hidden d-lg-inline ms-2">{{
                             "Back"
                         }}</span>
                     </button>
                     <div
-                        class="border-start border-primary border-2 mx-2 mx-lg-4"
+                        class="border-l border-primary border-2 mx-2 mx-lg-4"
                     ></div>
 
-                    <div class="d-flex">
+                    <div class="flex">
                         <span class="h5 my-auto">
                             {{
                                 isLargeScreen
@@ -207,13 +207,13 @@ watch(
             <div class="row g-4">
                 <div class="col-12 col-xl-7">
                     <div class="card bg-white shadow-sm">
-                        <div class="d-flex shadow-sm p-3 bg-white rounded-top">
+                        <div class="flex shadow-sm p-3 bg-white rounded-top">
                             <span class="h6 text-primary-emphasis mb-0">
                                 <i class="bi bi-cart4 me-2"></i>
                                 {{ "Order Detail" }}
                             </span>
                         </div>
-                        <div class="d-flex px-3 py-2">
+                        <div class="flex px-3 py-2">
                             <span class="text-secondary h6 mb-0">
                                 {{ "Menu" }}
                             </span>
@@ -266,7 +266,7 @@ watch(
                                         ) in transaction.order_list"
                                     >
                                         <div
-                                            class="float-start p-2"
+                                            class="float-left p-2"
                                             :style="{
                                                 width: isLargeScreen
                                                     ? '15%'
@@ -289,7 +289,7 @@ watch(
                                             />
                                         </div>
                                         <div
-                                            class="float-end py-2 my-auto"
+                                            class="float-right py-2 my-auto"
                                             :style="{
                                                 width: isLargeScreen
                                                     ? '85%'
@@ -297,7 +297,7 @@ watch(
                                             }"
                                         >
                                             <span
-                                                class="d-block text-primary-emphasis"
+                                                class="block text-primary-emphasis"
                                                 >{{
                                                     "( " +
                                                     item.qty +
@@ -305,10 +305,10 @@ watch(
                                                     item.name
                                                 }}</span
                                             >
-                                            <div class="d-flex">
+                                            <div class="flex">
                                                 <div class="">
                                                     <span
-                                                        class="d-inline-block text-secondary my-auto"
+                                                        class="inline-block text-secondary my-auto"
                                                         style="
                                                             width: 2.5rem;
                                                             font-size: 0.8rem;
@@ -322,7 +322,7 @@ watch(
                                                 </div>
                                                 <div class="ms-auto">
                                                     <span
-                                                        class="d-inline-block text-secondary my-auto"
+                                                        class="inline-block text-secondary my-auto"
                                                         style="
                                                             width: 2.5rem;
                                                             font-size: 0.8rem;
@@ -330,7 +330,7 @@ watch(
                                                         >{{ "Total" }}</span
                                                     >
                                                     <span
-                                                        class="h6 d-inline-block"
+                                                        class="h6 inline-block"
                                                         style="width: 6rem"
                                                         >{{
                                                             ": " +
@@ -347,12 +347,12 @@ watch(
                                 </li>
                             </div>
                         </div>
-                        <div class="d-flex px-3 py-2">
+                        <div class="flex px-3 py-2">
                             <span class="text-secondary h6 mb-0">
                                 {{ "Transaction" }}
                             </span>
                         </div>
-                        <div class="d-flex mt-2 px-3">
+                        <div class="flex mt-2 px-3">
                             <span class="text-secondary">
                                 {{ "Subtotal" }}
                             </span>
@@ -360,7 +360,7 @@ watch(
                                 {{ formatIDR(total_price ?? 0) }}
                             </span>
                         </div>
-                        <div class="d-flex mt-2 px-3">
+                        <div class="flex mt-2 px-3">
                             <span class="text-secondary my-auto">
                                 {{ "Voucher" }}
                             </span>
@@ -374,7 +374,7 @@ watch(
                                 }}
                             </div>
                         </div>
-                        <div class="d-flex mt-2 px-3">
+                        <div class="flex mt-2 px-3">
                             <span class="text-secondary">
                                 {{ "Discount" }}
                             </span>
@@ -383,7 +383,7 @@ watch(
                             >
                         </div>
                         <div
-                            class="d-flex mt-2 rounded bg-warning bg-opacity-25 p-2 mx-3 mb-3"
+                            class="flex mt-2 rounded bg-warning bg-opacity-25 p-2 mx-3 mb-3"
                         >
                             <span>{{ "Total" }}</span>
                             <span
@@ -397,27 +397,27 @@ watch(
                 <div class="col-12 col-xl-5">
                     <div class="card p-3 shadow-sm">
                         <div
-                            class="d-flex border-bottom border-primary border-2 pb-2"
+                            class="flex border-b border-primary border-2 pb-2"
                         >
                             <span class="mb-0 h6 text-primary-emphasis">
                                 <i class="fa-solid fa-cash-register me-2"></i
                                 >{{ "PAYMENT" }}</span
                             >
                         </div>
-                        <div class="d-flex mt-2">
+                        <div class="flex mt-2">
                             <span
                                 class="text-secondary"
                                 style="font-size: 0.8rem"
                                 >{{ "Order Type" }}</span
                             >
                         </div>
-                        <div class="d-flex">
+                        <div class="flex">
                             <div
                                 v-if="
                                     format(new Date(), 'yyyy-MM-dd') ==
                                     format(new Date(stand.date), 'yyyy-MM-dd')
                                 "
-                                class="w-50 rounded card-bg-hover-warning"
+                                class="w-1/2 rounded card-bg-hover-warning"
                             >
                                 <div :class="'card bg-warning bg-opacity-10'">
                                     <span :class="'mx-auto text-dark'"
@@ -433,7 +433,7 @@ watch(
                                     format(new Date(), 'yyyy-MM-dd') <
                                     format(new Date(stand.date), 'yyyy-MM-dd')
                                 "
-                                class="w-50 rounded card-bg-hover-warning"
+                                class="w-1/2 rounded card-bg-hover-warning"
                             >
                                 <div :class="'card bg-warning bg-opacity-10'">
                                     <span :class="'mx-auto text-dark'"
@@ -445,17 +445,17 @@ watch(
                                 </div>
                             </div>
                         </div>
-                        <div class="d-flex mt-2">
+                        <div class="flex mt-2">
                             <span
                                 class="text-secondary"
                                 style="font-size: 0.8rem"
                                 >{{ "Send Option" }}</span
                             >
                         </div>
-                        <div class="d-flex">
+                        <div class="flex">
                             <div
                                 v-if="stand.type != 1"
-                                class="w-50 rounded card-bg-hover-warning"
+                                class="w-1/2 rounded card-bg-hover-warning"
                                 @click="send_option = 'pick_up'"
                             >
                                 <div
@@ -481,7 +481,7 @@ watch(
                                 </div>
                             </div>
                             <div
-                                class="w-50 rounded card-bg-hover-warning"
+                                class="w-1/2 rounded card-bg-hover-warning"
                                 @click="send_option = 'delivery'"
                             >
                                 <div
@@ -507,7 +507,7 @@ watch(
                                 </div>
                             </div>
                         </div>
-                        <div class="d-flex mt-2">
+                        <div class="flex mt-2">
                             <span
                                 class="text-secondary"
                                 style="font-size: 0.8rem"
@@ -518,21 +518,21 @@ watch(
                                 }}</span
                             >
                         </div>
-                        <div class="d-flex my-1">
+                        <div class="flex my-1">
                             <span class="text-warning-emphasis h6 mb-0">{{
                                 format(stand.date, "EEEE, dd MMM yyy")
                             }}</span>
                         </div>
-                        <div class="d-flex mt-2">
+                        <div class="flex mt-2">
                             <span
                                 class="text-secondary"
                                 style="font-size: 0.8rem"
                                 >{{ "Payment Method" }}</span
                             >
                         </div>
-                        <div class="d-flex">
+                        <div class="flex">
                             <div
-                                class="w-50 rounded card-bg-hover-warning"
+                                class="w-1/2 rounded card-bg-hover-warning"
                                 @click="payment_method = ''"
                             >
                                 <div
@@ -559,7 +559,7 @@ watch(
                                 </div>
                             </div>
                             <div
-                                class="w-50 rounded card-bg-hover-warning"
+                                class="w-1/2 rounded card-bg-hover-warning"
                                 @click="payment_method = ''"
                             >
                                 <div
@@ -579,7 +579,7 @@ watch(
                                         "
                                     >
                                         <svg
-                                            class="icon icon-dana d-inline rounded-circle border-primary border"
+                                            class="icon icon-dana inline rounded-full border-primary border"
                                             style="
                                                 width: 1rem;
                                                 height: 1rem;
@@ -593,13 +593,13 @@ watch(
                                 </div>
                             </div>
                         </div>
-                        <div class="d-flex mt-3">
+                        <div class="flex mt-3">
                             <button
                                 type="button"
                                 data-bs-toggle="collapse"
                                 data-bs-target=".multi-collapse"
                                 aria-controls="paymentGuideCollapseCash paymentGuideCollapseDana"
-                                class="btn btn-outline-secondary btn-sm py-0 w-100 border"
+                                class="btn btn-outline-secondary btn-sm py-0 w-full border"
                             >
                                 <span style="font-size: 0.8rem">{{
                                     "Payment Guide"
@@ -632,14 +632,14 @@ watch(
                                         >
                                             <p class="mb-0">{{ item.text }}</p>
                                             <p
-                                                class="mb-0 text-secondary fst-italic"
+                                                class="mb-0 text-secondary italic"
                                             >
                                                 {{ item.sub }}
                                             </p>
                                         </ul>
                                     </li>
                                 </div>
-                                <div class="d-flex mt-2">
+                                <div class="flex mt-2">
                                     <span
                                         class="text-secondary"
                                         style="font-size: 0.8rem"
@@ -700,21 +700,21 @@ watch(
                                         >
                                             <p class="mb-0">{{ item.text }}</p>
                                             <p
-                                                class="mb-0 text-secondary fst-italic"
+                                                class="mb-0 text-secondary italic"
                                             >
                                                 {{ item.sub }}
                                             </p>
                                         </ul>
                                     </li>
                                 </div>
-                                <div class="d-flex mt-2">
+                                <div class="flex mt-2">
                                     <span
                                         class="text-secondary"
                                         style="font-size: 0.8rem"
                                         >{{ "DANA Contact" }}
                                     </span>
                                 </div>
-                                <div class="d-flex">
+                                <div class="flex">
                                     <span class="text-secondary" style="">
                                         {{ dana_contact.name + " - " }}
                                         <span class="text-dark">{{
@@ -726,19 +726,19 @@ watch(
                                         @click="copyDanaContact()"
                                     ></i>
                                 </div>
-                                <div class="d-flex mt-2">
+                                <div class="flex mt-2">
                                     <span
                                         class="text-secondary"
                                         style="font-size: 0.8rem"
                                         >{{ "Total Transaction" }}
                                     </span>
                                 </div>
-                                <div class="d-flex">
+                                <div class="flex">
                                     <span class="h6" style="">{{
                                         formatIDR(transaction.transaction)
                                     }}</span>
                                 </div>
-                                <div class="d-flex mt-2">
+                                <div class="flex mt-2">
                                     <span
                                         class="text-secondary"
                                         style="font-size: 0.8rem"
@@ -765,7 +765,7 @@ watch(
                                     <input
                                         ref="inputDanaReceiptRef"
                                         type="file"
-                                        class="d-none"
+                                        class="hidden"
                                         @change="handleFileUploadDanaReceipt"
                                     />
                                     <input
@@ -780,10 +780,10 @@ watch(
                                 </div>
                             </div>
                         </transition>
-                        <div class="d-flex mt-3">
+                        <div class="flex mt-3">
                             <button
                                 type="button"
-                                class="btn btn-sm btn-warning w-100"
+                                class="btn btn-sm btn-warning w-full"
                                 @click="handleAddTransaction()"
                             >
                                 <span class="h6 mb-0">

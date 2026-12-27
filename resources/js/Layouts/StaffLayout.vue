@@ -1,15 +1,21 @@
 <script setup>
+import { Offcanvas } from '@/utils/uiRuntime';
 import ModalConfirmation from "@/Components/ModalConfirmation.vue";
 import RoleWorkflowGuideModal from "@/Components/RoleWorkflowGuideModal.vue";
 import WelcomeBanner from "@/Components/WelcomeBanner.vue";
 import { getRoleWorkflow } from "@/utils/roleWorkflows";
-import { Head, usePage, router } from "@inertiajs/vue3";
+import { Head, Link, usePage, router } from "@inertiajs/vue3";
 import { ref, watch, computed, onMounted, onBeforeUnmount, nextTick } from "vue";
+
+// Preserve sidebar scroll position & search across Inertia module transitions
+let savedSidebarScroll = 0;
+let savedSearchKeyword = '';
 
 const logoSrc = '/images/assets/logo.png';
 
 const page = usePage();
 const sidebarRef = ref(null);
+const sidebarScrollRef = ref(null);
 const offcanvasInstance = ref(null);
 const modalConfirmationRef = ref(null);
 const guideModalRef = ref(null);
@@ -98,8 +104,11 @@ const welcomeSteps = computed(() => [
     { icon: 'bi-wallet2', text: 'Cek pembayaran IWP', action: route('staff.iwp-payment') },
 ]);
 
-// Live Search Filter for Navigation Menu
-const searchKeyword = ref('');
+// Live Search Filter for Navigation Menu (persists across SPA navigation)
+const searchKeyword = ref(savedSearchKeyword);
+watch(searchKeyword, (val) => {
+    savedSearchKeyword = val;
+});
 
 // === 1. PRIMARY ROLE WORKSPACE ITEMS (Displayed prominently at top) ===
 const primary_workspace_items = computed(() => {
@@ -538,6 +547,18 @@ function openGuideModal(roleId = null) {
 }
 
 let timeInterval = null;
+let removeStartListener = null;
+
+function handleSidebarScroll(e) {
+    savedSidebarScroll = e.target.scrollTop;
+}
+
+function closeMobileSidebar() {
+    if (typeof window !== 'undefined' && window.innerWidth < 992 && offcanvasInstance.value) {
+        offcanvasInstance.value.hide();
+    }
+}
+
 const handleViewportResize = () => {
     if (window.innerWidth >= 992 && offcanvasInstance.value) {
         offcanvasInstance.value.hide();
@@ -547,11 +568,22 @@ const handleViewportResize = () => {
 onMounted(async () => {
     updateTime();
     timeInterval = setInterval(updateTime, 1000);
+
+    removeStartListener = router.on('start', () => {
+        if (sidebarScrollRef.value) {
+            savedSidebarScroll = sidebarScrollRef.value.scrollTop;
+        }
+    });
+
     await nextTick();
 
-    if (typeof window.bootstrap !== 'undefined' && sidebarRef.value) {
+    if (sidebarScrollRef.value && savedSidebarScroll > 0) {
+        sidebarScrollRef.value.scrollTop = savedSidebarScroll;
+    }
+
+    if (typeof document !== 'undefined' && sidebarRef.value) {
         try {
-            offcanvasInstance.value = window.bootstrap.Offcanvas.getOrCreateInstance(sidebarRef.value);
+            offcanvasInstance.value = Offcanvas.getOrCreateInstance(sidebarRef.value);
             window.addEventListener('resize', handleViewportResize);
         } catch (e) {
             console.error("Error initializing Offcanvas:", e);
@@ -561,12 +593,18 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
     if (timeInterval) clearInterval(timeInterval);
+    if (removeStartListener) removeStartListener();
+    if (sidebarScrollRef.value) {
+        savedSidebarScroll = sidebarScrollRef.value.scrollTop;
+    }
     window.removeEventListener('resize', handleViewportResize);
 });
 
-watch(() => page.component, () => {
-    if (window.innerWidth < 992 && offcanvasInstance.value) {
-        offcanvasInstance.value.hide();
+watch(() => page.component, async () => {
+    closeMobileSidebar();
+    await nextTick();
+    if (sidebarScrollRef.value && savedSidebarScroll > 0) {
+        sidebarScrollRef.value.scrollTop = savedSidebarScroll;
     }
 });
 </script>
@@ -578,126 +616,123 @@ watch(() => page.component, () => {
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     </Head>
-    <div class="d-flex overflow-x-hidden staff-app-root">
+    <div class="flex overflow-x-hidden staff-app-root">
         <!-- ================= DESKTOP SIDEBAR ================= -->
-        <aside class="sidebar-desktop d-none d-lg-flex flex-column shrink-0 bg-sidebar text-white">
+        <aside class="sidebar-desktop hidden lg:flex flex-col shrink-0 bg-sidebar text-white">
             <!-- Brand & App Identity -->
-            <div class="sidebar-header p-3 border-bottom border-white border-opacity-10">
-                <a :href="route('dashboard')" class="text-decoration-none">
-                    <div class="d-flex align-items-center px-1 py-2 brand-box">
-                        <img :src="logoSrc" alt="SEEO Logo" class="brand-logo me-2 rounded-2" @error="$event.target.src=logoSrc"/>
+            <div class="sidebar-header p-3 border-b border-white/10">
+                <Link :href="route('dashboard')" class="no-underline">
+                    <div class="flex items-center px-1 py-2 brand-box">
+                        <img :src="logoSrc" alt="SEEO Logo" class="brand-logo me-2 rounded-lg" @error="$event.target.src=logoSrc"/>
                         <div class="lh-sm">
-                            <div class="d-flex align-items-center gap-2">
-                                <h5 class="brand-title mb-0 fw-bold text-white tracking-wide">SEEOIS</h5>
+                            <div class="flex items-center gap-2">
+                                <h5 class="brand-title mb-0 font-extrabold text-white tracking-wide">SEEOIS</h5>
                                 <span class="app-version-badge">v{{ appVersion }}</span>
                             </div>
-                            <span class="brand-subtitle text-white text-opacity-75 d-block">Information System</span>
+                            <span class="brand-subtitle text-white/70 block">Information System</span>
                         </div>
                     </div>
-                </a>
+                </Link>
 
                 <!-- User Role Indicator Card -->
-                <div class="role-identity-card mt-3 p-2">
-                    <div class="d-flex align-items-center gap-2">
-                        <div class="role-icon-pill" :style="{ backgroundColor: currentRoleWorkflow.theme?.accentColor || '#4f46e5' }">
+                <div class="role-identity-card mt-3 p-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <div class="role-icon-pill" :style="{ backgroundColor: currentRoleWorkflow.theme?.accentColor || '#004182' }">
                             <i :class="['bi', currentRoleWorkflow.icon || 'bi-person-check']" style="font-size:1.1rem;"></i>
                         </div>
-                        <div class="text-truncate flex-grow-1">
-                            <div class="fw-bold text-white text-truncate" style="font-size:0.85rem;">{{ currentRoleWorkflow.title }}</div>
-                            <small class="text-white text-opacity-75 d-block text-truncate" style="font-size:0.75rem;">{{ currentRoleWorkflow.alias }}</small>
+                        <div class="truncate grow">
+                            <div class="font-bold text-white truncate" style="font-size:0.84rem;">{{ currentRoleWorkflow.title }}</div>
+                            <small class="text-white/70 block truncate" style="font-size:0.72rem;">{{ currentRoleWorkflow.alias }}</small>
                         </div>
                         <button
                             type="button"
-                            class="btn btn-sm btn-outline-light px-2 py-0 hover-white flex-shrink-0"
-                            style="font-size:0.7rem;"
+                            class="sidebar-sop-btn shrink-0"
                             @click="openGuideModal(userRole)"
                             title="Lihat panduan alur kerja untuk peran ini"
                         >
-                            <i class="bi bi-question-circle me-1"></i> SOP
+                            <i class="bi bi-question-circle me-1"></i>SOP
                         </button>
                     </div>
                 </div>
 
                 <!-- Live Search Box -->
                 <div class="menu-search-wrapper mt-3">
-                    <div class="input-group">
-                        <span class="input-group-text bg-white bg-opacity-10 border-0 text-white text-opacity-60">
-                            <i class="bi bi-search" style="font-size:0.9rem;"></i>
-                        </span>
+                    <div class="relative flex items-center">
+                        <i class="bi bi-search absolute left-3 text-white/55 pointer-events-none" style="font-size:0.85rem;"></i>
                         <input
                             type="text"
                             v-model="searchKeyword"
-                            class="form-control bg-white bg-opacity-10 border-0 text-white placeholder-white-50"
-                            style="font-size:0.85rem;"
+                            class="sidebar-search-input w-full pl-9 pr-8 py-2 rounded-lg text-sm text-white placeholder:text-white/50 outline-none transition"
                             placeholder="Cari fitur atau menu..."
                             aria-label="Cari fitur"
                         />
                         <button
                             v-if="searchKeyword"
-                            class="btn bg-white bg-opacity-10 text-white border-0"
+                            class="absolute right-2 text-white/70 hover:text-white bg-transparent border-0 p-1 cursor-pointer"
                             type="button"
                             @click="searchKeyword = ''"
+                            aria-label="Hapus pencarian"
                         >
-                            <i class="bi bi-x"></i>
+                            <i class="bi bi-x-lg" style="font-size:0.78rem;"></i>
                         </button>
                     </div>
                 </div>
             </div>
 
             <!-- Sidebar Scrollable Navigation Body -->
-            <div class="sidebar-scrollable-content grow p-3">
+            <div ref="sidebarScrollRef" @scroll="handleSidebarScroll" class="sidebar-scrollable-content grow p-3">
                 <!-- IF SEARCH ACTIVE: DISPLAY INSTANT SEARCH RESULTS -->
                 <div v-if="searchKeyword.trim()" class="search-results-box">
-                    <div class="text-white text-opacity-75 mb-2 fw-semibold px-2" style="font-size:0.8rem;">
+                    <div class="text-white/70 mb-2 font-semibold px-2" style="font-size:0.78rem;">
                         Hasil Pencarian ({{ search_results.length }}):
                     </div>
-                    <div v-if="search_results.length === 0" class="text-center py-4 text-white text-opacity-50">
-                        <i class="bi bi-search display-6 d-block mb-2 opacity-50"></i>
+                    <div v-if="search_results.length === 0" class="text-center py-4 text-white/55">
+                        <i class="bi bi-search display-6 block mb-2 opacity-60"></i>
                         <div style="font-size:0.85rem;">Tidak ditemukan: "{{ searchKeyword }}"</div>
                     </div>
-                    <div v-else class="d-flex flex-column gap-1">
-                        <a
+                    <div v-else class="flex flex-col gap-1">
+                        <Link
                             v-for="(res, idx) in search_results"
                             :key="idx"
                             :href="res.route"
                             :title="res.sub || res.title"
-                            class="search-item d-flex align-items-center gap-3 p-2 rounded-3 text-white text-decoration-none transition-all"
+                            class="search-item flex items-center gap-3 p-2.5 rounded-lg text-white no-underline transition-all"
                             :class="{ active: res.active }"
                         >
-                            <i :class="['bi', res.icon || 'bi-arrow-right', 'text-warning']" style="font-size:1.1rem; flex-shrink:0;"></i>
-                            <div class="text-truncate">
-                                <div class="fw-semibold text-truncate" style="font-size:0.85rem;">{{ res.title }}</div>
-                                <div class="text-white text-opacity-50 text-truncate" style="font-size:0.75rem;">{{ res.sectionName }}</div>
+                            <i :class="['bi', res.icon || 'bi-arrow-right', 'text-[#FFD700]']" style="font-size:1.05rem; flex-shrink:0;"></i>
+                            <div class="truncate">
+                                <div class="font-semibold truncate" style="font-size:0.85rem;">{{ res.title }}</div>
+                                <div class="text-white/55 truncate" style="font-size:0.72rem;">{{ res.sectionName }}</div>
                             </div>
-                        </a>
+                        </Link>
                     </div>
                 </div>
 
                 <!-- NORMAL NAVIGATION MENU — No Accordion, Always Visible -->
                 <div v-else class="standard-menu-tree">
-                    <!-- ⭐ RUANG KERJA UTAMA -->
-                    <div class="primary-workspace-section mb-4 pb-3">
-                        <div class="d-flex align-items-center gap-2 px-2 py-1 mb-2">
-                            <i class="bi bi-grid-1x2 text-white text-opacity-75" style="font-size:0.85rem;"></i>
-                            <span class="fw-bold text-white text-opacity-75 text-uppercase" style="font-size:0.72rem; letter-spacing:0.07em;">Ruang kerja</span>
+                    <!-- RUANG KERJA UTAMA -->
+                    <div class="primary-workspace-section mb-4 pb-3 border-b border-white/10">
+                        <div class="flex items-center gap-2 px-2 py-1 mb-2">
+                            <i class="bi bi-stars text-[#FFD700]" style="font-size:0.8rem;"></i>
+                            <span class="font-bold text-white/70 uppercase" style="font-size:0.68rem; letter-spacing:0.08em;">Ruang Kerja Utama</span>
                         </div>
-                        <div class="d-flex flex-column gap-1">
-                            <a
+                        <div class="flex flex-col gap-1">
+                            <Link
                                 v-for="(item, idx) in primary_workspace_items"
                                 :key="'prim-' + idx"
                                 :href="item.route"
                                 :title="item.title"
-                                class="primary-nav-link d-flex align-items-center justify-content-between p-2 px-3 rounded-2 text-white text-decoration-none transition-all"
+                                class="primary-nav-link flex items-center justify-between py-2 px-3 rounded-lg text-white no-underline transition-all"
                                 :class="{ active: item.active }"
                             >
-                                <div class="d-flex align-items-center gap-3 text-truncate">
-                                    <i :class="['bi', item.icon]" style="font-size:1.1rem; flex-shrink:0;"></i>
-                                    <span class="fw-semibold text-truncate" style="font-size:0.95rem;">{{ item.title }}</span>
+                                <div class="flex items-center gap-2.5 truncate">
+                                    <i :class="['bi', item.icon]" style="font-size:1.05rem; flex-shrink:0;"></i>
+                                    <span class="font-semibold truncate" style="font-size:0.88rem;">{{ item.title }}</span>
                                 </div>
-                                <span v-if="item.tag" class="nav-tag ms-2 flex-shrink-0">
+                                <span v-if="item.tag" class="nav-tag ms-2 shrink-0">
                                     {{ item.tag }}
                                 </span>
-                            </a>
+                            </Link>
                         </div>
                     </div>
 
@@ -707,48 +742,46 @@ watch(() => page.component, () => {
                         :key="section.key"
                         class="nav-section-group mb-4"
                     >
-                        <!-- Section Header (label only, no toggle button) -->
-                        <div class="section-header d-flex align-items-center gap-2 px-2 mb-2">
-                            <i :class="['bi', section.icon, 'text-warning text-opacity-80']" style="font-size:0.85rem;"></i>
-                            <span class="fw-bold text-white text-opacity-70 text-uppercase" style="font-size:0.75rem; letter-spacing:0.06em;">{{ section.title }}</span>
-                            <div class="section-divider flex-grow-1 ms-1"></div>
+                        <div class="section-header flex items-center gap-2 px-2 mb-1.5">
+                            <i :class="['bi', section.icon, 'text-[#FFD700]/85']" style="font-size:0.78rem;"></i>
+                            <span class="font-bold text-white/65 uppercase" style="font-size:0.68rem; letter-spacing:0.07em;">{{ section.title }}</span>
+                            <div class="section-divider grow ms-1"></div>
                         </div>
 
-                        <!-- Section Items — always visible -->
-                        <div class="section-links-container ps-1">
-                            <a
+                        <div class="section-links-container">
+                            <Link
                                 v-for="(item, iIdx) in section.items"
                                 :key="section.key + '-' + iIdx"
                                 :href="item.route"
                                 :title="item.sub || item.title"
-                                class="standard-nav-link d-flex align-items-center justify-content-between p-2 px-3 rounded-2 text-white text-decoration-none mb-1"
+                                class="standard-nav-link flex items-center justify-between py-2 px-3 rounded-lg text-white no-underline mb-0.5"
                                 :class="{ active: item.active }"
                             >
-                                <div class="d-flex align-items-center gap-3 text-truncate">
+                                <div class="flex items-center gap-2.5 truncate">
                                     <i :class="['bi', item.icon || 'bi-circle', 'nav-icon']" style="flex-shrink:0;"></i>
-<div class="lh-sm text-truncate">
-                                                    <div class="fw-medium text-truncate" style="font-size:0.925rem;">{{ item.title }}</div>
-                                                    <div v-if="item.sub" class="text-white text-opacity-50 text-truncate" style="font-size:0.78rem;">{{ item.sub }}</div>
-                                                </div>
+                                    <div class="lh-sm truncate">
+                                        <div class="font-medium truncate" style="font-size:0.86rem;">{{ item.title }}</div>
+                                        <div v-if="item.sub" class="text-white/50 truncate" style="font-size:0.71rem;">{{ item.sub }}</div>
+                                    </div>
                                 </div>
-                                <span v-if="item.badge" class="badge bg-danger rounded-pill ms-2 flex-shrink-0" style="font-size:0.7rem;">
+                                <span v-if="item.badge" class="badge bg-danger rounded-full ms-2 shrink-0" style="font-size:0.64rem;">
                                     {{ item.badge }}
                                 </span>
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Sidebar Footer — Butuh Bantuan? -->
-            <div class="sidebar-footer p-3 border-top border-white border-opacity-10">
+            <!-- Sidebar Footer — Panduan kerja -->
+            <div class="sidebar-footer p-3 border-t border-white/10">
                 <button
                     type="button"
-                    class="sidebar-help-btn btn w-100 d-flex align-items-center gap-2 px-3 py-2 text-white"
+                    class="sidebar-help-btn btn w-full flex items-center gap-2.5 px-3 py-2 text-white"
                     @click="openGuideModal(userRole)"
                 >
                     <i class="bi bi-question-circle" style="font-size:1.05rem;"></i>
-                    <div class="text-start lh-sm">
+                    <div class="text-left lh-sm">
                         <div style="font-size:0.86rem; font-weight:650;">Panduan kerja</div>
                         <div style="font-size:0.72rem; opacity:0.72;">Alur dan SOP peran</div>
                     </div>
@@ -759,15 +792,15 @@ watch(() => page.component, () => {
 
         <!-- ================= MOBILE OFFCANVAS SIDEBAR ================= -->
         <div class="offcanvas offcanvas-start bg-sidebar text-white sidebar-mobile" tabindex="-1" id="sidebarOffcanvas" ref="sidebarRef">
-            <div class="offcanvas-header border-bottom border-white border-opacity-10 p-3">
-                <div class="d-flex align-items-center gap-2">
-                    <img :src="logoSrc" alt="SEEO Logo" class="brand-logo rounded-circle" @error="$event.target.src=logoSrc"/>
+            <div class="offcanvas-header border-b border-white/10 p-3">
+                <div class="flex items-center gap-2">
+                    <img :src="logoSrc" alt="SEEO Logo" class="brand-logo rounded-full" @error="$event.target.src=logoSrc"/>
                     <div>
-                        <div class="d-flex align-items-center gap-2">
-                            <h5 class="brand-title mb-0 fw-bold text-white">SEEOIS</h5>
+                        <div class="flex items-center gap-2">
+                            <h5 class="brand-title mb-0 font-bold text-white">SEEOIS</h5>
                             <span class="app-version-badge">v{{ appVersion }}</span>
                         </div>
-                        <small class="text-white text-opacity-75">Information System</small>
+                        <small class="text-white/70">Information System</small>
                     </div>
                 </div>
                 <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="offcanvas" aria-label="Close"></button>
@@ -775,20 +808,20 @@ watch(() => page.component, () => {
 
             <div class="offcanvas-body p-3 overflow-y-auto">
                 <!-- Mobile Role Card -->
-                <div class="role-identity-card mb-3 p-2">
-                    <div class="d-flex align-items-center gap-3">
-                        <div class="role-icon-pill" :style="{ backgroundColor: currentRoleWorkflow.theme?.accentColor || '#4f46e5' }">
+                <div class="role-identity-card mb-3 p-2.5">
+                    <div class="flex items-center gap-3">
+                        <div class="role-icon-pill" :style="{ backgroundColor: currentRoleWorkflow.theme?.accentColor || '#004182' }">
                             <i :class="['bi', currentRoleWorkflow.icon || 'bi-person-check']" style="font-size:1.1rem;"></i>
                         </div>
-                        <div class="text-truncate">
-                            <div class="fw-bold text-white text-truncate" style="font-size:0.9rem;">{{ currentRoleWorkflow.title }}</div>
-                            <div class="text-white text-opacity-75 text-truncate" style="font-size:0.78rem;">{{ currentRoleWorkflow.alias }}</div>
+                        <div class="truncate">
+                            <div class="font-bold text-white truncate" style="font-size:0.9rem;">{{ currentRoleWorkflow.title }}</div>
+                            <div class="text-white/70 truncate" style="font-size:0.78rem;">{{ currentRoleWorkflow.alias }}</div>
                         </div>
                     </div>
                 </div>
 
                 <div v-if="can_switch_year" class="mobile-year-switcher mb-3">
-                    <label for="mobile-governance-year" class="small text-white text-opacity-75 mb-1">Periode data</label>
+                    <label for="mobile-governance-year" class="small text-white/75 mb-1 block">Periode data</label>
                     <select
                         id="mobile-governance-year"
                         class="form-select form-select-sm"
@@ -800,65 +833,65 @@ watch(() => page.component, () => {
                 </div>
 
                 <div class="menu-search-wrapper mb-3">
-                    <div class="input-group">
-                        <span class="input-group-text bg-white bg-opacity-10 border-0 text-white text-opacity-50">
-                            <i class="bi bi-search"></i>
-                        </span>
+                    <div class="relative flex items-center">
+                        <i class="bi bi-search absolute left-3 text-white/55 pointer-events-none" style="font-size:0.85rem;"></i>
                         <input
                             v-model="searchKeyword"
                             type="search"
-                            class="form-control bg-white bg-opacity-10 border-0 text-white placeholder-white-50"
+                            class="sidebar-search-input w-full pl-9 pr-8 py-2 rounded-lg text-sm text-white placeholder:text-white/50 outline-none transition"
                             placeholder="Cari menu atau fitur..."
                             aria-label="Cari menu atau fitur"
                         />
-                        <button v-if="searchKeyword" type="button" class="btn bg-white bg-opacity-10 text-white border-0" @click="searchKeyword = ''" aria-label="Hapus pencarian">
-                            <i class="bi bi-x-lg"></i>
+                        <button v-if="searchKeyword" type="button" class="absolute right-2 text-white/70 hover:text-white bg-transparent border-0 p-1 cursor-pointer" @click="searchKeyword = ''" aria-label="Hapus pencarian">
+                            <i class="bi bi-x-lg" style="font-size:0.78rem;"></i>
                         </button>
                     </div>
                 </div>
 
                 <div v-if="searchKeyword.trim()" class="mb-3">
-                    <div class="text-2xs fw-bold text-uppercase tracking-wider text-white text-opacity-60 px-2 mb-2">
+                    <div class="text-2xs font-bold uppercase tracking-wider text-white/65 px-2 mb-2">
                         Hasil pencarian
                     </div>
-                    <div v-if="search_results.length" class="d-flex flex-column gap-1">
-                        <a
+                    <div v-if="search_results.length" class="flex flex-col gap-1">
+                        <Link
                             v-for="(result, index) in search_results"
                             :key="'mob-search-' + index"
                             :href="result.route"
-                            class="search-item d-flex align-items-center gap-2 p-3 rounded-3 text-white text-decoration-none"
+                            @click="closeMobileSidebar"
+                            class="search-item flex items-center gap-2 p-2.5 rounded-lg text-white no-underline"
                             :class="{ active: result.active }"
                         >
-                            <i :class="['bi', result.icon || 'bi-arrow-right-circle', 'text-warning']"></i>
+                            <i :class="['bi', result.icon || 'bi-arrow-right-circle', 'text-[#FFD700]']"></i>
                             <div class="min-width-0">
-                                <div class="small fw-semibold text-truncate">{{ result.title }}</div>
-                                <div class="text-3xs text-white text-opacity-50">{{ result.sectionName }}</div>
+                                <div class="small font-semibold truncate">{{ result.title }}</div>
+                                <div class="text-3xs text-white/55">{{ result.sectionName }}</div>
                             </div>
-                        </a>
+                        </Link>
                     </div>
-                    <div v-else class="text-center text-white text-opacity-50 small py-4">
-                        <i class="bi bi-search d-block fs-3 mb-2"></i>
+                    <div v-else class="text-center text-white/55 small py-4">
+                        <i class="bi bi-search block fs-3 mb-2"></i>
                         Menu tidak ditemukan.
                     </div>
                 </div>
 
                 <!-- Primary Workspace for Mobile -->
-                <div v-show="!searchKeyword.trim()" class="primary-workspace-section mb-3 pb-3">
-                    <div class="px-2 py-1 text-2xs fw-bold text-uppercase tracking-wider text-warning mb-1">
+                <div v-show="!searchKeyword.trim()" class="primary-workspace-section mb-3 pb-3 border-b border-white/10">
+                    <div class="px-2 py-1 text-2xs font-bold uppercase tracking-wider text-[#FFD700] mb-1">
                         Ruang kerja {{ currentRoleWorkflow.alias }}
                     </div>
-                    <div class="d-flex flex-column gap-1">
-                        <a
+                    <div class="flex flex-col gap-1">
+                        <Link
                             v-for="(item, idx) in primary_workspace_items"
                             :key="'mob-prim-' + idx"
                             :href="item.route"
                             :title="item.title"
-                            class="primary-nav-link d-flex align-items-center gap-3 p-2 px-3 rounded-2 text-white text-decoration-none"
+                            @click="closeMobileSidebar"
+                            class="primary-nav-link flex items-center gap-3 p-2 px-3 rounded-lg text-white no-underline"
                             :class="{ active: item.active }"
                         >
-                            <i :class="['bi', item.icon, 'text-warning']" style="font-size:1.1rem; flex-shrink:0;"></i>
-                            <span class="fw-semibold" style="font-size:0.875rem;">{{ item.title }}</span>
-                        </a>
+                            <i :class="['bi', item.icon, 'text-[#FFD700]']" style="font-size:1.05rem; flex-shrink:0;"></i>
+                            <span class="font-semibold" style="font-size:0.875rem;">{{ item.title }}</span>
+                        </Link>
                     </div>
                 </div>
 
@@ -869,50 +902,51 @@ watch(() => page.component, () => {
                     v-show="!searchKeyword.trim()"
                     class="mb-3"
                 >
-                    <div class="d-flex align-items-center gap-2 px-2 mb-2">
-                        <i :class="['bi', section.icon, 'text-warning text-opacity-80']" style="font-size:0.85rem;"></i>
-                        <span class="fw-bold text-white text-opacity-70 text-uppercase" style="font-size:0.75rem; letter-spacing:0.05em;">{{ section.title }}</span>
+                    <div class="flex items-center gap-2 px-2 mb-1.5">
+                        <i :class="['bi', section.icon, 'text-[#FFD700]/85']" style="font-size:0.8rem;"></i>
+                        <span class="font-bold text-white/70 uppercase" style="font-size:0.7rem; letter-spacing:0.06em;">{{ section.title }}</span>
                     </div>
-                    <div class="d-flex flex-column gap-1 ps-1">
-                        <a
+                    <div class="flex flex-col gap-0.5 ps-1">
+                        <Link
                             v-for="(item, iIdx) in section.items"
                             :key="'mob-link-' + iIdx"
                             :href="item.route"
                             :title="item.sub || item.title"
-                            class="standard-nav-link d-flex align-items-center gap-3 p-2 px-3 rounded-2 text-white text-decoration-none"
+                            @click="closeMobileSidebar"
+                            class="standard-nav-link flex items-center gap-3 p-2 px-3 rounded-lg text-white no-underline"
                             :class="{ active: item.active }"
                         >
                             <i :class="['bi', item.icon || 'bi-circle', 'nav-icon']" style="flex-shrink:0;"></i>
-                            <div class="lh-sm text-truncate">
-                                <div class="fw-medium text-truncate" style="font-size:0.875rem;">{{ item.title }}</div>
-                                <div v-if="item.sub" class="text-white text-opacity-50 text-truncate" style="font-size:0.75rem;">{{ item.sub }}</div>
+                            <div class="lh-sm truncate">
+                                <div class="font-medium truncate" style="font-size:0.86rem;">{{ item.title }}</div>
+                                <div v-if="item.sub" class="text-white/50 truncate" style="font-size:0.72rem;">{{ item.sub }}</div>
                             </div>
-                        </a>
+                        </Link>
                     </div>
                 </div>
 
                 <!-- Mobile Help Button -->
-                <div class="pt-3 border-top border-white border-opacity-15">
+                <div class="pt-3 border-t border-white/15">
                     <button
                         type="button"
-                        class="btn w-100 fw-bold d-flex align-items-center justify-center gap-2 rounded-3 py-3 border border-primary bg-primary bg-opacity-10 text-white"
+                        class="btn w-full font-bold flex items-center justify-center gap-2 rounded-lg py-2.5 border border-[#FFD700]/40 bg-white/10 text-white"
                         @click="openGuideModal(userRole)"
                     >
-                        <i class="bi bi-lightbulb-fill" style="font-size:1.25rem;"></i>
-                        <span style="font-size:0.95rem;">Butuh Bantuan? Lihat Panduan</span>
+                        <i class="bi bi-lightbulb-fill text-[#FFD700]" style="font-size:1.1rem;"></i>
+                        <span style="font-size:0.9rem;">Butuh Bantuan? Lihat Panduan</span>
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- ================= MAIN CONTENT WRAPPER ================= -->
-        <div class="main-content-wrapper grow d-flex flex-column overflow-hidden position-relative bg-surface">
+        <div class="main-content-wrapper grow flex flex-col overflow-hidden relative bg-surface">
             <!-- Modern Top Header -->
-            <header class="top-header border-bottom px-3 d-flex justify-content-between align-items-center z-dropdown">
+            <header class="top-header border-b px-3 flex justify-between items-center z-dropdown">
                 <!-- Left: Mobile Toggle & Page Breadcrumbs -->
-                <div class="d-flex align-items-center gap-2 me-auto">
+                <div class="flex items-center gap-2 me-auto">
                     <button
-                        class="btn btn-light d-lg-none p-1 px-2 border-0 shadow-2xs"
+                        class="btn btn-light lg:hidden p-1 px-2 border-0 shadow-2xs"
                         type="button"
                         data-bs-toggle="offcanvas"
                         data-bs-target="#sidebarOffcanvas"
@@ -923,38 +957,38 @@ watch(() => page.component, () => {
                     </button>
 
                     <div class="page-header-info">
-                        <h1 class="page-main-title mb-0 fs-5 fw-bold text-dark lh-sm">
+                        <h1 class="page-main-title mb-0 fs-5 font-bold text-dark lh-sm">
                             <slot name="header">Dashboard</slot>
                         </h1>
-                        <div class="page-meta small text-muted d-flex align-items-center gap-2">
+                        <div class="page-meta small text-muted flex items-center gap-2">
                             <span>{{ date_header }}</span>
-                            <span class="d-none d-md-inline">•</span>
-                            <span class="d-none d-md-inline fw-medium text-dark"><i class="bi bi-clock me-1"></i>{{ currentTime }}</span>
+                            <span class="hidden d-md-inline">•</span>
+                            <span class="hidden d-md-inline font-medium text-dark"><i class="bi bi-clock me-1"></i>{{ currentTime }}</span>
                         </div>
-                        <div class="page-role small fw-medium">
+                        <div class="page-role small font-medium">
                             {{ currentRoleWorkflow.title }}
                         </div>
                     </div>
                 </div>
 
                 <!-- Right: Header Actions (Guide Button, Year Switcher, Profile) -->
-                <div class="d-flex align-items-center gap-2">
+                <div class="flex items-center gap-2">
                     <!-- Interactive Role Workflow Guide Button -->
                     <button
                         type="button"
-                        class="btn btn-outline-secondary header-guide-btn d-flex align-items-center gap-2 px-3 py-1"
+                        class="btn btn-outline-secondary header-guide-btn flex items-center gap-2 px-3 py-1"
                         @click="openGuideModal(userRole)"
                         title="Klik untuk panduan cara kerja peran Anda"
                     >
                         <i class="bi bi-question-circle fs-6"></i>
-                        <span class="d-none d-sm-inline fw-semibold">Panduan</span>
+                        <span class="hidden d-sm-inline font-semibold">Panduan</span>
                     </button>
 
                     <!-- Governance Year Selector -->
-                    <div v-if="can_switch_year" class="d-none d-md-flex align-items-center gap-1 bg-white p-1 ps-2 rounded-2 border">
+                    <div v-if="can_switch_year" class="hidden md:flex items-center gap-1 bg-white p-1 ps-2 rounded-2 border">
                         <i class="bi bi-calendar-event text-secondary small"></i>
                         <select
-                            class="form-select form-select-sm border-0 bg-transparent fw-medium py-0 pe-4"
+                            class="form-select form-select-sm border-0 bg-transparent font-medium py-0 pe-4"
                             style="width: 90px; box-shadow: none; font-size: 0.85rem;"
                             v-model="selected_year"
                             @change="submitYear"
@@ -966,20 +1000,20 @@ watch(() => page.component, () => {
                     <!-- User Profile Dropdown -->
                     <div class="user-profile dropdown">
                         <button
-                            class="profile-btn btn d-flex align-items-center gap-2 dropdown-toggle border p-1 px-2 rounded-2 bg-white"
+                            class="profile-btn btn flex items-center gap-2 dropdown-toggle border p-1 px-2 rounded-2 bg-white"
                             type="button"
                             id="profileDropdownMenu"
                             data-bs-toggle="dropdown"
                             aria-expanded="false"
                         >
                             <img
-                                :src="auth_user?.full_profile_image_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(auth_user?.name || 'User')}&color=4F46E5&background=EEF2FF`"
+                                :src="auth_user?.full_profile_image_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(auth_user?.name || 'User')}&color=004182&background=E6F0FA`"
                                 alt="Profile"
-                                class="profile-img rounded-circle shadow-2xs"
+                                class="profile-img rounded-full shadow-2xs"
                                 @error="$event.target.src='/storage/local/images/compro/logo.png'"
                             />
-                            <div class="profile-info d-none d-lg-block text-start lh-1 me-1">
-                                <div class="fw-bold small text-dark text-truncate" style="max-width: 140px;">
+                            <div class="profile-info hidden lg:block text-left lh-1 me-1">
+                                <div class="font-bold small text-dark truncate" style="max-width: 140px;">
                                     {{ auth_user?.name }}
                                 </div>
                                 <span class="badge bg-primary-subtle text-primary border border-primary-subtle text-3xs px-1 mt-1">
@@ -987,16 +1021,16 @@ watch(() => page.component, () => {
                                 </span>
                             </div>
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-2 rounded-3 py-2" aria-labelledby="profileDropdownMenu">
-                            <li class="px-3 py-1 mb-1 border-bottom">
-                                <div class="fw-bold small text-dark">{{ auth_user?.name }}</div>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-2 rounded-lg py-2" aria-labelledby="profileDropdownMenu">
+                            <li class="px-3 py-1 mb-1 border-b">
+                                <div class="font-bold small text-dark">{{ auth_user?.name }}</div>
                                 <small class="text-muted">{{ auth_user?.email }}</small>
                             </li>
                             <li>
-                                <a :href="route('profile.edit')" class="dropdown-item small py-2">
+                                <Link :href="route('profile.edit')" class="dropdown-item small py-2">
                                     <i class="bi bi-person-gear me-2 text-primary"></i>
                                     <span>Pengaturan Profil</span>
-                                </a>
+                                </Link>
                             </li>
                             <li>
                                 <button type="button" class="dropdown-item small py-2" @click="openGuideModal(userRole)">
@@ -1031,29 +1065,6 @@ watch(() => page.component, () => {
             </main>
         </div>
 
-        <nav class="mobile-quick-nav d-lg-none" aria-label="Navigasi cepat">
-            <a
-                v-for="(item, index) in primary_workspace_items.slice(0, 3)"
-                :key="'quick-' + index"
-                :href="item.route"
-                class="mobile-quick-link"
-                :class="{ active: item.active }"
-            >
-                <i :class="['bi', item.icon]"></i>
-                <span>{{ item.title }}</span>
-            </a>
-            <button
-                type="button"
-                class="mobile-quick-link"
-                data-bs-toggle="offcanvas"
-                data-bs-target="#sidebarOffcanvas"
-                aria-controls="sidebarOffcanvas"
-            >
-                <i class="bi bi-grid-fill"></i>
-                <span>Semua Menu</span>
-            </button>
-        </nav>
-
         <!-- Global Modals -->
         <ModalConfirmation ref="modalConfirmationRef" />
         <RoleWorkflowGuideModal ref="guideModalRef" />
@@ -1075,10 +1086,36 @@ watch(() => page.component, () => {
 
 /* ===== BACKGROUNDS ===== */
 .bg-sidebar {
-    background: #17223b;
+    background: linear-gradient(180deg, #071e3d 0%, #00356b 100%);
 }
 .bg-surface {
-    background: #f5f7fa;
+    background: #F4F7FB;
+}
+
+.sidebar-search-input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.sidebar-search-input:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 215, 0, 0.6);
+    box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.18);
+}
+
+.sidebar-sop-btn {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #071e3d;
+    background: #FFD700;
+    border: 0;
+    border-radius: 0.45rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.sidebar-sop-btn:hover {
+    background: #FFC700;
+    transform: translateY(-1px);
 }
 
 .main-content-wrapper {
@@ -1179,49 +1216,53 @@ watch(() => page.component, () => {
 
 /* ===== PRIMARY WORKSPACE LINKS ===== */
 .primary-nav-link {
-    min-height: 42px;
+    min-height: 40px;
     background: transparent;
-    transition: background 0.18s ease, transform 0.15s ease;
+    border-left: 3px solid transparent;
+    transition: background 0.18s ease, border-color 0.15s ease;
 }
 .primary-nav-link:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.1);
 }
 .primary-nav-link.active {
-    background: #4f46e5;
+    background: rgba(255, 255, 255, 0.16);
+    border-left-color: #FFD700;
     color: #ffffff !important;
-    box-shadow: none;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 .primary-nav-link.active .bi {
-    color: #ffffff !important;
+    color: #FFD700 !important;
 }
 .nav-tag {
-    padding: 0.15rem 0.4rem;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 0.14rem 0.42rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 0.35rem;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.65rem;
-    font-weight: 600;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.62rem;
+    font-weight: 700;
 }
 .primary-nav-link.active .nav-tag {
-    border-color: rgba(255, 255, 255, 0.28);
-    color: rgba(255, 255, 255, 0.85);
+    border-color: rgba(255, 215, 0, 0.5);
+    background: rgba(255, 215, 0, 0.16);
+    color: #FFD700;
 }
 
 /* ===== STANDARD NAV LINKS ===== */
 .standard-nav-link {
-    min-height: 44px;
-    color: rgba(255, 255, 255, 0.82);
-    border-left: 2px solid transparent;
+    min-height: 40px;
+    color: rgba(255, 255, 255, 0.84);
+    border-left: 3px solid transparent;
     transition: background 0.18s ease, border-color 0.15s ease;
 }
 .standard-nav-link:hover {
     color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.10);
+    background-color: rgba(255, 255, 255, 0.1);
 }
 .standard-nav-link.active {
     color: #ffffff !important;
-    background: rgba(99, 102, 241, 0.34);
-    border-left-color: #a5b4fc;
+    background: rgba(255, 255, 255, 0.15);
+    border-left-color: #FFD700;
     font-weight: 700;
     box-shadow: none;
 }
@@ -1229,12 +1270,12 @@ watch(() => page.component, () => {
     color: inherit !important;
 }
 .standard-nav-link.active .nav-icon {
-    color: #fde68a;
+    color: #FFD700 !important;
     opacity: 1;
 }
 .nav-icon {
-    font-size: 1.1rem;
-    opacity: 0.78;
+    font-size: 1.05rem;
+    opacity: 0.82;
     transition: opacity 0.15s;
 }
 .standard-nav-link:hover .nav-icon,
@@ -1245,34 +1286,38 @@ watch(() => page.component, () => {
 /* ===== SEARCH RESULTS ===== */
 .search-item {
     transition: background 0.15s;
+    border-left: 3px solid transparent;
 }
 .search-item:hover {
-    background-color: rgba(255, 255, 255, 0.13);
+    background-color: rgba(255, 255, 255, 0.12);
 }
 .search-item.active {
-    background: rgba(255, 255, 255, 0.12);
-    border-left: 2px solid #a5b4fc;
+    background: rgba(255, 255, 255, 0.16);
+    border-left-color: #FFD700;
 }
 
 /* ===== HELP BUTTON (Footer) ===== */
 .sidebar-help-btn {
     border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 0.6rem;
-    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0.65rem;
+    background: rgba(255, 255, 255, 0.08);
     text-align: left;
 }
 .sidebar-help-btn:hover {
-    border-color: rgba(255, 255, 255, 0.28);
-    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 215, 0, 0.45);
+    background: rgba(255, 255, 255, 0.14);
 }
 
 /* ===== TOP HEADER ===== */
 .top-header {
-    background-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
     height: 68px;
     flex-shrink: 0;
     position: relative;
     z-index: 1030;
+    border-color: #e2e8f0 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 .page-role {
     color: #64748b;
@@ -1291,56 +1336,6 @@ watch(() => page.component, () => {
     animation: content-enter 220ms ease-out;
 }
 
-.mobile-quick-nav {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 1025;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
-    gap: 0;
-    padding: 0.25rem 0 max(0.25rem, env(safe-area-inset-bottom));
-    border-top: 1px solid #dfe5ee;
-    background: #ffffff;
-    box-shadow: 0 -4px 16px rgba(30, 41, 59, 0.06);
-}
-
-.mobile-quick-link {
-    min-width: 0;
-    min-height: 54px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.2rem;
-    padding: 0.35rem 0.2rem;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: #64748b;
-    text-decoration: none;
-}
-
-.mobile-quick-link i {
-    font-size: 1.05rem;
-}
-
-.mobile-quick-link span {
-    width: 100%;
-    overflow: hidden;
-    font-size: 0.62rem;
-    font-weight: 700;
-    text-align: center;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.mobile-quick-link.active {
-    background: transparent;
-    color: #4f46e5;
-}
-
 .min-width-0 {
     min-width: 0;
 }
@@ -1351,10 +1346,6 @@ watch(() => page.component, () => {
 }
 
 @media (max-width: 991.98px) {
-    .content-container {
-        padding-bottom: 5.75rem !important;
-    }
-
     .top-header {
         height: 60px;
     }

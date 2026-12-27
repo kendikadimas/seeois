@@ -84,15 +84,15 @@
                         <h3 class="text-3xl font-black text-white mb-6 uppercase tracking-tight">Misi</h3>
                         <ul class="space-y-6 list-none p-0 m-0">
                             <li class="flex gap-4 text-white/70 font-medium">
-                                <span class="w-6 h-6 bg-[#FFD700] rounded-full flex-shrink-0 flex items-center justify-center text-[#004182] font-black text-xs">1</span>
+                                <span class="w-6 h-6 bg-[#FFD700] rounded-full shrink-0 flex items-center justify-center text-[#004182] font-black text-xs">1</span>
                                 <p>Mengekstraksikan keseimbangan wawasan teoretis dan uji klinis praktik pasar yang adaptif.</p>
                             </li>
                             <li class="flex gap-4 text-white/70 font-medium">
-                                <span class="w-6 h-6 bg-[#FFD700] rounded-full flex-shrink-0 flex items-center justify-center text-[#004182] font-black text-xs">2</span>
+                                <span class="w-6 h-6 bg-[#FFD700] rounded-full shrink-0 flex items-center justify-center text-[#004182] font-black text-xs">2</span>
                                 <p>Memfasilitasi ekosistem kolaborasi harmonis baik persatuan internal maupun mitra instansi berafiliasi eksternal.</p>
                             </li>
                             <li class="flex gap-4 text-white/70 font-medium">
-                                <span class="w-6 h-6 bg-[#FFD700] rounded-full flex-shrink-0 flex items-center justify-center text-[#004182] font-black text-xs">3</span>
+                                <span class="w-6 h-6 bg-[#FFD700] rounded-full shrink-0 flex items-center justify-center text-[#004182] font-black text-xs">3</span>
                                 <p>Menjadi inkubator pencetak kemandirian komersial mahasiswa teknik.</p>
                             </li>
                         </ul>

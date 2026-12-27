@@ -38,12 +38,12 @@ const image = computed(() => {
         <template #status> {{ status }} </template>
         <template #title> {{ message[status] }} </template>
         <template #caption>
-            <div class="d-flex mt-3" v-if="caption[status]">
+            <div class="flex mt-3" v-if="caption[status]">
                 <span class="text-secondary" style="text-align: justify">
                     {{ caption[status] }}
                 </span>
             </div>
-            <div class="d-flex mt-3" v-if="information">
+            <div class="flex mt-3" v-if="information">
                 <span class="text-secondary" style="text-align: justify">
                     {{ information }}
                 </span>

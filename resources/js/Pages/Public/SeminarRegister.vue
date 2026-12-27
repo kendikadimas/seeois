@@ -1,4 +1,5 @@
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import PublicLayout from '@/Layouts/PublicLayout.vue';
 import Notif from '@/Components/Notif.vue';
 import { Head, useForm } from '@inertiajs/vue3';
@@ -46,7 +47,7 @@ function submit() {
             showSuccessModal.value = true;
             // Initialize Bootstrap modal
             const modalElement = document.getElementById('successModal');
-            const modal = new bootstrap.Modal(modalElement);
+            const modal = new Modal(modalElement);
             modal.show();
         },
     });
@@ -60,11 +61,11 @@ function submit() {
         <div class="container py-5">
             <Notif v-if="notif" :notif="notif" />
 
-            <div class="row justify-content-center">
+            <div class="row justify-center">
                 <div class="col-12 col-lg-8">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body p-4 p-lg-5">
-                            <p class="text-uppercase text-primary fw-semibold mb-2">Public Relation</p>
+                            <p class="uppercase text-primary font-semibold mb-2">Public Relation</p>
                             <h2 class="mb-2">{{ eventName }}</h2>
                             <p class="text-muted mb-4">Isi data seperti form Google Form. Data ini akan dipakai untuk rekap registrasi seminar.</p>
 
@@ -113,22 +114,22 @@ function submit() {
                 <div class="modal-content border-0 shadow-lg text-center p-4">
                     <div class="modal-body">
                         <div class="mb-4">
-                            <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <div class="bg-success bg-opacity-10 text-success rounded-full inline-flex items-center justify-center" style="width: 80px; height: 80px;">
                                 <i class="bi bi-check-lg fs-1"></i>
                             </div>
                         </div>
-                        <h3 class="fw-bold mb-2">Pendaftaran Berhasil!</h3>
+                        <h3 class="font-bold mb-2">Pendaftaran Berhasil!</h3>
                         <p class="text-muted mb-4">Terima kasih telah mendaftar di {{ eventName }}. Data Anda telah kami terima.</p>
                         
-                        <div v-if="waLink" class="bg-light p-4 rounded-3 mb-4">
-                            <p class="small fw-bold text-uppercase tracking-wider text-muted mb-3">Langkah Selanjutnya</p>
+                        <div v-if="waLink" class="bg-light p-4 rounded-lg mb-4">
+                            <p class="small font-bold uppercase tracking-wider text-muted mb-3">Langkah Selanjutnya</p>
                             <p class="mb-4">Silakan bergabung ke grup WhatsApp resmi peserta untuk mendapatkan informasi lebih lanjut.</p>
-                            <a :href="waLink" target="_blank" class="btn btn-success w-100 py-3 fw-bold">
+                            <a :href="waLink" target="_blank" class="btn btn-success w-full py-3 font-bold">
                                 <i class="bi bi-whatsapp me-2"></i> Gabung Grup WhatsApp
                             </a>
                         </div>
                         
-                        <button type="button" class="btn btn-outline-secondary w-100" data-bs-dismiss="modal">Tutup</button>
+                        <button type="button" class="btn btn-outline-secondary w-full" data-bs-dismiss="modal">Tutup</button>
                     </div>
                 </div>
             </div>

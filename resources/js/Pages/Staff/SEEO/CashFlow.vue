@@ -1,4 +1,5 @@
 <script setup>
+import { Modal } from '@/utils/uiRuntime';
 import StaffLayout from "@/Layouts/StaffLayout.vue";
 import InputError from "@/Components/InputError.vue";
 import Notif from "@/Components/Notif.vue";
@@ -98,7 +99,7 @@ const handleFileAddCashIn = (event) => {
 function showAddCashInModal(is_show) {
     if (modalAddCashInRef.value == null) {
         const modal = document.getElementById("addCashInModal");
-        modalAddCashInRef.value = bootstrap.Modal.getOrCreateInstance(modal);
+        modalAddCashInRef.value = Modal.getOrCreateInstance(modal);
     }
     if (is_show) {
         modalAddCashInRef.value.show();
@@ -153,7 +154,7 @@ watch(
                         <div class="col-12">
                             <div class="card p-3">
                                 <div
-                                    class="d-flex "
+                                    class="flex"
                                 >
                                     <span class="h5 text-primary-emphasis">{{
                                         "General Cashflow"
@@ -161,13 +162,13 @@ watch(
                                 </div>
                                 <div class="row gx-2">
                                     <div class="col-6 col-lg-4">
-                                        <div class="mx-auto mt-2 d-flex">
+                                        <div class="mx-auto mt-2 flex">
                                             <i
                                                 class="bi bi-wallet2 me-3 text-primary fs-5 my-auto"
                                             ></i>
                                             <div>
                                                 <span
-                                                    class="d-block text-secondary"
+                                                    class="block text-secondary"
                                                     style="font-size: 0.8rem"
                                                 >
                                                     {{ "Balance" }}
@@ -182,13 +183,13 @@ watch(
                                         </div>
                                     </div>
                                     <div class="col-6 col-lg-4">
-                                        <div class="mx-auto mt-2 d-flex">
+                                        <div class="mx-auto mt-2 flex">
                                             <i
                                                 class="bi bi-journal-plus me-3 text-primary fs-5 my-auto"
                                             ></i>
                                             <div>
                                                 <span
-                                                    class="d-block text-secondary"
+                                                    class="block text-secondary"
                                                     style="font-size: 0.8rem"
                                                 >
                                                     {{ "Cash In" }}
@@ -200,13 +201,13 @@ watch(
                                         </div>
                                     </div>
                                     <div class="col-6 col-lg-4">
-                                        <div class="mx-auto mt-2 d-flex">
+                                        <div class="mx-auto mt-2 flex">
                                             <i
                                                 class="bi bi-journal-minus me-3 text-primary fs-5 my-auto"
                                             ></i>
                                             <div>
                                                 <span
-                                                    class="d-block text-secondary"
+                                                    class="block text-secondary"
                                                     style="font-size: 0.8rem"
                                                 >
                                                     {{ "Cash Out" }}
@@ -233,7 +234,7 @@ watch(
                                             <div class="row">
                                                 <div class="col-12">
                                                     <div
-                                                        class="d-flex  pb-2 px-0"
+                                                        class="flex pb-2 px-0"
                                                     >
                                                         <span
                                                             class="text-primary-emphasis ms-0 me-auto my-auto h6"
@@ -246,7 +247,7 @@ watch(
                                                         <!-- Button trigger Insert Cash In Modal -->
                                                         <button
                                                             v-if="canManageFinance"
-                                                            class="btn btn-sm btn-primary rounded-pill px-3"
+                                                            class="btn btn-sm btn-primary rounded-full px-3"
                                                             @click="
                                                                 showAddCashInModal(
                                                                     true
@@ -278,7 +279,7 @@ watch(
                                                                             id="newCashInModal"
                                                                         >
                                                                             <i
-                                                                                class="bi bi-wallet border-secondary border-end me-2 pe-2"
+                                                                                class="bi bi-wallet border-secondary border-r me-2 pe-2"
                                                                             ></i>
                                                                             {{
                                                                                 "New Cash In"
@@ -307,14 +308,14 @@ watch(
                                                                             class="modal-body bg-light"
                                                                         >
                                                                             <div
-                                                                                class="row justify-content-center"
+                                                                                class="row justify-center"
                                                                             >
                                                                                 <div
                                                                                     class="col-4 col-lg-3"
                                                                                 >
                                                                                     <label
                                                                                         for="cash_in_name"
-                                                                                        class="form-label d-inline-block"
+                                                                                        class="form-label inline-block"
                                                                                         >{{
                                                                                             "Name"
                                                                                         }}</label
@@ -343,14 +344,14 @@ watch(
                                                                                 </div>
                                                                             </div>
                                                                             <div
-                                                                                class="row mt-2 justify-content-center"
+                                                                                class="row mt-2 justify-center"
                                                                             >
                                                                                 <div
                                                                                     class="col-4 col-lg-3"
                                                                                 >
                                                                                     <label
                                                                                         for="cash_in_price"
-                                                                                        class="form-label d-inline-block"
+                                                                                        class="form-label inline-block"
                                                                                         >{{
                                                                                             "Price"
                                                                                         }}</label
@@ -379,14 +380,14 @@ watch(
                                                                                 </div>
                                                                             </div>
                                                                             <div
-                                                                                class="row mt-2 justify-content-center"
+                                                                                class="row mt-2 justify-center"
                                                                             >
                                                                                 <div
                                                                                     class="col-4 col-lg-3"
                                                                                 >
                                                                                     <label
                                                                                         for="cash_in_receipt"
-                                                                                        class="form-label d-inline-block"
+                                                                                        class="form-label inline-block"
                                                                                         >{{
                                                                                             "Receipt"
                                                                                         }}</label
@@ -434,7 +435,7 @@ watch(
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="d-flex mt-2">
+                                            <div class="flex mt-2">
                                                 <span
                                                     class="text-primary pe-3 me-3 my-auto"
                                                     >{{ "Filter" }}</span
@@ -519,17 +520,17 @@ watch(
                                                         class="card py-2 mx-2 px-1 shadow-sm card-bg-hover text-dark"
                                                     >
                                                         <div
-                                                            class="d-block"
+                                                            class="block"
                                                             style="width: 100%"
                                                         >
                                                             <div
-                                                                class="d-flex border-bottom border-1 mx-2 pb-1"
+                                                                class="flex border-b border-1 mx-2 pb-1"
                                                             >
                                                                 <p
-                                                                    class="fw-normal me-auto my-auto scroll-x-hidden"
+                                                                    class="font-normal me-auto my-auto scroll-x-hidden"
                                                                 >
                                                                     <span
-                                                                        class="text-nowrap text-primary-emphasis"
+                                                                        class="whitespace-nowrap text-primary-emphasis"
                                                                     >
                                                                         {{
                                                                             item.name
@@ -537,7 +538,7 @@ watch(
                                                                     </span>
                                                                 </p>
                                                                 <div
-                                                                    class="d-flex ms-2 mb-auto"
+                                                                    class="flex ms-2 mb-auto"
                                                                 >
                                                                     <button
                                                                         v-if="
@@ -566,7 +567,7 @@ watch(
                                                                             item.name !==
                                                                                 'Contribution Charge'
                                                                         "
-                                                                        class="border-start border-2 border-secondary-subtle my-1 mx-1"
+                                                                        class="border-l border-2 border-secondary-subtle my-1 mx-1"
                                                                     ></div>
                                                                     <button
                                                                         v-if="
@@ -574,7 +575,7 @@ watch(
                                                                             item.name !==
                                                                                 'Contribution Charge'
                                                                         "
-                                                                        class="text-decoration-none btn btn-sm btn-outline-secondary border-0 my-auto"
+                                                                        class="no-underline btn btn-sm btn-outline-secondary border-0 my-auto"
                                                                         @click="
                                                                             confirmation(
                                                                                 `/seeo/staff/cash_in_item/item/delete/${item.id}`,
@@ -591,7 +592,7 @@ watch(
                                                                 </div>
                                                             </div>
                                                             <div
-                                                                class="d-flex mx-0 mt-1"
+                                                                class="flex mx-0 mt-1"
                                                             >
                                                                 <p
                                                                     class="mb-0 ms-2"
@@ -655,7 +656,7 @@ watch(
                                                                 </p>
                                                             </div>
                                                             <div
-                                                                class="d-flex mx-0 mt-1"
+                                                                class="flex mx-0 mt-1"
                                                             >
                                                                 <span
                                                                     class="ms-2 text-primary"
@@ -670,7 +671,7 @@ watch(
                                                                     }}
                                                                 </span>
                                                                 <span
-                                                                    class="ms-auto me-2 my-auto text-end text-secondary"
+                                                                    class="ms-auto me-2 my-auto text-right text-secondary"
                                                                     style="
                                                                         font-size: 0.8rem;
                                                                     "
@@ -701,7 +702,7 @@ watch(
                                             <div class="row px-0">
                                                 <div class="col-12">
                                                     <div
-                                                        class="d-flex  px-0 pb-2"
+                                                        class="flex px-0 pb-2"
                                                     >
                                                         <span
                                                             class="text-primary-emphasis ms-0 me-auto my-auto h6"
@@ -716,7 +717,7 @@ watch(
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="d-flex mt-2">
+                                            <div class="flex mt-2">
                                                 <span
                                                     class="text-primary pe-3 me-3 my-auto"
                                                     >{{ "Filter" }}</span
@@ -805,13 +806,13 @@ watch(
                                                         class="card py-2 mx-2 px-1 shadow-sm card-bg-hover text-dark"
                                                     >
                                                         <div
-                                                            class="d-block mx-0"
+                                                            class="block mx-0"
                                                         >
                                                             <div
-                                                                class="d-flex mx-2 border-bottom border-1 pb-1"
+                                                                class="flex mx-2 border-b border-1 pb-1"
                                                             >
                                                                 <p
-                                                                    class="fw-normal me-auto my-auto text-primary-emphasis"
+                                                                    class="font-normal me-auto my-auto text-primary-emphasis"
                                                                 >
                                                                     {{
                                                                         item.name
@@ -821,7 +822,7 @@ watch(
                                                                     class="btn-group btn-group-sm ms-auto"
                                                                 >
                                                                     <a
-                                                                        class="btn btn-sm btn-outline-primary border-0 text-decoration-none py-0 d-flex"
+                                                                        class="btn btn-sm btn-outline-primary border-0 no-underline py-0 flex"
                                                                         :href="
                                                                             `/seeo/staff/department/${item.department_id}`
                                                                         "
@@ -833,7 +834,7 @@ watch(
                                                                 </div>
                                                             </div>
                                                             <div
-                                                                class="d-flex mx-2 mt-1 text-secondary"
+                                                                class="flex mx-2 mt-1 text-secondary"
                                                             >
                                                                 <i
                                                                     class="bi bi-person me-2"
@@ -843,7 +844,7 @@ watch(
                                                                         .name
                                                                 }}
                                                             </div>
-                                                            <div class="d-flex">
+                                                            <div class="flex">
                                                                 <span
                                                                     class="ms-2 text-primary"
                                                                 >
@@ -857,7 +858,7 @@ watch(
                                                                     }}
                                                                 </span>
                                                                 <span
-                                                                    class="ms-auto me-2 my-auto text-end text-secondary"
+                                                                    class="ms-auto me-2 my-auto text-right text-secondary"
                                                                     :style="'font-size: 0.8rem;'"
                                                                 >
                                                                     {{
@@ -895,7 +896,7 @@ watch(
                 <div class="modal-header py-1 ps-3 pe-2">
                     <span class="modal-title fs-5 text-primary-emphasis">
                         <i
-                            class="bi bi-receipt border-secondary border-end me-2 pe-2"
+                            class="bi bi-receipt border-secondary border-r me-2 pe-2"
                         ></i>
                         {{ "Cash In Receipt" }}
                     </span>
@@ -909,8 +910,8 @@ watch(
                     </button>
                 </div>
                 <div class="modal-body bg-light p-1 px-3">
-                    <div class="row justify-content-center mt-2">
-                        <div class="col-12 d-flex">
+                    <div class="row justify-center mt-2">
+                        <div class="col-12 flex">
                             <img
                                 :src="
                                     '/storage/local/images/receipt/cash_in/' +
@@ -928,8 +929,8 @@ watch(
                             />
                         </div>
                     </div>
-                    <div class="row justify-content-center">
-                        <div class="col-12 d-flex">
+                    <div class="row justify-center">
+                        <div class="col-12 flex">
                             <a
                                 :href="
                                     '/storage/local/images/receipt/cash_in/' +
@@ -942,7 +943,7 @@ watch(
                                 download
                             >
                                 <button class="btn btn-sm btn-light">
-                                    <span class="fw-light me-2">{{
+                                    <span class="font-light me-2">{{
                                         cash_in_receipt
                                     }}</span>
                                     <i class="bi bi-download text-primary"></i>
