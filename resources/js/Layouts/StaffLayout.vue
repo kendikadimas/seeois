@@ -246,8 +246,7 @@ const nav_sections = computed(() => {
             active: route.current("finance.pending"),
             title: "Pending Validation",
             sub: "Kuitansi & Belanja Pending",
-            icon: "bi-clock-history",
-            badge: "Penting"
+            icon: "bi-clock-history"
         });
     }
     if (can('finance.view') || can('finance.manage')) {

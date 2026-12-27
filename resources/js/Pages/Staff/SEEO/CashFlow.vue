@@ -840,8 +840,8 @@ watch(
                                                                     class="bi bi-person me-2"
                                                                 ></i>
                                                                 {{
-                                                                    item.manager
-                                                                        .name
+                                                                    item.manager?.name ??
+                                                                    "-"
                                                                 }}
                                                             </div>
                                                             <div class="flex">
@@ -913,6 +913,7 @@ watch(
                     <div class="row justify-center mt-2">
                         <div class="col-12 flex">
                             <img
+                                v-if="cash_in_receipt"
                                 :src="
                                     '/storage/local/images/receipt/cash_in/' +
                                     cash_in_receipt
@@ -932,6 +933,7 @@ watch(
                     <div class="row justify-center">
                         <div class="col-12 flex">
                             <a
+                                v-if="cash_in_receipt"
                                 :href="
                                     '/storage/local/images/receipt/cash_in/' +
                                     cash_in_receipt
